@@ -1,0 +1,6 @@
+  {"kind":"heading","level":1,"text":"Nocturne"}
+- {"kind":"rich_text","spans":[{"text":"Old intro"}]}
++ {"kind":"rich_text","spans":[{"marks":["bold"],"text":"New intro"}]}
+  {"kind":"quote","text":"Quiet"}
+- {"href":"/buy","kind":"cta","label":"Buy"}
++ {"alt":"Moon","kind":"image","src":"/m/moon.webp"}

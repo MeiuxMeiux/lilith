@@ -1,0 +1,14 @@
+slug = "waitlist"
+title = "Waitlist"
+summary = "Hear when the first release is ready."
+[[blocks]]
+kind = "text"
+heading = "Join the waitlist"
+body = "Leave your email. You get one message to confirm, then one when the beta opens, nothing else."
+[[blocks]]
+kind = "links"
+heading = "Sign up"
+[[blocks.links]]
+label = "Join the waitlist"
+href = "/p/mail/lists/subscribe?list=waitlist"
+note = "Opens the sign-up form. Confirm from your inbox to finish."

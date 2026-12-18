@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LifecycleConfiguration>
+  <Rule>
+    <Action>
+      <AbortIncompleteMultipartUpload/>
+    </Action>
+    <Condition>
+      <Age>1</Age>
+    </Condition>
+  </Rule>
+  <Rule>
+    <Action>
+      <Delete/>
+    </Action>
+    <Condition>
+      <Age>30</Age>
+      <MatchesPrefix>rejected/</MatchesPrefix>
+    </Condition>
+  </Rule>
+  <Rule>
+    <Action>
+      <Delete/>
+    </Action>
+    <Condition>
+      <Age>1</Age>
+      <MatchesPrefix>tmp/</MatchesPrefix>
+    </Condition>
+  </Rule>
+</LifecycleConfiguration>

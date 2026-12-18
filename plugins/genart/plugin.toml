@@ -1,0 +1,28 @@
+# Genart (G9-01): text and image providers through lilith-egress only. Keys are vault
+# names; requests carry `lilith-secret-ref:<name>` and the host swaps it (V2-07b).
+# text/image/compat calls are paid in the host's egress registry; the cap is $0.
+id = "genart"
+name = "Genart"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "genart:models", "genart:text", "genart:image", "genart:compat"]
+secrets = ["openrouter_api_key", "imagerouter_api_key", "compat_api_key"]
+
+# The generic OpenAI-compatible adapter reaches only hosts a product lists here.
+[egress]
+"genart:models" = ["openrouter.ai", "api.imagerouter.io"]
+"genart:text" = ["openrouter.ai"]
+"genart:image" = ["api.imagerouter.io"]
+"genart:compat" = []
+
+[budget]
+unit = "usd"
+default_cap = 0
+
+# G9-MOUNT: lilithd's admin API (/admin/api/genart/*) checks this live per request.
+# No agent-token scope names it.
+[[permissions]]
+id = "genart.use"
+default_roles = ["admin"]

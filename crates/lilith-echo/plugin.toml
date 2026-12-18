@@ -1,0 +1,25 @@
+# Echo (W4-07b): OG card PNGs cached by content hash, QR SVG, share tokens (stored
+# hashed, expiry, revoke) and the one embed route allowed to set frame-ancestors.
+# Hooks imply capabilities: migrations need "store:own", routes "http:routes".
+id = "echo"
+name = "Echo"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "echo.share"
+default_roles = ["admin", "editor"]
+
+# Revoke anyone's share link (without it, a holder of echo.share revokes only their own).
+[[permissions]]
+id = "echo.share.manage"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed | unguarded).
+[routes]
+public = ["GET /og/{file}", "GET /qr", "GET /embed/{hash}", "GET /s/{token}"]

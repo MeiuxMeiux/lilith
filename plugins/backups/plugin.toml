@@ -1,0 +1,28 @@
+# Backups: online SQLite snapshot -> zstd -> age (owner's public recipient) -> the
+# backups bucket. Hooks imply capabilities: migrations need "store:own", jobs "jobs",
+# routes "http:routes", the panel "admin:panels". The owner's age identity is kept
+# vault-sealed (seal:age-identity). Runs are rows in backups_runs, never deleted;
+# retention is the bucket lifecycle. Restore drills write a NEW file, never the live one.
+id = "backups"
+name = "Backups"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "jobs", "http:routes", "admin:panels", "seal:age-identity"]
+
+# RBAC permission (A2-10): no default role; the owner holds "*". Routes also check the
+# owner role live and a fresh step-up on every write.
+[[permissions]]
+id = "backups.manage"
+default_roles = []
+
+# Admin panel: li-backups (ui/admin/backups), shown only while enabled, owner only.
+[[nav]]
+id = "backups"
+label = "Backups"
+perm = "backups.manage"
+keywords = ["backups", "restore", "drill", "snapshot"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET). Backups
+# has no public route.

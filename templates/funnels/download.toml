@@ -1,0 +1,21 @@
+# Funnel starter (F8-08): a free download in exchange for an address.
+title = "Nocturne field guide"
+
+[[steps]]
+kind = "landing"
+headline = "The Nocturne field guide"
+text = "Twelve pages on slowing down after dark. Free to download."
+button = "Get the guide"
+
+[[steps]]
+kind = "capture"
+headline = "Where should we send it?"
+text = "We send the link once you confirm your address."
+button = "Send me the guide"
+consent = "I agree to get the guide and occasional email about Nocturne. I can unsubscribe at any time."
+
+[[steps]]
+kind = "download"
+headline = "Your guide is ready"
+text = "Confirm your address and the download link arrives by email."
+button = ""

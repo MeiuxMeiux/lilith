@@ -1,0 +1,35 @@
+# {{title}}: the single source for names, paths and targets (docs: AGENTS.md).
+# No secrets here, ever: keys and tokens live in the vault and enter through the
+# admin panel after passkey sign-in.
+[product]
+name = "{{name}}"
+title = "{{title}}"
+domain = "{{domain}}"
+skin = "{{skin}}"
+plugins = [{{plugins_toml}}]
+targets = [{{targets_toml}}]
+# profile it was born with, and every organ it has now (`lilith add <organ>` grows it)
+profile = "{{profile}}"
+organs = [{{organs_toml}}]
+
+[paths]
+server = "apps/server"
+site = "site"
+mail = "mail"
+brand = "brand"
+ops = "ops"
+data = "data"
+
+[storage]
+backend = "local"
+
+[vault]
+# secrets are referenced by name only; values are entered in the panel
+source = "panel"
+
+[budgets]
+# paid things start at a $0 cap; only the owner raises a cap, in the panel
+art_usd = 0
+mail_usd = 0
+ci_usd = 0
+storage_usd = 0

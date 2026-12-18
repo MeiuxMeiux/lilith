@@ -1,0 +1,19 @@
+# thoth organ: demo mode seeds the fictional persona Maya so `just shots` pictures look
+# real without real data. NEVER on in production: `lilith guide lint` fails when enabled
+# with a .lilith-production marker (repo or data dir) or LILITH_ENV=production.
+enabled = false
+persona = "maya"
+
+[[people]]
+name = "Maya Lind"
+role = "owner"
+email = "maya@example.invalid"
+
+[[people]]
+name = "Theo Marsh"
+role = "member"
+email = "theo@example.invalid"
+
+[[items]]
+title = "Welcome to {{title}}"
+body = "A sample post the demo account wrote."

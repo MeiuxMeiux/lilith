@@ -1,0 +1,45 @@
+# seeds #7c5cff #1b1830 mode Dark level Aa
+  --li-bg: #11101c;
+  --li-on-bg: #eeedf6;
+  --li-surface: #1c1b28;
+  --li-on-surface: #eeedf6;
+  --li-text: #e7e7f0;
+  --li-muted: #a3a3b1;
+  --li-on-muted: #11101c;
+  --li-accent: #7c5cff;
+  --li-on-accent: #0a0a13;
+  --li-accent-text: #8670ff;
+  --li-danger: #f66d67;
+  --li-on-danger: #150a09;
+  --li-ok: #65c67d;
+  --li-on-ok: #071009;
+  --li-border: #41404f;
+  --li-scrim: #05040e;
+# nudges 3
+token accent-text lightened L 0.60->0.61 to reach 4.5:1 against bg
+token accent-text lightened L 0.61->0.64 to reach 4.5:1 against surface
+token on-accent darkened L 0.16->0.15 to reach 4.5:1 against accent
+# seeds #7c5cff #1b1830 mode Dark level Aaa
+  --li-bg: #11101c;
+  --li-on-bg: #eeedf6;
+  --li-surface: #1c1b28;
+  --li-on-surface: #eeedf6;
+  --li-text: #e7e7f0;
+  --li-muted: #a7a6b4;
+  --li-on-muted: #11101c;
+  --li-accent: #9587ff;
+  --li-on-accent: #000000;
+  --li-accent-text: #a49cff;
+  --li-danger: #fd736d;
+  --li-on-danger: #150a09;
+  --li-ok: #65c67d;
+  --li-on-ok: #071009;
+  --li-border: #41404f;
+  --li-scrim: #05040e;
+# nudges 6
+token muted lightened L 0.72->0.73 to reach 7:1 against surface
+token accent-text lightened L 0.60->0.72 to reach 7:1 against bg
+token accent-text lightened L 0.72->0.74 to reach 7:1 against surface
+token danger lightened L 0.70->0.72 to reach 7:1 against bg
+token on-accent darkened L 0.16->0.00 to reach 7:1 against accent
+token accent lightened L 0.60->0.69 to reach 7:1 against on-accent

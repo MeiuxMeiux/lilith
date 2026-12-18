@@ -1,0 +1,140 @@
+/* Skin "artist-salon" (artist kit, DS-57): An evening salon: serif headlines, petrol ink on warm paper, room to breathe.
+   Neutral kit flavor: lilith fonts only, CSS gradients only, no art. Raw colors live only here; #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --li-font-body: "Lora", ui-serif, Georgia, serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #0c1417;
+  --li-on-bg: #e7eef0;
+  --li-surface: #152126;
+  --li-on-surface: #e7eef0;
+  --li-text: #e7eef0;
+  --li-muted: #97a8ae;
+  --li-on-muted: #0c1417;
+  --li-accent: #7cc7da;
+  --li-on-accent: #0c1417;
+  --li-accent-text: #93d3e3;
+  --li-danger: #ef7a6e;
+  --li-on-danger: #0c1417;
+  --li-ok: #7fcf95;
+  --li-on-ok: #0c1417;
+  --li-border: #26383f;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #040506;
+  --li-shadow-sm: 0 1px 2px #00000099;
+  --li-shadow-md: 0 8px 28px #000000b3;
+  --li-glow: 0 0 28px #7cc7da33;
+  --li-texture: radial-gradient(120% 70% at 50% -10%, #173039, transparent 55%);
+}
+[data-theme="light"] {
+  --li-bg: #f6f2ea;
+  --li-on-bg: #1a2226;
+  --li-surface: #fffcf6;
+  --li-on-surface: #1a2226;
+  --li-text: #1a2226;
+  --li-muted: #5a6266;
+  --li-on-muted: #ffffff;
+  --li-accent: #1b5e73;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #175266;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #e1d9cb;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fcfcfa;
+  --li-shadow-sm: 0 1px 2px #1018201f;
+  --li-shadow-md: 0 8px 28px #10182029;
+  --li-glow: 0 0 28px #1b5e7326;
+  --li-texture: radial-gradient(120% 70% at 50% -10%, #e9e1d2, transparent 55%);
+}
+
+/* DS-57c flavor (d) "editorial serif": a printed evening programme. Centred masthead between a
+   thick and a thin rule, italic serif nav with middots, split hero (giant italic name left, drop-cap
+   standfirst right), framed-label CTA, ornamental centred section heads, small-caps date lines,
+   plates with captions, a hanging pull quote. Depth: paper grain, paper vignette, ink rules. */
+html[data-skin="artist-salon"] { --li-scrollbar-thumb: var(--li-accent); --li-scrollbar-track: var(--li-bg); scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+html[data-skin="artist-salon"]::-webkit-scrollbar { width: 0.625rem; background: var(--li-bg); }
+html[data-skin="artist-salon"]::-webkit-scrollbar-thumb { background: var(--li-accent); border: 3px solid var(--li-bg); border-radius: 0; }
+[data-skin="artist-salon"] body {
+  counter-reset: li-plate;
+  background-image:
+    repeating-conic-gradient(from 7deg at 41% 13%, color-mix(in srgb, var(--li-text) 3%, transparent) 0 0.0007turn, transparent 0 0.0019turn),
+    radial-gradient(120% 80% at 50% 120%, color-mix(in srgb, var(--li-text) 6%, transparent), transparent 60%),
+    radial-gradient(80rem 40rem at 50% 0, color-mix(in srgb, var(--li-accent) 7%, transparent), transparent 70%);
+}
+[data-skin="artist-salon"] body .li-site-header {
+  max-width: 80rem; padding-block: 2rem 0.75rem; border-bottom: 0; background: none;
+  box-shadow: inset 0 -1px 0 var(--li-text), inset 0 -5px 0 var(--li-bg), inset 0 -8px 0 var(--li-text);
+}
+[data-skin="artist-salon"] .li-site-name { font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem); font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+[data-skin="artist-salon"] .li-site-header ul { gap: 0; padding-bottom: 0.75rem; }
+[data-skin="artist-salon"] .li-site-header ul a { font-family: var(--li-font-display); font-style: italic; font-size: 1.05rem; color: var(--li-text); text-decoration: none; }
+[data-skin="artist-salon"] .li-site-header ul a:hover, [data-skin="artist-salon"] .li-site-header a[aria-current="page"] { text-decoration: underline 1px; text-underline-offset: 0.3em; }
+@media (min-width: 48rem) {
+  [data-skin="artist-salon"] body .li-site-header { flex-direction: column; gap: 0.75rem; text-align: center; }
+  [data-skin="artist-salon"] .li-site-header li + li::before { content: "\00b7"; padding-inline: 0.9rem; color: var(--li-accent-text); }
+}
+[data-skin="artist-salon"] main { max-width: 76rem; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+[data-skin="artist-salon"] body .li-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 4rem; align-items: end;
+  padding-block: clamp(2.5rem, 8vh, 6rem) clamp(2rem, 6vh, 4rem); border-bottom: 1px solid var(--li-text);
+}
+@media (min-width: 56rem) {
+  [data-skin="artist-salon"] body .li-hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  [data-skin="artist-salon"] .li-hero h1 { grid-row: 1 / span 2; }
+}
+[data-skin="artist-salon"] .li-hero h1 { margin: 0; font-size: clamp(3.5rem, 8vw + 1rem, 7.5rem); font-style: italic; font-weight: 600; line-height: 0.9; letter-spacing: -0.035em; }
+[data-skin="artist-salon"] .li-hero h1::after { content: ""; display: block; width: 4rem; height: 2px; margin-top: 1.5rem; background: var(--li-accent); }
+[data-skin="artist-salon"] .li-hero p { margin: 0; max-width: 34ch; font-size: clamp(1.15rem, 0.8vw + 0.95rem, 1.5rem); line-height: 1.5; }
+[data-skin="artist-salon"] .li-cta, [data-skin="artist-salon"] .li-link {
+  justify-self: start; display: inline-block; padding: 0.95rem 1.6rem; border: 0; border-radius: 0; text-decoration: none;
+  font-family: var(--li-font-display); font-style: italic; font-size: 1.1rem; color: var(--li-on-accent); background: var(--li-accent);
+  outline: 1px solid var(--li-on-accent); outline-offset: -6px;
+}
+[data-skin="artist-salon"] .li-link:hover { color: var(--li-on-accent); }
+[data-skin="artist-salon"] main > h2, [data-skin="artist-salon"] .li-mixes > h2 {
+  display: flex; align-items: center; gap: 1.25rem; margin: 3.5rem 0 1.5rem; text-align: center;
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 2.4rem); font-style: italic; font-weight: 500;
+}
+[data-skin="artist-salon"] main > h2::before, [data-skin="artist-salon"] main > h2::after,
+[data-skin="artist-salon"] .li-mixes > h2::before, [data-skin="artist-salon"] .li-mixes > h2::after {
+  content: ""; flex: 1; height: 5px; border-block: 1px solid var(--li-text);
+}
+[data-skin="artist-salon"] main > ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 2.5rem; }
+[data-skin="artist-salon"] main > ul li { padding: 1rem 0; border-top: 1px solid var(--li-border); white-space: pre-line; font-size: 1.1rem; }
+[data-skin="artist-salon"] main > ul li::first-line { font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--li-accent-text); font-weight: 600; }
+[data-skin="artist-salon"] .li-mix { border-radius: 0; background: none; border-top: 3px double var(--li-text); }
+[data-skin="artist-salon"] .li-mix-cover {
+  aspect-ratio: 4 / 3; margin-top: 1rem;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--li-accent) 22%, transparent) 0 1px, transparent 1px 7px), linear-gradient(135deg, color-mix(in srgb, var(--li-accent) 35%, var(--li-surface)), var(--li-surface));
+}
+[data-skin="artist-salon"] .li-mix-mono { font-style: italic; font-size: 5rem; color: var(--li-accent-text); }
+[data-skin="artist-salon"] .li-mix-body { padding-inline: 0; }
+[data-skin="artist-salon"] .li-mix-title { font-family: var(--li-font-display); font-style: italic; font-size: 1.35rem; }
+[data-skin="artist-salon"] .li-mix-link { margin-inline: 0; font-style: italic; }
+[data-skin="artist-salon"] .li-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2.5rem 2rem; }
+[data-skin="artist-salon"] .li-col { counter-increment: li-plate; font-style: italic; font-size: 0.95rem; color: var(--li-muted); }
+[data-skin="artist-salon"] .li-col::before {
+  content: "Plate " counter(li-plate, upper-roman); display: flex; align-items: flex-end; aspect-ratio: 4 / 5; margin-bottom: 0.75rem; padding: 0.75rem;
+  font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.15em; color: var(--li-on-surface);
+  border: 1px solid var(--li-text); box-shadow: inset 0 0 0 0.5rem var(--li-surface), inset 0 0 0 calc(0.5rem + 1px) var(--li-border);
+  background: radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--li-accent) 30%, transparent), transparent 60%), linear-gradient(160deg, var(--li-surface), color-mix(in srgb, var(--li-accent) 18%, var(--li-surface)));
+}
+[data-skin="artist-salon"] .li-col p { margin: 0; }
+[data-skin="artist-salon"] blockquote {
+  position: relative; margin: 4.5rem 0; padding: 0 0 0 clamp(2.5rem, 6vw, 5rem); max-width: 56rem;
+  font-family: var(--li-font-display); font-style: italic; font-size: clamp(1.6rem, 2.4vw + 0.9rem, 3rem); line-height: 1.2;
+}
+[data-skin="artist-salon"] blockquote::before { content: "\201C"; position: absolute; left: 0; top: -0.15em; font-size: 2.6em; line-height: 1; color: var(--li-accent-text); }
+[data-skin="artist-salon"] blockquote footer, [data-skin="artist-salon"] blockquote cite { font-family: var(--li-font-body); font-style: normal; font-size: 0.9rem; font-variant-caps: all-small-caps; letter-spacing: 0.15em; }
+[data-skin="artist-salon"] main > p { max-width: 38rem; font-size: 1.15rem; line-height: 1.7; }
+[data-skin="artist-salon"] main > p::first-letter { float: left; margin: 0.08em 0.12em 0 0; font-family: var(--li-font-display); font-size: 3.6em; line-height: 0.8; color: var(--li-accent-text); }
+[data-skin="artist-salon"] .li-links { margin-top: 3rem; padding-top: 2rem; border-top: 3px double var(--li-text); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="artist-salon"] .li-cta, [data-skin="artist-salon"] .li-link { transition: outline-offset 0.3s; }
+  [data-skin="artist-salon"] .li-cta:hover, [data-skin="artist-salon"] .li-link:hover { outline-offset: -3px; }
+}

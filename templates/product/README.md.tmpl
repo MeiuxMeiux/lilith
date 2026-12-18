@@ -1,0 +1,21 @@
+# {{title}}
+
+Product monorepo scaffolded by `lilith new`. Start with `just` and AGENTS.md.
+
+- Config: `lilith.toml` (no secrets; keys live in the vault)
+- Profile: {{profile}}; organs: {{organs_list}} (grow with `lilith add <organ>`)
+- Plugins (server cargo features, when the server organ is on): {{plugins_list}}
+
+## Faces
+
+One entry per face, the same names as lilith's own monorepo map. A face this product does not
+carry prints SKIP with the reason.
+
+| Face | Lives in | Entry |
+|---|---|---|
+| Splash / site | `site/`, `apps/server` | `just splash dev\|build\|check` |
+| Client portal | lilith (member pages) | `just portal test\|check` |
+| Admin portal | lilith panels, copied to `ui-dist/` | `just admin build\|test` |
+| Installers / binaries | `apps/desktop` | `just installer build <target>\|smoke\|manifest` |
+| Docs | `docs/guide` | `just docs check` |
+| Shared design kit | lilith `ui/kit`, `skins/` | `just kit build\|test` |

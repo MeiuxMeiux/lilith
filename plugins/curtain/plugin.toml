@@ -1,0 +1,33 @@
+# Curtain: coming-soon mode. While on, the public sees one teaser page (a normal content
+# page, noindex); a preview link (tokened, expiring, revocable, SHA-256 at rest) sets a
+# cookie that shows the real site. The host layer does the gating; this plugin keeps the
+# switch and the links. Own tables only (curtain_*), additive, disabled = inert.
+id = "curtain"
+name = "Curtain"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# Owner only (owner holds "*"): the switch and the links. Every change is audited.
+[[permissions]]
+id = "curtain.manage"
+default_roles = []
+
+# Signed-in staff see the real site while the curtain is down.
+[[permissions]]
+id = "curtain.preview"
+default_roles = ["admin", "editor", "moderator", "support"]
+
+# DS-94: the Curtain panel (li-admin-curtain, ui/admin/curtain): the switch and the links.
+[[nav]]
+id = "curtain"
+label = "Curtain"
+perm = "curtain.manage"
+tag = "li-admin-curtain"
+keywords = ["curtain", "coming soon", "launch", "preview", "private", "teaser"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping", "GET /enter/{token}"]

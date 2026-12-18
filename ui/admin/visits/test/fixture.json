@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "days": [
+      { "day": "2026-12-01", "n": 40, "uniques": 22 },
+      { "day": "2026-12-03", "n": 55, "uniques": 30 },
+      { "day": "2026-12-07", "n": 12, "uniques": 9 },
+      { "day": "2026-11-20", "n": 8, "uniques": 8 }
+    ],
+    "total": 121,
+    "uniques": 69,
+    "anonymous": 6
+  },
+  "pages": { "rows": [
+    { "path": "/", "n": 70 },
+    { "path": "/updates/<b>first-light</b>", "n": 30 },
+    { "path": "/contact", "n": 15 }
+  ] },
+  "referrers": { "rows": [
+    { "host": "", "n": 60 },
+    { "host": "nocturne.example", "n": 41 },
+    { "host": "search.example", "n": 14 }
+  ] },
+  "devices": { "rows": [
+    { "device": "phone", "n": 80 },
+    { "device": "desktop", "n": 35 }
+  ] }
+}

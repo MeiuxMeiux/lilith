@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "lilith help [--json|--contract]",
+    "message": "unexpected [\"bogus\"]"
+  },
+  "ok": false,
+  "schema": "lilith.cli/help@2"
+}

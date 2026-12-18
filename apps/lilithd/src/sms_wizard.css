@@ -1,0 +1,17 @@
+/* W5-09b A2P wizard screen: tokens only, no overflow at 360 or 1440. */
+html { background: var(--li-bg); }
+body { margin: 0; background: var(--li-bg); color: var(--li-text); font-family: var(--li-font-body); font-size: var(--li-text-sm); line-height: var(--li-leading-body); }
+.a2-main { max-width: 56rem; margin: 0 auto; padding: var(--li-space-6) var(--li-space-4); box-sizing: border-box; }
+.a2-note, .a2-when, .a2-state { color: var(--li-text-muted, var(--li-text)); }
+.a2-cap { padding: var(--li-space-3); border: 1px solid var(--li-border); background: var(--li-surface); }
+.a2-flash { padding: var(--li-space-3); border: 1px solid var(--li-accent); background: var(--li-surface); }
+.a2-steps { display: flex; flex-wrap: wrap; gap: var(--li-space-4); padding-left: var(--li-space-5); }
+.a2-plans { display: grid; gap: var(--li-space-4); }
+.a2-plan { min-width: 0; padding: var(--li-space-4); background: var(--li-surface); border: 1px solid var(--li-border); }
+.a2-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--li-space-1) var(--li-space-3); }
+.a2-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.a2-hash { overflow-wrap: anywhere; font-size: var(--li-text-xs, var(--li-text-sm)); }
+.a2-body { max-width: 100%; box-sizing: border-box; white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--li-space-3); background: var(--li-bg); border: 1px solid var(--li-border); font-size: var(--li-text-xs, var(--li-text-sm)); }
+.a2-go { font: inherit; padding: var(--li-space-2) var(--li-space-4); color: var(--li-accent-contrast, var(--li-bg)); background: var(--li-accent); border: 0; cursor: pointer; }
+.a2-go:disabled { opacity: 0.5; cursor: not-allowed; }
+.a2-audit ol { padding-left: var(--li-space-5); overflow-wrap: anywhere; }

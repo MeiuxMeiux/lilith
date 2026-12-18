@@ -1,0 +1,12 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+# Motion tokens are inherited from ui/kit/tokens/tokens.css (the subtle preset).
+name = "Nocturne"
+id = "nocturne"
+default_variant = "dark"
+motion = "subtle"
+background = "corner-glow"
+
+[fonts]
+display = "Outfit"
+body = "Inter"
+mono = "JetBrains Mono"

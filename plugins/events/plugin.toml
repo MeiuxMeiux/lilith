@@ -1,0 +1,31 @@
+# Events: gigs, radio slots and residencies with venues. Admin API for staff; public
+# list JSON, an ICS feed and one ICS per event. Drafts and private notes never leave
+# the admin routes. Own tables only (events_*), additive, disabled = inert.
+id = "events"
+name = "Events"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# Create and edit events (drafts, announce, cancel).
+[[permissions]]
+id = "events.edit"
+default_roles = ["admin", "editor"]
+
+# Venues (shared by many events).
+[[permissions]]
+id = "events.manage"
+default_roles = ["admin"]
+
+# The Events panel (li-events) for anyone who can edit events.
+[[nav]]
+id = "events"
+label = "Events"
+perm = "events.edit"
+keywords = ["events", "gigs", "shows", "dates", "venues", "flyers"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping", "GET /list.json", "GET /feed.ics", "GET /{file}"]

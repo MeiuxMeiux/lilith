@@ -1,0 +1,11 @@
+slug = "changelog"
+title = "Changelog"
+summary = "What changed, newest first."
+[[blocks]]
+kind = "entry"
+heading = "Beta"
+body = "First browser run of the passkey flow. Plugin ids can no longer clash with core tables. Uploaded packs must match their file type."
+[[blocks]]
+kind = "entry"
+heading = "0.1.0"
+body = "Site, admin, vault, audit log, plugins and skins, all built and tested locally."

@@ -1,0 +1,7 @@
+subject: Reminder: {what} {when}
+Hi {name},
+
+This is a reminder that {what} starts {when} ({venue_time}).
+{place}
+
+Need to change it? Reply to this message.

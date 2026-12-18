@@ -1,0 +1,4 @@
+:host { display: block; position: relative; background: var(--li-bg); }
+:host([hidden]) { display: none; }
+.viz { position: relative; inline-size: 100%; block-size: 100%; }
+canvas { display: block; inline-size: 100%; block-size: 100%; pointer-events: none; }

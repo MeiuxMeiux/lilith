@@ -1,0 +1,47 @@
+{
+  "id": "01NOCMOON",
+  "kind": "post",
+  "slug": "moon-notes",
+  "parent": "journal",
+  "title": "MOON-NOTES",
+  "status": "published",
+  "order": 0,
+  "publish_at": null,
+  "published_at": null,
+  "settings": {},
+  "media": [
+    "media/moon.webp"
+  ],
+  "body": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": "Moon notes"
+    },
+    {
+      "kind": "rich_text",
+      "spans": [
+        {
+          "marks": [],
+          "text": "Waxing "
+        },
+        {
+          "marks": [
+            "bold"
+          ],
+          "text": "gibbous"
+        }
+      ]
+    },
+    {
+      "alt": "The moon",
+      "kind": "image",
+      "src": "media/moon.webp"
+    },
+    {
+      "kind": "embed",
+      "title": "Night",
+      "url": "https://video.nocturne.test/v/night_01"
+    }
+  ]
+}

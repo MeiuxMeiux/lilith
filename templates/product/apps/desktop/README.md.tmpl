@@ -1,0 +1,14 @@
+# apps/desktop
+
+Tauri 2 app for {{title}}. Files only: `lilith new` writes them, nothing builds them yet.
+
+- `src-tauri/`: its own cargo workspace (the product `just ci` never compiles Tauri).
+  Build with `cargo tauri build` here once the system libs are in (`lilith doctor`).
+- `web/`: the window loads `web/index.html`, which pulls the `li-*` kit bundle from
+  `web/kit/li-kit.js` (copied from the kit build; `web/kit/` is gitignored).
+- Window `main` gets `core:default` only: no shell, no fs, no http. CSP has no `unsafe-`.
+- One instance; `{{name}}://` deep links focus it.
+- Updates are off: `plugins.updater.active` is false and `pubkey` is a placeholder.
+  The owner generates the signing key pair, keeps the private key off this repo and
+  out of CI logs, pastes the public key, then adds `tauri-plugin-updater`.
+- Icons: add the brand icons (`cargo tauri icon <png>`) before the first build.

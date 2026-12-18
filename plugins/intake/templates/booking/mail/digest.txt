@@ -1,0 +1,2 @@
+subject: Bookings for {day}: {count}
+{lines}

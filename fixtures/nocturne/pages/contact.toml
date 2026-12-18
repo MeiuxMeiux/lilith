@@ -1,0 +1,21 @@
+slug = "contact"
+title = "Contact"
+summary = "Say hello."
+[[blocks]]
+kind = "form"
+heading = "Write to us"
+body = "Fields: name, message."
+[[blocks]]
+kind = "links"
+heading = "Elsewhere"
+[[blocks.links]]
+label = "Community forum"
+href = "https://forum.example.org/nocturne"
+note = "Questions, tips and late-night setups."
+[[blocks.links]]
+label = "Status page"
+href = "https://status.example.net/"
+[[blocks.links]]
+label = "Press kit"
+href = "https://example.com/nocturne/press"
+note = "Logos and screenshots."

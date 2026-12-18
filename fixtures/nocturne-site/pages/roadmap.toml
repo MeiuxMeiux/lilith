@@ -1,0 +1,15 @@
+slug = "roadmap"
+title = "Roadmap"
+summary = "What comes next."
+[[blocks]]
+kind = "list"
+heading = "Now"
+items = ["Waitlist signups stored and confirmed by mail", "One command that brings up a local beta"]
+[[blocks]]
+kind = "list"
+heading = "Next"
+items = ["Signed desktop updates", "An audit trail for plugin enable and disable"]
+[[blocks]]
+kind = "list"
+heading = "Later"
+items = ["Mobile builds through Tauri 2", "A public release of the open core"]

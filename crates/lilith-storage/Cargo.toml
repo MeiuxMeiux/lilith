@@ -1,0 +1,24 @@
+[package]
+name = "lilith-storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Same versions already in Cargo.lock (hmac 0.13 rides digest 0.11, so sha2 0.11).
+sha2 = "0.11"
+hmac = "0.13"
+thiserror = "2"
+lilith-store = { path = "../lilith-store" }
+# R2 adapter: all HTTP through egress; SigV4 keys derived inside the vault.
+lilith-egress = { path = "../lilith-egress" }
+lilith-vault = { path = "../lilith-vault" }
+tokio = { version = "1", features = ["rt", "time", "net"] }
+
+[dev-dependencies]
+tempfile = "3"

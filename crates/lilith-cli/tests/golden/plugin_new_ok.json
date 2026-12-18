@@ -1,0 +1,18 @@
+{
+  "data": {
+    "created": [
+      "<tmp>/p/Cargo.toml",
+      "<tmp>/p/plugin.toml",
+      "<tmp>/p/migrations/0001_init.sql",
+      "<tmp>/p/src/lib.rs",
+      "<tmp>/p/tests/contract.rs"
+    ],
+    "dir": "<tmp>/p",
+    "id": "nocturne-extras",
+    "next": [
+      "add the crate to the workspace members, then `cargo test -p nocturne-extras`"
+    ]
+  },
+  "ok": true,
+  "schema": "lilith.cli/plugin-new@2"
+}

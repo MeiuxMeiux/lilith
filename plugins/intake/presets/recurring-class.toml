@@ -1,0 +1,18 @@
+# The same time every week (or every other week, or monthly), booked as one series.
+id = "recurring-class"
+mode = "recurring"
+title = "Weekly series"
+sentence = "People book a {slot_minutes}-minute time that repeats, up to {max_occurrences} times."
+alternatives = [
+  { preset = "appointment-slots", why = "Book one time at a time instead" },
+  { preset = "seat-runs", why = "Sell seats in each class" },
+]
+[rules]
+slot_minutes = 60
+max_occurrences = 12
+capacity = 12
+lead_hours = 12
+horizon_months = 6
+hold_minutes = 15
+undo_minutes = 10
+remind_hours = [24, 2]

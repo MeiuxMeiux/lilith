@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "lilith dev [--dir <dir>] [--config <lilith.toml>] [--dry-run] [--json]",
+    "message": "unexpected \"--bogus\""
+  },
+  "ok": false,
+  "schema": "lilith.cli/dev@1"
+}

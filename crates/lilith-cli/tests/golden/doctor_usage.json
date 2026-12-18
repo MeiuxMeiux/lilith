@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "lilith doctor [--config <lilith.toml>] [--json]",
+    "message": "unexpected [\"extra\"]"
+  },
+  "ok": false,
+  "schema": "lilith.cli/doctor@3"
+}

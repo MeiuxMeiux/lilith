@@ -1,0 +1,20 @@
+# Whole days or nights: rentals and stays, with check-in and check-out times.
+id = "rental-days"
+mode = "multi-day"
+title = "Rentals by the night"
+sentence = "Book nights at {rate_cents_per_night} each, check in from {checkin}, check out by {checkout}."
+alternatives = [
+  { preset = "charter-hourly", why = "Rent by the hour instead" },
+  { preset = "request-confirm", why = "Confirm each stay yourself first" },
+]
+[rules]
+rate_cents_per_night = 20000
+checkin = "15:00"
+checkout = "11:00"
+deposit = "optional"
+deposit_bp = 2500
+hold_minutes = 30
+lead_hours = 24
+horizon_months = 12
+undo_minutes = 10
+remind_hours = [24]

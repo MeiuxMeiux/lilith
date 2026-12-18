@@ -1,0 +1,46 @@
+# Household (DD-02): a member (guardian) owns dependents who never sign in, emergency
+# contacts and authorized pickup persons (code kept as a keyed hash only, optional private
+# photo). Medical/allergy/dietary detail is sealed by the vault (seal:medical); lists carry
+# flags only. Every profile view or change lands in household_access_log (actor, subject,
+# action, view|change, reason); a sealed read needs a reason. Retention purge by season.
+# Own tables (household_), additive, disabled = inert.
+id = "household"
+name = "Household"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "seal:medical"]
+
+# A guardian: their own household only.
+[[permissions]]
+id = "household.own"
+default_roles = ["admin", "editor", "moderator", "support", "member"]
+
+# Staff: households with flags only (no sealed detail); verify pickup codes.
+[[permissions]]
+id = "household.view"
+default_roles = ["admin", "support"]
+
+# Staff: read sealed detail, a typed reason each time, logged per read.
+[[permissions]]
+id = "household.medical.view"
+default_roles = ["admin"]
+
+# Season setting, retention purge, the access log, delete requests.
+[[permissions]]
+id = "household.manage"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping"]
+
+# REL-18 portal home (/account): shown to members holding household.own, read live.
+[[portal]]
+id = "family"
+label = "Your family"
+href = "/me"
+blurb = "Kids, pickup people and contacts"
+order = 20
+perm = "household.own"

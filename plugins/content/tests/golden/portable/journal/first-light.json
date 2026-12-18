@@ -1,0 +1,14 @@
+{
+  "id": "01NOCFIRST",
+  "kind": "post",
+  "slug": "first-light",
+  "parent": "journal",
+  "title": "FIRST-LIGHT",
+  "status": "scheduled",
+  "order": 1,
+  "publish_at": 9000,
+  "published_at": null,
+  "settings": {},
+  "media": [],
+  "body": []
+}

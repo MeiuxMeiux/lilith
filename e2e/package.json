@@ -1,0 +1,14 @@
+{
+  "name": "@lilith/e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Real-browser flows (Playwright, headless Chromium, CDP virtual authenticator) against a temp-dir lilithd",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

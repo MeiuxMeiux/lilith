@@ -1,0 +1,42 @@
+# Runs (DD-06): scheduled seated runs. Templates generate runs (closed by default); a
+# global booking switch plus a per-run open flag; seats per dependent with timed holds;
+# every requirement provider must say yes in the confirm transaction; waitlist with timed
+# offers; list price + named promo frozen at hold; add-ons; coupons; refund tiers as data.
+# Own tables (runs_), additive, disabled = inert.
+id = "runs"
+name = "Runs"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# A guardian: hold, confirm, cancel and wait for their own dependents.
+[[permissions]]
+id = "runs.book"
+default_roles = ["admin", "editor", "moderator", "support", "member"]
+
+# Staff: templates, runs, prices, promos, coupons, add-ons, payments, moves, rain checks.
+[[permissions]]
+id = "runs.manage"
+default_roles = ["admin"]
+
+# Day-of crew (the phone panel): a run's manifest, headcount, checks, check-out and
+# incidents, on top of being assigned to that run. Every built-in role that can be
+# crew holds it by default; take it off a role (or give a custom role) in Roles.
+[[permissions]]
+id = "runs.day.view"
+default_roles = ["admin", "editor", "moderator", "support", "member"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping", "GET /api/runs", "GET /api/runs/{id}"]
+
+# REL-18 portal home (/account): shown to members holding runs.book, read live.
+[[portal]]
+id = "seats"
+label = "Your seats"
+href = "/me"
+blurb = "Trips you booked, and cancelling one"
+order = 10
+perm = "runs.book"

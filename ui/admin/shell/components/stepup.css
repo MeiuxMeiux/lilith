@@ -1,0 +1,5 @@
+:host { display: contents; }
+.body { display: grid; gap: var(--li-space-3); color: var(--li-text); font-family: var(--li-font-body); }
+.err { min-height: 1.5em; margin: 0; color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty { min-height: 0; }
+.row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--li-space-2); }

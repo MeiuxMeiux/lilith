@@ -1,0 +1,32 @@
+:host { display: grid; gap: var(--li-space-3); }
+:host([hidden]) { display: none; }
+.row { display: flex; align-items: center; gap: var(--li-space-3); }
+.bar {
+  --li-pct: 0%;
+  position: relative;
+  flex: 1;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--li-radius-pill);
+  background: var(--li-border);
+}
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--li-pct);
+  border-radius: inherit;
+  background: var(--li-accent);
+  transition: inline-size var(--li-motion-fast) var(--li-ease-out);
+}
+.bar.busy .fill { inline-size: 30%; animation: li-upload-busy 1.2s var(--li-ease-in-out) infinite; }
+@keyframes li-upload-busy { from { translate: -100% 0; } to { translate: 340% 0; } }
+.row li-button { min-inline-size: auto; }
+.status, .error { margin: 0; font-size: var(--li-text-sm); }
+.status { color: var(--li-muted); }
+.error { color: var(--li-danger); }
+.status:empty, .error:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+  .bar.busy .fill { animation: none; inline-size: 100%; opacity: 0.5; }
+}

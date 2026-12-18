@@ -1,0 +1,21 @@
+# Content settings, sections `identity` + `seo` + `contact` + `footer` (artist kit).
+# Paths in `unconfirmed` never render publicly; they show as to-dos in admin.
+unconfirmed = ["contact.location", "footer.blurb"]
+
+[identity]
+name = "{{title}}"
+kind = "Person"
+style = "plain"
+
+[seo]
+description = "{{title}}: mixes, gigs and bookings."
+
+[contact]
+email = "info@{{domain}}"
+booking_url = "/book"
+booking_label = "Book"
+location = ""
+
+[footer]
+blurb = ""
+legal = "© {{title}}"

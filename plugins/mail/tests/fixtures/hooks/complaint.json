@@ -1,0 +1,1 @@
+{"RecordType":"SpamComplaint","ID":42,"Type":"SpamComplaint","TypeCode":512,"Name":"Spam complaint","MessageID":"c0ffee00-nocturne-0003","MessageStream":"broadcast","Email":"reader@nocturne.example","From":"news@nocturne.example","BouncedAt":"2026-11-19T03:12:00Z","Inactive":true,"CanActivate":false,"Subject":"Nocturne monthly"}

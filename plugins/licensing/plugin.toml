@@ -1,0 +1,38 @@
+# Licensing (server half): license keys, signed Ed25519 leases, revocations. No network,
+# no prices. Hooks imply capabilities: migrations need "store:own", routes "http:routes".
+# "seal:licensing" seals the signing key in the vault; only the public key leaves.
+id = "licensing"
+name = "Licensing"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "seal:licensing", "admin:panels"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "licensing.issue"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "licensing.revoke"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "licensing.view"
+default_roles = ["admin", "support"]
+
+# L1-05: the Licences panel (li-admin-licences, ui/admin/licences).
+[[nav]]
+id = "licences"
+label = "Licences"
+perm = "licensing.view"
+tag = "li-admin-licences"
+keywords = ["license", "licence", "key", "seats", "devices", "revoke"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "POST /lease"]
+# L1-05: apps have no session; anansi caps size and rate (wire/anansi_policy.toml).
+anansi = ["POST /lease"]

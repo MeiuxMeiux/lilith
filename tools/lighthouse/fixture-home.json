@@ -1,0 +1,30 @@
+{
+ "lighthouseVersion": "13.6.0",
+ "requestedUrl": "http://127.0.0.1:8787/",
+ "finalDisplayedUrl": "http://127.0.0.1:8787/",
+ "configSettings": {
+  "formFactor": "mobile"
+ },
+ "categories": {
+  "performance": {
+   "id": "performance",
+   "title": "Performance",
+   "score": 1
+  },
+  "accessibility": {
+   "id": "accessibility",
+   "title": "Accessibility",
+   "score": 1
+  },
+  "best-practices": {
+   "id": "best-practices",
+   "title": "Best Practices",
+   "score": 1
+  },
+  "seo": {
+   "id": "seo",
+   "title": "SEO",
+   "score": 1
+  }
+ }
+}

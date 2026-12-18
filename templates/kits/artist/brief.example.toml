@@ -1,0 +1,33 @@
+# Artist brief (DS-56): one file fills the artist kit. `lilith new --brief brief.toml`
+# writes the site; `lilith kit check` lists every {{fill:<field>}} left. Flags win over the
+# top-level keys. No secrets here: the booking mailbox is a NAME, keys go in the vault panel.
+# Gigs are admin work (events), not brief fields.
+name = "nocturne"
+domain = "nocturne.example"
+profile = "site"
+kit = "artist"
+skin = "vesper"
+
+[artist]
+title = "Nocturne"
+tagline = "Late-night house and disco, mixed live."
+bio = [
+    "Nocturne plays long sets of house, disco and soul for rooms that stay up late.",
+    "Residencies, warehouse parties and private events; every set is mixed live.",
+]
+booking_mailbox = "booking"
+coin_slug = ""
+
+[artist.socials]
+soundcloud = "https://soundcloud.com/nocturne-example"
+youtube = "https://www.youtube.com/@nocturne-example"
+
+[[artist.mixes]]
+title = "Night Shift 01"
+url = "https://soundcloud.com/nocturne-example/night-shift-01"
+length = "1:02:00"
+genres = ["house", "disco"]
+
+[[artist.press]]
+quote = "A set that keeps the floor full until the lights come up."
+source = "Example Weekly"

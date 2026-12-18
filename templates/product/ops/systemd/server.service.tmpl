@@ -1,0 +1,62 @@
+# {{title}} server unit. Install as /etc/systemd/system/{{name}}.service (`lilith deploy
+# plan` prints the step; nothing here installs itself). Layout: /srv/{{name}} owned by the
+# {{name}} user: lilith.toml, releases/, current -> releases/<id>, data/ (the only
+# writable path). Binds loopback only; nginx (ops/nginx/site.conf) is the public face.
+[Unit]
+Description={{title}} server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{name}}
+Group={{name}}
+WorkingDirectory=/srv/{{name}}
+ExecStart=/srv/{{name}}/current/{{name}}-server --config /srv/{{name}}/lilith.toml --listen 127.0.0.1:8787 --ui /srv/{{name}}/ui-dist
+Restart=on-failure
+RestartSec=2s
+UMask=0077
+
+# filesystem: everything read-only except the data dir
+ProtectSystem=strict
+ReadWritePaths=/srv/{{name}}/data
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProcSubset=pid
+
+# privileges: none to gain, none held
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+RemoveIPC=yes
+PrivateUsers=yes
+
+# kernel and host
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+DevicePolicy=closed
+
+# network: unix + IP only (outbound goes through lilith-egress in-process)
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SocketBindAllow=tcp:8787
+SocketBindDeny=any
+
+# syscalls
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount @debug @obsolete @raw-io @reboot @swap @cpu-emulation @clock @module
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{w}}" height="{{h}}" viewBox="0 0 {{w}} {{h}}">
+<rect width="{{w}}" height="{{h}}" fill="{{bg}}"/>
+<rect x="{{pad}}" y="{{pad}}" width="{{bar_w}}" height="12" fill="{{accent}}"/>
+<text x="{{pad}}" y="{{y_kicker}}" font-weight="700" font-size="44" letter-spacing="6" fill="{{accent}}">{{kicker}}</text>
+<text x="{{pad}}" y="{{y_head1}}" font-weight="700" font-size="112" fill="{{text}}">{{headline_1}}</text>
+<text x="{{pad}}" y="{{y_head2}}" font-weight="700" font-size="112" fill="{{text}}">{{headline_2}}</text>
+<text x="{{pad}}" y="{{y_date}}" font-weight="700" font-size="64" fill="{{text}}">{{date}}</text>
+<text x="{{pad}}" y="{{y_time}}" font-weight="400" font-size="56" fill="{{accent}}">{{time}}</text>
+<text x="{{pad}}" y="{{y_venue}}" font-weight="700" font-size="48" fill="{{text}}">{{venue}}</text>
+<text x="{{pad}}" y="{{y_city}}" font-weight="400" font-size="40" fill="{{muted}}">{{city}}</text>
+<text x="{{pad}}" y="{{y_lineup}}" font-weight="400" font-size="40" fill="{{muted}}">{{lineup}}</text>
+<g opacity="{{qr_on}}"><rect x="{{qr_x}}" y="{{qr_y}}" width="{{qr_size}}" height="{{qr_size}}" fill="#ffffff"/>
+<svg x="{{qr_x}}" y="{{qr_y}}" width="{{qr_size}}" height="{{qr_size}}" viewBox="0 0 {{qr_side}} {{qr_side}}" shape-rendering="crispEdges"><path fill="#000000" d="{{qr_d}}"/></svg></g>
+<text x="{{pad}}" y="{{y_info}}" font-weight="700" font-size="36" fill="{{text}}">{{info}}</text>
+<text x="{{pad}}" y="{{y_foot}}" font-weight="400" font-size="32" fill="{{muted}}">{{footer}}</text>
+</svg>

@@ -1,0 +1,39 @@
+# Releases (BETA-REL-01): release manifests (version, channel, per-target size + sha256)
+# stored in the database, a beta-code gated downloads page rendered from the manifest
+# (never a bucket listing), local storage by default, an "installing an unsigned app"
+# help page, and rollback = point the channel at the previous manifest.
+id = "releases"
+name = "Releases"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /", "GET /install", "POST /unlock", "GET /dl/{grant}/{sha}"]
+anansi = ["POST /unlock"]
+
+# BETA-REL-01b: lilithd's admin API (/admin/api/releases*) checks this live per request;
+# publish, point, rollback and minting a code also need a 5-minute step-up.
+[[permissions]]
+id = "releases.manage"
+default_roles = ["admin"]
+
+# BETA-REL-01c admin panel li-releases (ui/admin/releases): listed only while enabled and
+# only to users holding releases.manage (the server filters the nav live, and gates the API).
+[[nav]]
+id = "releases"
+label = "Releases"
+perm = "releases.manage"
+keywords = ["releases", "downloads", "beta", "codes", "rollback"]
+
+# REL-18 portal home (/account): the downloads page (it gates each build itself).
+[[portal]]
+id = "downloads"
+label = "Downloads"
+href = "/p/releases"
+blurb = "The apps you have access to"
+order = 30

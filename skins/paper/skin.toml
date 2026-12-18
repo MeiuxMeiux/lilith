@@ -1,0 +1,11 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+name = "Paper"
+id = "paper"
+default_variant = "light"
+motion = "subtle"
+background = "ruled-lines"
+
+[fonts]
+display = "Lora"
+body = "Inter"
+mono = "JetBrains Mono"

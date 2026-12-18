@@ -1,0 +1,22 @@
+[package]
+name = "{{name}}-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# lilith libraries (W3-01, from lilith's src/new/libs.rs): a path to the lilith checkout
+# recorded by `lilith new`. The full host: http, plugins, packs, MCP, lilithd's boot.
+{{libs_server}}serde_json = "1"
+toml = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "signal", "macros"] }
+
+# One feature per plugin (the PLUGINS list in main.rs). lilithd links with its default
+# features off; each plugin feature turns on `lilithd/<id>` (and what it requires), so a
+# plugin missing here is not compiled in: no routes, jobs or tables (lilith notes/cli.md).
+# `lilith add <plugin>` / `lilith remove <plugin>` edit this table.
+[features]
+default = [{{plugins_toml}}]
+{{features_toml}}
+[lints]
+workspace = true

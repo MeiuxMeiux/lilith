@@ -1,0 +1,46 @@
+// the pure budget compare for `just lighthouse`.
+// Budgets are the kit budgets: four category scores, CLS, LCP and the size caps
+// (initial JS gz, font families + bytes, the largest image at 390 px as the hero). A metric the
+// report lacks is shown as '-' and not judged. Every miss is one line naming page and metric.
+export const CATS = ['performance', 'accessibility', 'best-practices', 'seo'];
+const SHORT = { performance: 'perf', accessibility: 'a11y', 'best-practices': 'bp', seo: 'seo' };
+const kb = (n) => Math.round(n / 102.4) / 10;
+
+/** Byte totals from the network-requests audit (transferSize is on-the-wire, i.e. gz). */
+export function sizes(lhr) {
+  const items = lhr?.audits?.['network-requests']?.details?.items;
+  if (!Array.isArray(items)) return {};
+  const sum = (t) => items.filter((i) => i.resourceType === t).reduce((a, i) => a + (i.transferSize || 0), 0);
+  const imgs = items.filter((i) => i.resourceType === 'Image').map((i) => i.transferSize || 0);
+  return { js: kb(sum('Script')), font: kb(sum('Font')), hero: kb(Math.max(0, ...imgs)) };
+}
+
+/** Judge one report (+ the font families the page loaded, or undefined) against the budget. */
+export function judge(lhr, budget, label, families) {
+  const row = { label }, fails = [];
+  const over = (k, v, cap, unit = '') => { row[k] = v; if (v > cap) fails.push(`${label}: ${k} ${v}${unit} > ${cap}${unit}`); };
+  for (const c of CATS) {
+    const score = lhr?.categories?.[c]?.score;
+    if (typeof score !== 'number') continue;
+    row[c] = Math.round(score * 100);
+    if (row[c] < budget[c]) fails.push(`${label}: ${SHORT[c]} ${row[c]} < ${budget[c]}`);
+  }
+  const num = (a) => lhr?.audits?.[a]?.numericValue;
+  if (typeof num('cumulative-layout-shift') === 'number')
+    over('cls', Math.round(num('cumulative-layout-shift') * 1000) / 1000, budget.cls);
+  if (typeof num('largest-contentful-paint') === 'number')
+    over('lcp', Math.round(num('largest-contentful-paint')), budget.lcp_ms, 'ms');
+  const s = sizes(lhr);
+  if (s.js !== undefined) over('js', s.js, budget.js_gz_kb, 'KB');
+  if (s.font !== undefined) over('font', s.font, budget.font_kb, 'KB');
+  if (s.hero !== undefined) over('hero', s.hero, budget.hero_kb, 'KB');
+  if (typeof families === 'number') over('families', families, budget.font_families);
+  return { row, fails };
+}
+
+/** One aligned line for the run summary. */
+export function line(row) {
+  const v = (k) => String(row[k] ?? '-').padStart(5);
+  return `${row.label.padEnd(18)} ${CATS.map((c) => SHORT[c] + v(c)).join('  ')}  cls ${v('cls')}  lcp ${v('lcp')}`
+    + `  js ${v('js')}  font ${v('font')}/${row.families ?? '-'}f  hero ${v('hero')}`;
+}

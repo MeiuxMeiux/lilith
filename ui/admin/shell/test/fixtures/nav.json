@@ -1,0 +1,8 @@
+{
+  "product": "Nocturne",
+  "panels": [
+    { "id": "skins", "label": "Skins", "tag": "li-skin-builder", "group": "Appearance", "plugin": "", "enabled": true },
+    { "id": "events", "label": "Events", "tag": "li-nocturne-events", "group": "Plugins", "plugin": "nocturne-events", "enabled": true, "hint": "G E" },
+    { "id": "guestlist", "label": "Guest list", "tag": "li-nocturne-guests", "group": "Plugins", "plugin": "nocturne-guests", "enabled": false }
+  ]
+}

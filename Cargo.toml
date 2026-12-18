@@ -1,0 +1,86 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lilith-kernel",
+    "crates/lilith-store",
+    "crates/lilith-auth",
+    "crates/lilith-vault",
+    "crates/lilith-egress",
+    "crates/lilith-ledger",
+    "crates/lilith-storage",
+    "crates/lilith-skin",
+    "crates/lilith-sdk",
+    "crates/lilith-mcp",
+    "crates/lilith-client",
+    "crates/lilith-cli",
+    "crates/lilith-anansi",
+    "crates/lilith-momus",
+    "crates/lilith-media",
+    "crates/lilith-echo",
+    "crates/lilith-poster",
+    "crates/lilith-search",
+    "crates/lilith-pay",
+    "crates/lilith-pricing",
+    "crates/lilith-heimdall",
+    "crates/lilith-update",
+    "apps/lilithd",
+    "plugins/content",
+    "plugins/mail",
+    "plugins/backups",
+    "plugins/roadmap",
+    "plugins/coin",
+    "plugins/curtain",
+    "plugins/events",
+    "plugins/media",
+    "plugins/community",
+    "plugins/desk",
+    "plugins/genart",
+    "plugins/changelog",
+    "plugins/licensing",
+    "plugins/telemetry",
+    "plugins/credits",
+    "plugins/commerce",
+    "plugins/pricing",
+    "plugins/intake",
+    "plugins/sms",
+    "plugins/tickets",
+    "plugins/dantalion",
+    "plugins/channels",
+    "plugins/releases",
+    "plugins/calendar",
+    "plugins/visits",
+    "plugins/waivers",
+    "plugins/household",
+    "plugins/runs",
+    "plugins/crew",
+    "plugins/funnels",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.91"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stderr = "allow"
+
+# Server-side crates favour speed; the CLI binary favours size (below).
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+opt-level = 3
+
+[profile.release.package.lilith-cli]
+opt-level = "s"

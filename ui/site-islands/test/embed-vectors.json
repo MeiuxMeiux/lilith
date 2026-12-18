@@ -1,0 +1,8 @@
+[
+  ["soundcloud", "nocturne/after-hours-01", "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnocturne%2Fafter-hours-01&auto_play=true&show_artwork=true&visual=true&sharing=false&download=false&buying=false"],
+  ["soundcloud", "nocturne/sets/late-set", "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnocturne%2Fsets%2Flate-set&auto_play=true&show_artwork=true&visual=true&sharing=false&download=false&buying=false"],
+  ["youtube", "dQw4w9WgXcQ", "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1"],
+  ["mixcloud", "nocturne/live-at-dusk", "https://player-widget.mixcloud.com/widget/iframe/?autoplay=1&feed=%2Fnocturne%2Flive-at-dusk%2F"],
+  ["spotify", "playlist/37i9dQZF1DX0XUsuxWHRQd", "https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUsuxWHRQd"],
+  ["bandcamp", "album=1234567", "https://bandcamp.com/EmbeddedPlayer/album=1234567/size=large/tracklist=false/transparent=true/"]
+]

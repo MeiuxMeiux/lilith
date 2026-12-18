@@ -1,0 +1,30 @@
+:host { display: block; }
+:host([hidden]) { display: none; }
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--li-radius-md);
+  background: var(--li-surface);
+  cursor: crosshair;
+}
+.img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.mark {
+  position: absolute;
+  inset-inline-start: var(--li-fx, 50%);
+  inset-block-start: var(--li-fy, 50%);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  translate: -50% -50%;
+  border: 2px solid var(--li-on-accent);
+  border-radius: var(--li-radius-pill);
+  background: var(--li-accent);
+  box-shadow: var(--li-shadow-sm);
+  transition: inset var(--li-motion-fast) var(--li-ease-out);
+}
+.mark:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+:host([disabled]) .frame { cursor: default; }
+:host([disabled]) .mark { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) {
+  .mark { transition: none; }
+}

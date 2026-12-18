@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lilith</title>
+  <link rel="stylesheet" href="kit/tokens.css">
+  <link rel="stylesheet" href="kit/skin.css">
+  <link rel="stylesheet" href="kit/base.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="kit/li-kit.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <h1>Lilith</h1>
+      <p class="status" role="status"><span class="dot" id="core-dot" data-state="wait"></span>Core: <span id="core">checking</span></p>
+    </header>
+    <section class="card" aria-labelledby="signin-h">
+      <h2 id="signin-h">Sign in</h2>
+      <p class="muted">Sign in with your passkey on your Lilith server. Your browser opens the
+        server's sign-in page; no key or password passes through this app.</p>
+      <form id="signin" class="row" novalidate>
+        <li-input id="server" name="server" type="url" label="Server URL" required
+          placeholder="https://admin.nocturne.example" hint="https only" autocomplete="url"></li-input>
+        <li-button type="submit">Open sign-in</li-button>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="update-h">
+      <h2 id="update-h">Updates</h2>
+      <p id="update" class="muted">Checking</p>
+      <li-button variant="secondary" id="recheck">Check again</li-button>
+    </section>
+    <section class="card" aria-labelledby="diag-h">
+      <h2 id="diag-h">Diagnostics</h2>
+      <p class="muted">Saves a redacted .tar (versions and the recent log, no secrets or keys)
+        to a file you pick. Nothing is sent anywhere.</p>
+      <p id="diag" class="muted" role="status">Not saved yet</p>
+      <li-button variant="secondary" id="save-diag">Save diagnostics</li-button>
+    </section>
+  </main>
+</body>
+</html>

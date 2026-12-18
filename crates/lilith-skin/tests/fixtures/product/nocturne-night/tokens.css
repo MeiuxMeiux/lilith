@@ -1,0 +1,54 @@
+/* Fixture product pack "nocturne-night" (tokens copied from vesper): near-black velvet, bone ivory, old gilt and oxblood. Luxury gothic, SFW.
+   Vesper palette (--v-* tokens). Dark is
+   the default; light is a bone-parchment variant. Raw colors live only here; #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Fraunces", ui-serif, Georgia, serif;
+  --li-font-body: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "Victor Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #07060a;
+  --li-on-bg: #efe7da;
+  --li-surface: #151018;
+  --li-on-surface: #efe7da;
+  --li-text: #efe7da;
+  --li-muted: #a59a90;
+  --li-on-muted: #07060a;
+  --li-accent: #c9a84c;
+  --li-on-accent: #07060a;
+  --li-accent-text: #e8c873;
+  --li-danger: #e0675f;
+  --li-on-danger: #07060a;
+  --li-ok: #7cc495;
+  --li-on-ok: #07060a;
+  --li-border: #3b3020;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #030205;
+  --li-shadow-sm: 0 1px 2px #00000099;
+  --li-shadow-md: 0 8px 28px #000000b3;
+  --li-glow: 0 0 28px #c9a84c33;
+  --li-texture: radial-gradient(120% 70% at 50% -10%, #3a0d18, transparent 55%);
+}
+[data-theme="light"] {
+  --li-bg: #f6f0e6;
+  --li-on-bg: #1f1520;
+  --li-surface: #fffaf2;
+  --li-on-surface: #1f1520;
+  --li-text: #1f1520;
+  --li-muted: #6a5f58;
+  --li-on-muted: #ffffff;
+  --li-accent: #8e1b2a;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #7a1724;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #e2d6c3;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fcf9f4;
+  --li-shadow-sm: 0 1px 2px #1f15201f;
+  --li-shadow-md: 0 8px 28px #1f152029;
+  --li-glow: 0 0 24px #7d663033;
+  --li-texture: radial-gradient(120% 70% at 50% -10%, #ead9c2, transparent 55%);
+}

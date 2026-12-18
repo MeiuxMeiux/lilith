@@ -1,0 +1,5 @@
+status 200
+content-type: application/xml; charset=UTF-8
+
+<?xml version='1.0' encoding='UTF-8'?>
+<InitiateMultipartUploadResult><UploadId>nocturne-upload-2</UploadId></InitiateMultipartUploadResult>

@@ -1,0 +1,27 @@
+{
+ "month": "2026-11",
+ "now_ms": 1794787200000,
+ "entries": [
+  {"id": "01J00000000000000000000001", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 1234567, "reserved_micros": 1234567, "day": "2026-11-02", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000002", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 2000001, "reserved_micros": 2000001, "day": "2026-11-03", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000003", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 500000, "reserved_micros": 500000, "day": "2026-11-04", "month": "2026-11", "status": "held", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000004", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 9000000, "reserved_micros": 9000000, "day": "2026-11-05", "month": "2026-11", "status": "released", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000005", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 0, "reserved_micros": 1, "day": "2026-11-06", "month": "2026-11", "status": "expired", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000006", "scope": "ai.images", "plugin": "ai", "provider": "nocturne-images", "units": 1, "micros": 7000000, "reserved_micros": 7000000, "day": "2026-10-07", "month": "2026-10", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000007", "scope": "ai.text", "plugin": "ai", "provider": "nocturne-text", "units": 1200, "micros": 99999, "reserved_micros": 99999, "day": "2026-11-08", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000008", "scope": "ai.text", "plugin": "ai", "provider": "nocturne-text", "units": 3, "micros": 1, "reserved_micros": 1, "day": "2026-11-09", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000009", "scope": "mail.send", "plugin": "mail", "provider": "nocturne-send", "units": 450, "micros": 450000, "reserved_micros": 450000, "day": "2026-11-01", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000010", "scope": "mail.send", "plugin": "mail", "provider": "nocturne-send", "units": 50, "micros": 50000, "reserved_micros": 50000, "day": "2026-11-02", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000011", "scope": "mail.send", "plugin": "mail", "provider": "nocturne-send", "units": 999, "micros": 999000, "reserved_micros": 999000, "day": "2026-11-03", "month": "2026-11", "status": "released", "created_ms": 0, "expires_ms": 0},
+  {"id": "01J00000000000000000000012", "scope": "storage.r2", "plugin": "storage", "provider": "nocturne-r2", "units": 0, "micros": 9999, "reserved_micros": 9999, "day": "2026-11-04", "month": "2026-11", "status": "committed", "created_ms": 0, "expires_ms": 0}
+ ],
+ "caps": [
+  {"seq": 1, "scope": "ai.images", "period": "month", "cap_micros": 5000000, "set_ms": 0, "set_by": "owner"},
+  {"seq": 2, "scope": "ai.images", "period": "day", "cap_micros": 1000000, "set_ms": 0, "set_by": "owner"},
+  {"seq": 3, "scope": "ai.images", "period": "month", "cap_micros": 4000000, "set_ms": 0, "set_by": "owner"},
+  {"seq": 4, "scope": "ai.text", "period": "month", "cap_micros": 1000000, "set_ms": 0, "set_by": "owner"},
+  {"seq": 5, "scope": "mail.send", "period": "month", "cap_micros": 1000000, "set_ms": 0, "set_by": "owner"}
+ ],
+ "storage": {"class_a": 900000, "class_b": 10000000, "puts": 800000, "gets": 6000000, "heads": 4000000, "deletes": 50000, "signs": 50000},
+ "free_tier": {"mail_messages": 3000, "storage_class_a": 1000000, "storage_class_b": 10000000}
+}

@@ -1,0 +1,11 @@
+slug = "pricing"
+title = "Pricing"
+summary = "Simple plans."
+[[blocks]]
+kind = "plan"
+heading = "Free"
+body = "Notes and tasks for one person."
+[[blocks]]
+kind = "plan"
+heading = "Plus"
+body = "Sync across devices and shared spaces."

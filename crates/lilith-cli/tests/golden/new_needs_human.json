@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "needs_human",
+    "instruction": "check the directory, then re-run with --yes to scaffold into it",
+    "message": "<tmp>/n is not empty and holds no lilith.toml; pass --yes to scaffold into it",
+    "needs_human": true
+  },
+  "ok": false,
+  "schema": "lilith.cli/new@2"
+}

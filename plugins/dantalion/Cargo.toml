@@ -1,0 +1,35 @@
+[package]
+name = "lilith-plugin-dantalion"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+lilith-search = { path = "../../crates/lilith-search" }
+# W7-03 agent tools implement lilith-mcp's PluginTool (run on a bound caps::Ctx).
+lilith-mcp = { path = "../../crates/lilith-mcp" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# Authors are stored as SHA-256 hex only (sha2 0.11 already locked).
+sha2 = "0.11"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

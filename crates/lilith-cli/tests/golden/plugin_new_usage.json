@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "usage",
+    "message": "bad plugin id \"Bad_Id\": use [a-z][a-z0-9-]*, at most 48 bytes, no trailing or doubled '-'"
+  },
+  "ok": false,
+  "schema": "lilith.cli/plugin-new@2"
+}

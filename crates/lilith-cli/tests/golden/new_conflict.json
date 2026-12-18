@@ -1,0 +1,72 @@
+{
+  "data": {
+    "conflict": [
+      "README.md"
+    ],
+    "created": [],
+    "dir": "<tmp>/n",
+    "git": "skipped",
+    "next": [
+      "review the conflicting files by hand; lilith never overwrites them",
+      "cd <tmp>/n && just check && just test",
+      "sign in with a passkey and enter keys in the admin panel (vault)",
+      "no remote was added; create a private hosted repo yourself if you want one"
+    ],
+    "unchanged": [
+      "lilith.toml",
+      "justfile",
+      "Cargo.toml",
+      "rust-toolchain.toml",
+      ".gitignore",
+      "AGENTS.md",
+      "apps/server/Cargo.toml",
+      "apps/server/src/main.rs",
+      "apps/server/src/load.rs",
+      "ops/just/server.just",
+      "ops/systemd/server.service",
+      "ops/nginx/site.conf",
+      "site/pages/home.toml",
+      "mail/welcome.md",
+      "brand/brand.toml",
+      "ops/README.md",
+      "ops/just/noah.just",
+      ".githooks/pre-commit",
+      "ops/just/tiamat.just",
+      "ops/bael.toml",
+      "ops/just/bael.just",
+      "docs/guide/01-start.md",
+      "docs/guide/shots/start.svg",
+      "ops/demo.toml",
+      "ops/just/thoth.just",
+      "notes/leviathan.md",
+      "docs/CARDS.md",
+      "CLAUDE.md",
+      "docs/HANDOFF.md",
+      "docs/plans/README.md",
+      "ops/just/jiva.just",
+      "scripts/check.sh",
+      "ops/just/uitest.just",
+      "scripts/uitest/package.json",
+      "scripts/uitest/package-lock.json",
+      "scripts/uitest/fixture.sh",
+      "scripts/uitest/matrix.mjs",
+      "scripts/uitest/lib.mjs",
+      "scripts/uitest/probes.mjs",
+      "scripts/uitest/known.mjs",
+      "scripts/uitest/flows/README.md",
+      "scripts/lighthouse/run.sh",
+      "scripts/lighthouse/lh.mjs",
+      "scripts/lighthouse/budget.mjs",
+      "scripts/lighthouse/budget.json",
+      "scripts/lighthouse/proxy.mjs",
+      "Cargo.lock"
+    ]
+  },
+  "error": {
+    "code": "conflict",
+    "instruction": "review data.conflict by hand; lilith never overwrites them",
+    "message": "1 file(s) differ; none overwritten"
+  },
+  "ok": false,
+  "schema": "lilith.cli/new@2"
+}

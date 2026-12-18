@@ -1,0 +1,19 @@
+[package]
+name = "lilith-ledger"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-store = { path = "../lilith-store" }
+lilith-auth = { path = "../lilith-auth" }
+lilith-egress = { path = "../lilith-egress" }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"

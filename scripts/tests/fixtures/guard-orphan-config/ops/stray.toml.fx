@@ -1,0 +1,2 @@
+[stray]
+level = 3

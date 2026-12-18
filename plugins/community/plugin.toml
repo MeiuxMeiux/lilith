@@ -1,0 +1,29 @@
+# Community: nested comments on content nodes (N7-01); votes, polls, moderation and
+# notifications follow (N7-02..08). Hooks imply capabilities: migrations need
+# "store:own", routes "http:routes". Own tables only; content is reached via host ports.
+id = "community"
+name = "Community"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "community.moderate"
+default_roles = ["admin", "moderator"]
+
+[[permissions]]
+id = "community.vote"
+default_roles = ["admin", "editor", "moderator", "support", "member"]
+
+# W4-04d: PUT /mod/rules (hold rules) is admin-only; moderators read them. Owner holds "*".
+[[permissions]]
+id = "community.rules"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /thread/{node}", "GET /c/{subject}"]

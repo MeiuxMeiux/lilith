@@ -1,0 +1,37 @@
+//! {{title}} command line. std only: it runs on any Linux box with no runtime.
+//! Add pieces with `lilith add <organ>`; this binary never pulls in a web stack.
+
+fn usage() -> &'static str {
+    "usage: {{name}} [version|help]"
+}
+
+fn run(args: &[String]) -> Result<String, String> {
+    match args.first().map(String::as_str) {
+        None | Some("help" | "--help" | "-h") => Ok(usage().into()),
+        Some("version" | "--version") => Ok(format!("{{name}} {}", env!("CARGO_PKG_VERSION"))),
+        Some(other) => Err(format!("unknown command {other:?}\n{}", usage())),
+    }
+}
+
+fn main() -> std::process::ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match run(&args) {
+        Ok(out) => {
+            println!("{out}");
+            std::process::ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("{e}");
+            std::process::ExitCode::from(2)
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn version_and_unknown() {
+        assert!(super::run(&["version".into()]).is_ok());
+        assert!(super::run(&["nope".into()]).is_err());
+    }
+}

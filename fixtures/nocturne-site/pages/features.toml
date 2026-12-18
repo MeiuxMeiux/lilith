@@ -1,0 +1,19 @@
+slug = "features"
+title = "Features"
+summary = "What ships in every Nocturne Studio product."
+[[blocks]]
+kind = "list"
+heading = "Site and content"
+items = ["Pages stored as blocks and rendered on the server", "Drafts, scheduled publishing and full revision history", "Search built in, with no outside service", "Export and import as plain JSON and Markdown"]
+[[blocks]]
+kind = "list"
+heading = "Accounts and admin"
+items = ["Passkey sign-in, no passwords", "Six roles checked against the database on every request", "Step-up checks before keys, devices, backups or plugin installs", "A hash-chained audit log you can verify"]
+[[blocks]]
+kind = "list"
+heading = "Secrets and spending"
+items = ["A write-only vault: you see a fingerprint and the last four characters", "Every outbound request goes through one allowlisted gate", "Paid services start with a zero budget"]
+[[blocks]]
+kind = "list"
+heading = "Look and extend"
+items = ["Skins built from design tokens", "Plugins that own their tables and go inert when disabled", "One interface for the site, the admin and the desktop app"]

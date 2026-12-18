@@ -1,0 +1,5 @@
+status 403
+content-type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>InvalidAccessKeyId</Code><Message>The access key ID you provided does not exist.</Message></Error>

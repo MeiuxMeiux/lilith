@@ -1,0 +1,3 @@
+{"kind":"calendar#event","id":"ID","status":"confirmed","summary":"Nocturne: Lantern Hall",
+ "start":{"dateTime":"2026-11-28T15:00:00-05:00","timeZone":"America/New_York"},
+ "end":{"dateTime":"2026-11-28T20:00:00-05:00","timeZone":"America/New_York"}}

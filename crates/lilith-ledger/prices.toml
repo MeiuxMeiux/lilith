@@ -1,0 +1,26 @@
+# The ONE price table (card W5-06). Integer micro-dollars per unit (1 USD = 1_000_000).
+# Keys are `source.item`; every known key must appear once. Floats, negatives and unknown
+# keys are refused at load. Paid things still default to a $0 cap: a price is not a budget.
+[art]
+image_512 = 20_000
+image_1024 = 40_000
+image_2048 = 80_000
+
+[ci]
+linux_minute = 8_000
+
+[mail]
+send_1k = 100_000
+
+[sms]
+# sms.* are placeholder estimates: the keeper verifies them before any live registration.
+# One outbound SMS segment (the sms plugin reserves this per message).
+segment = 10_000
+# Setup wizard (W5-12a): one-time brand and campaign registration, monthly fees.
+brand_once = 4_000_000
+campaign_once = 15_000_000
+campaign_month = 10_000_000
+number_month = 1_150_000
+
+[storage]
+op_1k = 5_000

@@ -1,0 +1,43 @@
+id = "nocturne-tools"
+name = "Nocturne tools"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_tools.view"
+default_roles = ["admin", "editor", "moderator", "support"]
+
+[[permissions]]
+id = "nocturne_tools.manage"
+default_roles = ["admin"]
+
+[[nav]]
+id = "overview"
+label = "Overview"
+perm = "nocturne_tools.view"
+space = "home"
+
+[[nav]]
+id = "whats-new"
+label = "What changed"
+perm = "nocturne_tools.view"
+space = "home"
+
+[[nav]]
+id = "exports"
+label = "Exports"
+perm = "nocturne_tools.manage"
+space = "settings"
+
+[[nav]]
+id = "imports"
+label = "Imports"
+perm = "nocturne_tools.manage"
+space = "settings"
+
+[[nav]]
+id = "audit"
+label = "Audit trail"
+perm = "nocturne_tools.manage"
+space = "settings"

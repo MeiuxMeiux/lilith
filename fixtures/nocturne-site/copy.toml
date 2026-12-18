@@ -1,0 +1,10 @@
+[cta]
+primary = "Join the waitlist"
+secondary = "See features"
+
+[footer]
+blurb = "Nocturne Studio scaffolds and runs complete product monorepos."
+legal = "Beta software. You run it on your own machine."
+
+[nav]
+items = ["Features", "Why-Tauri", "Changelog", "Roadmap", "Waitlist"]

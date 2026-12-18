@@ -1,0 +1,45 @@
+id = "nocturne-help"
+name = "Nocturne help"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_help.view"
+default_roles = ["support", "admin"]
+
+[[permissions]]
+id = "nocturne_help.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "support"
+label = "Support"
+order = 70
+landing = "tickets"
+home_for = ["support"]
+
+[[nav]]
+id = "tickets"
+label = "Tickets"
+perm = "nocturne_help.view"
+
+[[nav]]
+id = "macros"
+label = "Macros"
+perm = "nocturne_help.manage"
+
+[[nav]]
+id = "inbox"
+label = "Inbox"
+perm = "nocturne_help.view"
+
+[[nav]]
+id = "sla"
+label = "SLA"
+perm = "nocturne_help.view"
+
+[[nav]]
+id = "kb"
+label = "Knowledge base"
+perm = "nocturne_help.view"

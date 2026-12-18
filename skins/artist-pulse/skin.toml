@@ -1,0 +1,24 @@
+# Artist kit flavor (DS-57). Strobe energy: tight blocks, loud type, a lime flash on deep navy.
+# Data only: fonts from ui/kit/fonts/fonts.toml, motion from the li-textfx registry, no assets.
+name = "Pulse"
+id = "artist-pulse"
+default_variant = "dark"
+motion = "lively"
+background = "gradient-drift"
+
+[fonts]
+display = "Outfit"
+body = "Inter"
+mono = "JetBrains Mono"
+
+[layout]
+header = "sticky"
+hero = "full-bleed"
+rhythm = "tight"
+
+[motion_preset]
+heading = "cascade"
+subheading = "cascade"
+reveal = "rise"
+stagger_ms = 50
+transition = 220

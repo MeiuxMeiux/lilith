@@ -1,0 +1,61 @@
+# {{title}} public vhost for {{domain}}. Install as /etc/nginx/sites-available/{{name}}.conf
+# (`lilith deploy plan` prints the step; nothing here installs or reloads itself). TLS
+# certificate paths are filled by the operator on the box; no key lives in this repo.
+# The app sets its own strict CSP and security headers: this file never adds, weakens or
+# replaces them, and loads nothing from a third-party origin.
+
+upstream {{name}}_server {
+    server 127.0.0.1:8787;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name {{domain}};
+    # HTTP-01 challenges are answered here, before any certificate exists (the 443 block
+    # cannot load until one does); the operator's ACME client writes to this webroot
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/acme;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name {{domain}};
+
+    # ssl_certificate     /etc/ssl/{{name}}/fullchain.pem;  # operator fills on the box
+    # ssl_certificate_key /etc/ssl/{{name}}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    server_tokens off;
+    client_max_body_size 25m;
+    client_body_timeout 30s;
+
+    # dotfiles (.git, .env, ...) are never served; /.well-known/ reaches the app
+    # (security.txt, RFC 9116) and ACME
+    location ~ /\.(?!well-known/) {
+        deny all;
+        return 404;
+    }
+
+    location / {
+        proxy_pass http://{{name}}_server;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        # nginx is the one trusted proxy: the client address is set here, once,
+        # replacing anything the client sent
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Real-IP "";
+        proxy_read_timeout 60s;
+        proxy_redirect off;
+        # the app's Content-Security-Policy and other headers pass through untouched
+    }
+}

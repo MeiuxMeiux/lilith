@@ -1,0 +1,36 @@
+/* Mailboxes: address rail + virtualized thread list + thread view. Mobile first: one
+   column; the rail wraps (never scrolls sideways). From 48rem the rail is a column beside
+   the list. Every scroller has the theme's thin scrollbar. */
+.boxes { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.rail { display: flex; flex-wrap: wrap; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+.count { display: inline-block; min-inline-size: 1.25rem; padding: 0 var(--li-space-1); margin-inline-start: var(--li-space-1); text-align: center; font-size: var(--li-text-xs, var(--li-text-sm)); color: var(--li-on-accent, var(--li-bg)); background: var(--li-accent); border-radius: var(--li-radius-pill); }
+.chip { display: inline-block; padding: 0 var(--li-space-2); font-size: var(--li-text-sm); border: 1px solid var(--li-border); border-radius: var(--li-radius-pill); color: var(--li-muted); }
+.chip.held, .chip.unverified { color: var(--li-danger); border-color: var(--li-danger); }
+.chip.ok { color: var(--li-accent-text); border-color: var(--li-accent-text); }
+.banner { padding: var(--li-space-2) var(--li-space-3); font-size: var(--li-text-sm); color: var(--li-on-surface); background: var(--li-surface); border: 1px solid var(--li-accent); border-radius: var(--li-radius-sm); margin: 0; }
+.vlist, .paste, .frame-wrap { scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+.vlist::-webkit-scrollbar, .paste::-webkit-scrollbar { inline-size: 0.5rem; block-size: 0.5rem; }
+.vlist::-webkit-scrollbar-thumb, .paste::-webkit-scrollbar-thumb { background: var(--li-scrollbar-thumb); border-radius: var(--li-radius-pill); }
+.vlist::-webkit-scrollbar-track, .paste::-webkit-scrollbar-track { background: var(--li-scrollbar-track); }
+.vlist { max-block-size: min(60vh, 36rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; min-inline-size: 0; border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.vlist ul { margin: 0; padding: 0; list-style: none; }
+.trow { box-sizing: border-box; block-size: 4.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 0 var(--li-space-2); padding: 0 var(--li-space-3); border-block-end: 1px solid var(--li-border); cursor: pointer; color: inherit; background: none; inline-size: 100%; text-align: start; font: inherit; border-inline: 0; border-block-start: 0; }
+.trow:hover, .trow[aria-current='true'] { background: var(--li-surface); }
+.trow:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: -2px; }
+.trow .subj, .trow .peer { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+.trow.unread .subj { font-weight: 700; }
+.trow .peer, .trow .when { font-size: var(--li-text-sm); color: var(--li-muted); }
+.msg { display: grid; gap: var(--li-space-2); padding: var(--li-space-3); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+.msg.out { background: var(--li-surface); }
+.frame { display: block; inline-size: 100%; block-size: 24rem; border: 0; background: var(--li-bg); border-radius: var(--li-radius-sm); }
+.atts { display: flex; flex-wrap: wrap; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; }
+.acard { display: grid; gap: var(--li-space-2); }
+.fwds { display: grid; gap: var(--li-space-1); margin: 0; padding: 0; list-style: none; }
+.fwds li { display: flex; flex-wrap: wrap; gap: var(--li-space-2); align-items: center; min-inline-size: 0; }
+@media (min-width: 48rem) {
+  .boxes.split { grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; }
+  .boxes.split .rail { flex-direction: column; flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trow { transition: background-color 120ms ease; }
+}

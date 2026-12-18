@@ -1,0 +1,1 @@
+{"RecordType":"Delivery","ServerID":23,"MessageStream":"outbound","MessageID":"0a1b2c3d-nocturne-fixture","Recipient":"reader@nocturne.example","Tag":"welcome","DeliveredAt":"2026-11-19T03:13:00Z","Details":"Test delivery webhook details"}

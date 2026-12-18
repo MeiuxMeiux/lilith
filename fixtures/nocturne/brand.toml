@@ -1,0 +1,16 @@
+name = "Nocturne"
+tagline = "Quiet tools for late-night focus."
+mark = "mark.svg"
+
+[palette]
+bg = "#0e1016"
+surface = "#171a23"
+text = "#e8eaf0"
+muted = "#9aa1b2"
+accent = "#7c8cff"
+accent-contrast = "#0e1016"
+
+[fonts]
+display = "Fraunces"
+body = "Inter"
+mono = "JetBrains Mono"

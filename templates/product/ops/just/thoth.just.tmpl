@@ -1,0 +1,13 @@
+# thoth organ: picture guides from docs/guide (one source: web guide + in-app Help)
+# capture docs/guide/shots from the site in demo mode (ops/demo.toml enabled = true, never in prod)
+shots:
+    test -f tools/shots/shots.mjs || { echo "add tools/shots/shots.mjs: one capture per picture the guide names"; exit 2; }
+    prlimit --core=1 nice -n 10 node tools/shots/shots.mjs docs/guide/shots
+
+# fail on a missing or unused picture, missing alt text, or demo mode in production
+guide-lint:
+    lilith guide lint
+
+# lint, then write target/guide (help.json for the Help reader + the static guide)
+guide:
+    lilith guide build

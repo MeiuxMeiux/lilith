@@ -1,0 +1,16 @@
+# Sample site for the fictional product Nocturne. Procedural look only: palette tokens and CSS gradients, no images.
+name = "Nocturne Studio"
+tagline = "One command, one complete product."
+
+[palette]
+bg = "#0b0d12"
+surface = "#151925"
+text = "#eceef4"
+muted = "#a0a7b8"
+accent = "#9b8cff"
+accent-contrast = "#0b0d12"
+
+[fonts]
+display = "Fraunces"
+body = "Inter"
+mono = "JetBrains Mono"

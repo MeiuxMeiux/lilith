@@ -1,0 +1,19 @@
+{
+  "name": "@lilith/admin-releases",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "li-releases: release manifests per channel (version, per-target size + sha256), current pointer, rollback log; publish / point back / rollback / mint beta code behind step-up (Svelte 5 custom elements, kit build)",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "happy-dom": "21.0.4",
+    "svelte": "5.57.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

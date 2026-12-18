@@ -1,0 +1,24 @@
+# Credits (W5-05a): integer credit units per member or guest. Daily free grant, purchased
+# packs, admin grants, reserve -> settle | release | refund, entitlements, day caps.
+# W5-05b: member routes (/me, /me/history) and admin grants under /p/credits.
+# Own tables only (credits_*), migrations additive, disabled = inert, never deletes.
+id = "credits"
+name = "Credits"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+# Grants and caps, read live by the host on every request (no route raises a cap).
+settings = "settings.schema.json"
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled. Owner holds "*".
+# Credits are units, not money: admin grants need no step-up, but every one is audited.
+[[permissions]]
+id = "credits.grant"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping"]

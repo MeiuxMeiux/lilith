@@ -1,0 +1,20 @@
+{
+  "/": {
+    "accessibility": 100,
+    "best-practices": 100,
+    "performance": 100,
+    "seo": 100
+  },
+  "/features": {
+    "accessibility": 100,
+    "best-practices": 100,
+    "performance": 100,
+    "seo": 100
+  },
+  "/waitlist": {
+    "accessibility": 100,
+    "best-practices": 100,
+    "performance": 100,
+    "seo": 100
+  }
+}

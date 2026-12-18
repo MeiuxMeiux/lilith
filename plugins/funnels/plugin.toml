@@ -1,0 +1,42 @@
+# Funnels (F8-06): ordered steps (landing, capture, thank-you, download), weighted
+# variants with draft/live state, sticky assignment from a keyed hash of a first-party
+# id (never an IP), and a lead store with the address sealed. The plugin sends nothing:
+# bot check, mail subscribe and session are host traits. Own tables (funnels_*),
+# additive, disabled = inert.
+id = "funnels"
+name = "Funnels"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+# "seal:funnels": lead addresses are sealed and MACed by the vault (host Sealer).
+capabilities = ["store:own", "http:routes", "admin:panels", "seal:funnels"]
+
+# See funnels, steps, variants and conversion counts.
+[[permissions]]
+id = "funnels.view"
+default_roles = ["admin"]
+
+# Edit steps and variants, and put a variant live.
+[[permissions]]
+id = "funnels.edit"
+default_roles = ["admin"]
+
+# See leads (masked) and move their status.
+[[permissions]]
+id = "funnels.leads"
+default_roles = ["admin"]
+
+# L1-10: the Funnels panel (li-admin-funnels, ui/admin/funnels).
+[[nav]]
+id = "funnels"
+label = "Funnels"
+perm = "funnels.view"
+tag = "li-admin-funnels"
+keywords = ["funnel", "landing", "waitlist", "sign-up", "leads", "conversion", "newsletter"]
+
+# Plugin routes are deny by default (session, and CSRF on non-GET). F8-07: live steps
+# answer anonymously, with no script; the capture POST runs the host's anansi guard.
+[routes]
+public = ["GET /ping", "GET /{slug}", "GET /{slug}/{pos}", "POST /{slug}/{pos}"]
+anansi = ["POST /{slug}/{pos}"]

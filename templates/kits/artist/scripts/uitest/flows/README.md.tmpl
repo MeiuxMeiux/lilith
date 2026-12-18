@@ -1,0 +1,6 @@
+# flows/
+
+Each `*.mjs` here exports `run({ base, launch, engines })` and resolves to
+`[{ name, bad: [] }]`; `matrix.mjs` runs them after the page matrix (`--only <file stem>`
+selects one), each within 180 s unless the module exports `limit` (ms). Add a flow per
+journey the site promises (booking, contact, skin dock, owner setup) as it lands.

@@ -1,0 +1,21 @@
+# Funnel starter (F8-08): a newsletter sign-up.
+title = "Nocturne letters"
+
+[[steps]]
+kind = "landing"
+headline = "Letters from Nocturne"
+text = "One short letter a month: what we built, what we learned, what is next."
+button = "Read the letters"
+
+[[steps]]
+kind = "capture"
+headline = "Get the next letter"
+text = "Monthly, short, and easy to leave."
+button = "Subscribe"
+consent = "I agree to get the Nocturne newsletter by email. I can unsubscribe at any time."
+
+[[steps]]
+kind = "thank_you"
+headline = "Almost there"
+text = "Check your mail and press Confirm to finish."
+button = ""

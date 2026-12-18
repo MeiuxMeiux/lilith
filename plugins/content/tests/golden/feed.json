@@ -1,0 +1,31 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Nocturne",
+  "home_page_url": "https://nocturne.test/",
+  "feed_url": "https://nocturne.test/p/content/feed.json",
+  "authors": [
+    {
+      "name": "Nocturne"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://nocturne.test/notes/moth-hour",
+      "url": "https://nocturne.test/notes/moth-hour",
+      "title": "Moth hour",
+      "summary": "Lanterns and moths.",
+      "content_text": "Lanterns and moths.",
+      "date_published": "2026-11-19T03:58:00Z",
+      "date_modified": "2026-11-19T03:58:00Z"
+    },
+    {
+      "id": "https://nocturne.test/notes/first-light",
+      "url": "https://nocturne.test/notes/first-light",
+      "title": "First light",
+      "summary": "The night market opens at dusk.",
+      "content_text": "The night market opens at dusk.",
+      "date_published": "2026-11-19T03:56:00Z",
+      "date_modified": "2026-11-19T03:56:00Z"
+    }
+  ]
+}

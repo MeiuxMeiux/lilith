@@ -1,0 +1,19 @@
+# About (artist kit): the artist's own words only (brief: bio.short, bio.long).
+slug = "about"
+title = "About"
+summary = "About {{title}}."
+
+[[blocks]]
+kind = "text"
+heading = "{{title}}"
+body = "{{fill:bio}}"
+
+[[blocks]]
+kind = "links"
+heading = "Get into it"
+[[blocks.links]]
+label = "Play the mixes"
+href = "/mixes"
+[[blocks.links]]
+label = "Book {{title}}"
+href = "/book"

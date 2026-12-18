@@ -1,0 +1,24 @@
+// Known product gaps the sweep still reports (summary line + report.json `known`) but does not
+// fail on. Each entry names its page, probe and a pattern; delete it when the gap is fixed.
+// Keep this list short: a known issue is a ticket, not a mute button.
+export const KNOWN = [
+  { page: '*', probe: 'console', match: /status of 404 \(Not Found\)/, why: 'no /favicon.ico route in lilithd (Chromium asks for it)' },
+  { page: 'admin', probe: 'console', match: /status of 401 \(Unauthorized\)/, why: 'signed-out admin shell fetches /admin/api/nav' },
+  { page: 'admin', probe: 'failed', match: /\/admin\/api\/nav HTTP 401$/, why: 'signed-out admin shell fetches /admin/api/nav' },
+  { page: 'admin', probe: 'headings', match: /^0 <h1> elements$/, why: 'signed-out admin shell renders no <h1>' },
+];
+
+// Move matching findings from their probe list into row.known and recompute row.bad.
+export function triage(row) {
+  if (!row.bad?.length) return row;
+  row.known = [];
+  for (const k of KNOWN) {
+    const list = row[k.probe];
+    if (!Array.isArray(list) || (k.page !== '*' && k.page !== row.page)) continue;
+    row[k.probe] = list.filter(f => !(k.match.test(f) && row.known.push(`${k.probe}: ${k.why}`)));
+  }
+  const probes = ['overflow', 'console', 'pageErrors', 'failed', 'thirdParty', 'natives', 'scrollbars', 'axe', 'headings', 'flavor', 'motion'];
+  const other = row.bad.filter(b => !probes.includes(b.split('=')[0]));
+  row.bad = other.concat(probes.filter(p => row[p]?.length).map(p => `${p}=${row[p].length}`));
+  return row;
+}

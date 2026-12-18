@@ -1,0 +1,4 @@
+status 200
+content-type: application/json
+
+{"data":[{"id":"nocturne/quill-1","name":"Nocturne Quill 1","pricing":{"prompt":"0.000001","completion":"0.000002","image":"0","request":"0"}},{"id":"nocturne/variable","pricing":{"prompt":"-1","completion":"-1"}}]}

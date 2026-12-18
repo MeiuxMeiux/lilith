@@ -1,0 +1,20 @@
+# Pricing (W5-01b): the price book stored as insert-only revisions, a public quote
+# route and the admin book editor. Own tables only (pricing_); disabled = inert.
+id = "pricing"
+name = "Pricing"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled. Owner holds "*".
+[[permissions]]
+id = "pricing.edit"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /book", "POST /quote"]
+anansi = ["POST /quote"]

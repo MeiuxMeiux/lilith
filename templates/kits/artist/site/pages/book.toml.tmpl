@@ -1,0 +1,21 @@
+# Book (artist kit): copy, the request form (posts to intake), the booking mailbox.
+slug = "book"
+title = "Book"
+summary = "Book {{title}} for your club, party or event."
+
+[[blocks]]
+kind = "text"
+heading = "Book {{title}}"
+body = "Tell us the date, the place and the crowd, and we'll get back to you."
+
+[[blocks]]
+kind = "booking_form"
+title = "Request a date"
+
+[[blocks]]
+kind = "links"
+heading = "Booking"
+[[blocks.links]]
+label = "{{booking}}@{{domain}}"
+href = "mailto:{{booking}}@{{domain}}"
+note = "Date, venue, hours and the vibe"

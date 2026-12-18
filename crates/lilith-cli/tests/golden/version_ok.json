@@ -1,0 +1,8 @@
+{
+  "data": {
+    "plugin_api": 1,
+    "version": "<version>"
+  },
+  "ok": true,
+  "schema": "lilith.cli/version@2"
+}

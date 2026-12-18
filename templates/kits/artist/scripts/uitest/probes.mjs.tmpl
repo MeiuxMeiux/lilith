@@ -1,0 +1,106 @@
+// page probes: every function returns a list of
+// findings, [] = clean.mjs.
+import { readFileSync } from 'node:fs';
+// axe goes in through evaluate (the driver's world), not a <script> tag the strict CSP refuses;
+// bypassCSP would change the page under test.
+const AXE = readFileSync(new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+
+// Walk to the bottom and back so scroll reveals fire before anything is measured
+// (`instant` beats a `scroll-behavior: smooth` page that would interrupt each step).
+export const walk = page => page.evaluate(async () => {
+  const nap = ms => new Promise(r => setTimeout(r, ms)), end = document.documentElement.scrollHeight;
+  for (let y = 0; y < end; y += innerHeight) { scrollTo({ top: y, behavior: 'instant' }); await nap(100); }
+  scrollTo({ top: 0, behavior: 'instant' }); await nap(400);
+});
+
+// Horizontal overflow: the page may never scroll sideways.
+export const overflow = page => page.evaluate(() => {
+  const w = document.documentElement.clientWidth;
+  if (document.documentElement.scrollWidth <= w + 1) return [];
+  return [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > w + 1)
+    .slice(0, 5).map(el => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)} right=${Math.round(el.getBoundingClientRect().right)}>${w}`);
+});
+
+// No native controls : a visible native checkbox, radio, select, file, date,
+// time, colour or range is a finding unless restyled (appearance: none); so is any
+// alert/confirm/prompt the page raised (recorded by lib.mjs newContext).
+export const natives = page => page.evaluate(() => {
+  const sel = 'select, input[type=checkbox], input[type=radio], input[type=file], input[type=date], ' +
+    'input[type=time], input[type=datetime-local], input[type=month], input[type=week], input[type=color], input[type=range], datalist';
+  const bad = [...document.querySelectorAll(sel)].filter(el => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return el.tagName === 'DATALIST' || ((r.width > 2 || r.height > 2) && cs.appearance !== 'none' && cs.visibility !== 'hidden');
+  }).map(el => `${el.tagName.toLowerCase()}[${el.type || ''}]${el.id ? '#' + el.id : ''}`);
+  return bad.concat((window.__nativeDialogs || []).map(d => `window.${d}()`));
+});
+
+// Scrollbars: every scroller takes its colour from tokens (scrollbar-color, or the
+// ::-webkit-scrollbar-thumb rule where scrollbar-color is unsupported), and no scrollbar
+// exists for 1-24 px of overflow (a border/padding/100vh bug, never content).
+export const scrollbars = page => page.evaluate(() => {
+  const bad = [], root = document.documentElement, native = CSS.supports('scrollbar-color', 'red blue');
+  const rules = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } });
+  const wk = rules.some(r => /::-webkit-scrollbar-thumb/.test(r.selectorText || ''));
+  const name = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.classList.length ? '.' + [...e.classList].join('.') : '');
+  for (const e of [root, ...document.body.querySelectorAll('*')]) {
+    const cs = getComputedStyle(e), isRoot = e === root;
+    const oy = isRoot ? 'auto' : cs.overflowY, ox = isRoot ? 'auto' : cs.overflowX;
+    if (!/auto|scroll/.test(oy + ox)) continue;
+    const r = e.getBoundingClientRect();
+    if (!isRoot && (!r.width || !r.height || cs.visibility === 'hidden')) continue;
+    const vbar = isRoot ? innerWidth - root.clientWidth : e.offsetWidth - e.clientWidth - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    const hbar = isRoot ? innerHeight - root.clientHeight : e.offsetHeight - e.clientHeight - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth);
+    const dy = e.scrollHeight - e.clientHeight, dx = e.scrollWidth - e.clientWidth;
+    if (!isRoot && vbar > 0 && dy >= 1 && dy <= 24) bad.push(`${name(e)}: scrollbar for ${dy}px vertical overflow`);
+    if (!isRoot && hbar > 0 && dx >= 1 && dx <= 24) bad.push(`${name(e)}: scrollbar for ${dx}px horizontal overflow`);
+    const scrolls = (/auto|scroll/.test(oy) && dy > 0) || (/auto|scroll/.test(ox) && dx > 0) || vbar > 0 || hbar > 0;
+    const themed = native ? cs.scrollbarColor && cs.scrollbarColor !== 'auto' : wk;
+    if (scrolls && !themed) bad.push(`${name(e)}: scrollbar colour not from tokens`);
+  }
+  return bad;
+});
+
+// axe WCAG 2 A/AA: serious and critical violations are findings.
+export async function axe(page) {
+  await page.evaluate(src => { if (!window.axe) (0, eval)(src); }, AXE);
+  return page.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
+    return r.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+      .map(v => `${v.id}(${v.impact}): ${v.nodes[0]?.target?.join(' ')}`);
+  });
+}
+
+// Exactly one <h1>, and it is visible.
+export const headings = page => page.evaluate(() => {
+  const h = [...document.querySelectorAll('h1')];
+  if (h.length !== 1) return [`${h.length} <h1> elements`];
+  const r = h[0].getBoundingClientRect();
+  return r.width && r.height ? [] : ['the <h1> is not visible'];
+});
+
+// Reduced motion: nothing animating, and the content is still there.
+export const motion = page => page.evaluate(() => {
+  const running = document.getAnimations().filter(a => a.playState === 'running')
+    .map(a => `${a.constructor.name} ${a.animationName || a.transitionProperty || ''} on ${a.effect?.target?.tagName?.toLowerCase()}`);
+  const text = (document.querySelector('main') || document.body).innerText.trim();
+  return running.slice(0, 5).concat(text.length < 2 ? ['no content under reduced motion'] : []);
+});
+
+// The flavor cookie actually changed the skin (skipped for '-', the admin default).
+export const flavor = (page, want) => want === '-' ? [] :
+  page.evaluate(w => document.documentElement.dataset.skin === w ? [] : [`data-skin is ${document.documentElement.dataset.skin}, wanted ${w}`], want);
+
+// Everything one page owes; `extra` widths only check overflow.
+export async function probe(page, r, c, want) {
+  await walk(page);
+  const out = { overflow: await overflow(page) };
+  if (!c.extra) Object.assign(out, {
+    // Copies taken before axe, whose own injected <style> trips the CSP in WebKit.
+    console: [...r.console], pageErrors: [...r.pageErrors], failed: [...r.failed], thirdParty: [...r.thirdParty],
+    natives: await natives(page), scrollbars: await scrollbars(page), axe: await axe(page),
+    headings: await headings(page), flavor: await flavor(page, want),
+    ...(c.rm ? { motion: await motion(page) } : {}),
+  });
+  out.bad = Object.entries(out).filter(([, v]) => v.length).map(([k, v]) => `${k}=${v.length}`);
+  return out;
+}

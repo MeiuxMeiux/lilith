@@ -1,0 +1,19 @@
+# One booking for a party of several people; people can drop out later.
+id = "group-party"
+mode = "group"
+title = "Group bookings"
+sentence = "One person books for a party of {min_party} to {max_party} people."
+alternatives = [
+  { preset = "seat-runs", why = "Everyone books their own seat instead" },
+  { preset = "request-confirm", why = "Confirm each group yourself first" },
+  { preset = "charter-hourly", why = "Rent out the whole thing by the hour" },
+]
+[rules]
+min_party = 2
+max_party = 20
+capacity = 40
+hold_minutes = 30
+lead_hours = 24
+horizon_months = 6
+undo_minutes = 10
+remind_hours = [24, 2]

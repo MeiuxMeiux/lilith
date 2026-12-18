@@ -1,0 +1,3 @@
+{
+  "devDependencies": { "electron": "33.0.0" }
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Tiamat organ: fail-closed gate before every commit. Enable once per clone:
+#   git config core.hooksPath .githooks
+set -euo pipefail
+if command -v tiamat >/dev/null 2>&1; then exec tiamat gate; fi
+# oss-guard (a leak scanner for open-source repos) only when the repo opts in as public with
+# `touch .githooks/public`: a private repo's own plans would fail it. Needs `scan` (bare = usage).
+if [ -e .githooks/public ] && command -v oss-guard >/dev/null 2>&1; then oss-guard scan --staged; fi
+# the structural guards always run (also when neither tool is installed)
+exec scripts/check.sh

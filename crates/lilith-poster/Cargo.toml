@@ -1,0 +1,19 @@
+[package]
+name = "lilith-poster"
+description = "Posters: SVG template slots (text-escaped) filled and rendered to PNG, cached by content hash"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Reused, not copied: XML escaping + word wrap, and the QR encoder behind `qr_svg`.
+lilith-echo = { path = "../lilith-echo" }
+# Pure Rust SVG -> PNG (MPL-2.0), same version and features as lilith-echo: text only,
+# no system font scan, no raster images.
+resvg = { version = "0.51", default-features = false, features = ["text", "fontdb"] }
+sha2 = "0.10"

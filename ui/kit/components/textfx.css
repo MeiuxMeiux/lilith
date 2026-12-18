@@ -1,0 +1,27 @@
+:host { display: inline-block; position: relative; color: var(--li-text); }
+:host([hidden]) { display: none; }
+.root { position: relative; display: inline-block; }
+.text { white-space: pre-wrap; }
+/* canvas overhangs the text box by 0.75em per side (PAD_EM in textfx/player.js). The .fx clip
+   box trims a side's overhang to the room left before the viewport edge (--fx-l / --fx-r, set
+   by TextFx.svelte), so a heading near the edge never widens the page; the drawing is unmoved. */
+.fx {
+  position: absolute;
+  top: -0.75em;
+  bottom: -0.75em;
+  left: calc(-1 * var(--fx-l, 0.75em));
+  right: calc(-1 * var(--fx-r, 0.75em));
+  overflow: clip;
+  pointer-events: none;
+  display: none;
+}
+canvas {
+  position: absolute;
+  top: 0;
+  left: calc(var(--fx-l, 0.75em) - 0.75em);
+  inline-size: calc(100% + 1.5em - var(--fx-l, 0.75em) - var(--fx-r, 0.75em));
+  block-size: 100%;
+}
+.live .fx { display: block; }
+/* the real text keeps its box, stays selectable and readable; only the canvas paints */
+.live .text { opacity: 0; }

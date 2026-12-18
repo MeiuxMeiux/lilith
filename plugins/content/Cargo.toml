@@ -1,0 +1,47 @@
+[package]
+name = "lilith-plugin-content"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# C6-02: block HTML comes only from the skin renderer (escape by construction).
+lilith-skin = { path = "../../crates/lilith-skin" }
+lilith-search = { path = "../../crates/lilith-search" }
+# W7-04d: pages.* agent tools implement lilith-mcp's PluginTool (run on a bound caps::Ctx).
+lilith-mcp = { path = "../../crates/lilith-mcp" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# Same version and features as lilith-store; only for the `FromRow` row type.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+thiserror = "2"
+# C6-09: content hashes in import reports (already in the lockfile via lilith-store).
+sha2 = "0.10"
+# W1-11: the fixture converter reads fixtures/nocturne pages (same toml as the kernel).
+toml = "0.8"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry;
+# tests/schedule.rs runs content.publish through the real K1-04 queue and worker.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+# W7-04d MCP rig: minted agent tokens, kernel Host ports (vault, egress replay).
+lilith-auth = { path = "../../crates/lilith-auth" }
+lilith-vault = { path = "../../crates/lilith-vault" }
+lilith-egress = { path = "../../crates/lilith-egress" }
+zeroize = "1"
+tokio = { version = "1", features = ["rt"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

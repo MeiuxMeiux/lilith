@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "usage: lilith new <name> [--profile cli|daemon|server|site|desktop|full] [--domain d] [--plugins a,b] [--skin s] [--kit artist] [--targets web,desktop] [--brief file.toml] [--dir path] [--lilith-path checkout | --lilith-git url --lilith-tag tag] [--json] [--yes] [--no-git]",
+    "message": "bad name \"Nocturne\": use [a-z][a-z0-9-]*, at most 48 bytes, no path characters"
+  },
+  "ok": false,
+  "schema": "lilith.cli/new@2"
+}

@@ -1,0 +1,11 @@
+status 400
+content-type: application/json
+request-id: req_nocturne_0001
+
+{
+  "error": {
+    "type": "invalid_request_error",
+    "code": "parameter_invalid_integer",
+    "message": "Invalid integer."
+  }
+}

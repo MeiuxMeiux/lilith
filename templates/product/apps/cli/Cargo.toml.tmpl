@@ -1,0 +1,19 @@
+[package]
+name = "{{name}}"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# cli organ: no web, no Tauri, no async runtime; grow with `lilith add <organ>`.
+
+# lilith libraries (W3-01, from lilith's src/new/libs.rs): a path to the lilith checkout
+# recorded by `lilith new`. These feature sets keep this crate free of SQLite, web servers,
+# Tauri and async runtimes.
+{{libs_cli}}
+[[bin]]
+name = "{{name}}"
+path = "src/main.rs"
+
+[lints]
+workspace = true

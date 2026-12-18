@@ -1,0 +1,25 @@
+slug = "home"
+title = "Nocturne Studio"
+summary = "Scaffold and run a complete product from one repo."
+[[blocks]]
+kind = "hero"
+heading = "One command, one complete product"
+body = "Nocturne Studio sets up a site, signup funnels, mail, a desktop app and a passkey admin in one monorepo, then runs it on your own machine."
+[[blocks]]
+kind = "list"
+heading = "What you get on day one"
+items = ["A public site rendered on the server, readable with scripts off", "An admin panel that signs in with passkeys only", "A desktop app built on Tauri 2", "Plugins and skins you can turn off without losing data"]
+[[blocks]]
+kind = "text"
+heading = "Your data stays put"
+body = "Migrations only add. Restores write a new file and print its path. Nothing in Nocturne Studio drops your database."
+[[blocks]]
+kind = "links"
+heading = "Next steps"
+[[blocks.links]]
+label = "Join the waitlist"
+href = "/waitlist"
+note = "Hear when the first release is ready."
+[[blocks.links]]
+label = "See features"
+href = "/features"

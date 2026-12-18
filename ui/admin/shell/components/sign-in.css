@@ -1,0 +1,5 @@
+/* UI review 12-15 #14: the sign-in card carries the product name and a way back to the site. */
+.brand { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--li-accent-text); overflow-wrap: anywhere; }
+.back { justify-self: start; color: var(--li-accent-text); font-size: var(--li-text-sm); text-underline-offset: 0.2em; overflow-wrap: anywhere; border-radius: var(--li-radius-sm); }
+.back:hover { color: var(--li-text); }
+.back:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }

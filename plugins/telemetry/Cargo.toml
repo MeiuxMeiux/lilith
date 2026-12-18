@@ -1,0 +1,36 @@
+[package]
+autotests = false
+name = "lilith-plugin-telemetry"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# Same versions already in Cargo.lock (hmac 0.13 rides digest 0.11, so sha2 0.11).
+sha2 = "0.11"
+hmac = "0.13"
+getrandom = "0.3"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+# Same version and features as lilith-store; the schema scan reads table_info directly.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

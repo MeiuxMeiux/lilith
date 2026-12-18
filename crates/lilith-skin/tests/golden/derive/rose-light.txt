@@ -1,0 +1,53 @@
+# seeds #d6336c #f8f0f3 #40c057 #e03131 mode Light level Aa
+  --li-bg: #fff8fb;
+  --li-on-bg: #151012;
+  --li-surface: #f6eef1;
+  --li-on-surface: #151012;
+  --li-text: #1e191b;
+  --li-muted: #625b5e;
+  --li-on-muted: #fff8fb;
+  --li-accent: #d6336c;
+  --li-on-accent: #fffdfd;
+  --li-accent-text: #cb2663;
+  --li-danger: #dc2d2e;
+  --li-on-danger: #fffbfa;
+  --li-ok: #00842b;
+  --li-on-ok: #f0fcf1;
+  --li-border: #d3cbce;
+  --li-scrim: #fffdfe;
+# nudges 7
+token accent-text darkened L 0.59->0.58 to reach 4.5:1 against bg
+token accent-text darkened L 0.58->0.56 to reach 4.5:1 against surface
+token danger darkened L 0.59->0.58 to reach 4.5:1 against bg
+token ok darkened L 0.71->0.53 to reach 4.5:1 against bg
+token on-accent lightened L 0.98->0.99 to reach 4.5:1 against accent
+token on-danger lightened L 0.16->0.99 to reach 4.5:1 against danger
+token on-ok lightened L 0.16->0.98 to reach 4.5:1 against ok
+# seeds #d6336c #f8f0f3 #40c057 #e03131 mode Light level Aaa
+  --li-bg: #fff8fb;
+  --li-on-bg: #151012;
+  --li-surface: #f6eef1;
+  --li-on-surface: #151012;
+  --li-text: #1e191b;
+  --li-muted: #544e50;
+  --li-on-muted: #fff8fb;
+  --li-accent: #b10050;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #9d0047;
+  --li-danger: #ae0013;
+  --li-on-danger: #fff6f5;
+  --li-ok: #00631e;
+  --li-on-ok: #f0fcf1;
+  --li-border: #d3cbce;
+  --li-scrim: #fffdfe;
+# nudges 10
+token muted darkened L 0.48->0.45 to reach 7:1 against bg
+token muted darkened L 0.45->0.43 to reach 7:1 against surface
+token accent-text darkened L 0.59->0.48 to reach 7:1 against bg
+token accent-text darkened L 0.48->0.45 to reach 7:1 against surface
+token danger darkened L 0.59->0.47 to reach 7:1 against bg
+token ok darkened L 0.71->0.43 to reach 7:1 against bg
+token on-accent lightened L 0.98->1.00 to reach 7:1 against accent
+token accent darkened L 0.59->0.49 to reach 7:1 against on-accent
+token on-danger lightened L 0.16->0.98 to reach 7:1 against danger
+token on-ok lightened L 0.16->0.98 to reach 7:1 against ok

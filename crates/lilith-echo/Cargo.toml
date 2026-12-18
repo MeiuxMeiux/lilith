@@ -1,0 +1,37 @@
+[package]
+autotests = false
+name = "lilith-echo"
+description = "Echo: OG card PNGs (cached by content hash), QR SVG, share tokens, the embed route"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../lilith-sdk" }
+lilith-store = { path = "../lilith-store" }
+lilith-skin = { path = "../lilith-skin" }
+lilith-kernel = { path = "../lilith-kernel" }
+# The device-link QR encoder, reused as is (no second encoder).
+lilith-auth = { path = "../lilith-auth", default-features = false }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
+# Pure Rust SVG -> PNG. Text only: no system font scan, no memmap, no raster images.
+resvg = { version = "0.51", default-features = false, features = ["text", "fontdb"] }
+form_urlencoded = "1"
+getrandom = "0.3"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

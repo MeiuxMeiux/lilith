@@ -1,0 +1,49 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; align-content: start; }
+.stack.tight { gap: var(--li-space-1); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); min-inline-size: 0; }
+.grow { flex: 1 1 12rem; min-inline-size: 0; }
+h2, h3 { margin: 0; font-family: var(--li-font-display); }
+h2 { font-size: var(--li-text-lg); }
+h3 { font-size: var(--li-text-md); }
+.note, .err, p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+/* Weekly pattern: one grid per day, so every day lays out the same (switch row, then From | Until;
+   one row once the list is wide). Never wraps by label width. */
+.week { container: week / inline-size; }
+.wk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--li-space-2); }
+.wk > li-switch { grid-column: 1 / -1; }
+.wk > li-time { min-inline-size: 0; }
+@container week (min-inline-size: 30rem) {
+  .wk { grid-template-columns: 6rem repeat(2, max-content); }
+  .wk > li-switch { grid-column: auto; align-self: center; }
+}
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.chip { padding: 0 var(--li-space-2); font-size: var(--li-text-sm); color: var(--li-muted); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); }
+/* Booking: chips by status, a phone-first sheet, the message, the mail textarea (thin themed scrollbar). */
+[data-chip="new"], [data-chip="accepted"] { color: var(--li-accent-text); border-color: var(--li-accent-text); }
+[data-chip="held"] { border-style: dashed; }
+[data-chip="declined"], [data-chip="cancelled"], [data-chip="expired"] { text-decoration: line-through; }
+[data-chip="blocked"] { color: var(--li-danger); border-color: var(--li-danger); }
+.acts li-button { flex: 1 1 6rem; }
+.msg { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--li-text); font-size: var(--li-text-sm); }
+.sheet { inline-size: min(36rem, 100%); }
+.facts { display: grid; gap: var(--li-space-2); margin: 0; min-inline-size: 0; }
+.facts dd { margin: 0; }
+.month { max-inline-size: 24rem; min-inline-size: 0; }
+.nums { display: grid; gap: var(--li-space-2); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); min-inline-size: 0; }
+.paste { box-sizing: border-box; inline-size: 100%; min-block-size: 8rem; padding: var(--li-space-2); resize: vertical; color: var(--li-text); background: var(--li-bg); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); font: inherit; }
+.paste:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 1px; }
+.paste { scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+.paste::-webkit-scrollbar { inline-size: 0.5rem; block-size: 0.5rem; }
+.paste::-webkit-scrollbar-thumb { background: var(--li-scrollbar-thumb); border-radius: var(--li-radius-pill); }
+.paste::-webkit-scrollbar-track { background: var(--li-scrollbar-track); }
+@media (prefers-reduced-motion: reduce) { * { transition: none; animation: none; } }
+.dl { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--li-accent-text); font-size: var(--li-text-sm); text-underline-offset: 0.2em; }
+.dl:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; border-radius: var(--li-radius-sm); }

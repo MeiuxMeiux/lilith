@@ -1,0 +1,135 @@
+//! {{title}} server: the lilith host (lilithd's boot + router) on this product's lilith.toml.
+//! `{{name}}-server [seed [--update] | setup-link [--recovery]] [--dev] [--config F] [--listen A] [--ui D]`
+//! Empty install: prints a one-time owner setup link here. `--dev` (`just local`): localhost only.
+//! `seed` (load.rs): plugins, site/settings, the Appearance skin, then site/pages (exit 1 on
+//! conflicts). `setup-link` prints a fresh 30-minute owner link; with an owner, only
+//! `--recovery` (audited, adds a passkey).
+
+mod load;
+
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+/// (plugin id, compiled in)
+const PLUGINS: &[(&str, bool)] = {{plugins_rs}};
+
+/// One stderr line when ui-dist holds no admin UI: /admin would be a blank shell (DOGFOOD-01).
+fn ui_warning(a: &lilithd::ui::Assets, dir: &Path) -> Option<String> {
+    let (d, fix) = (dir.display(), "(/admin is blank); run `just ui`");
+    let line = format!("{{name}}-server: warning: no admin UI in {d} {fix}");
+    a.0.is_empty().then_some(line)
+}
+type Mode = Option<(&'static str, bool)>;
+/// Boot options, one-shot mode (`seed` + `--update` | `setup-link` + `--recovery`; None = serve), dev.
+fn options() -> Result<(lilithd::BootOptions, Mode, bool), String> {
+    let (mut config, mut listen) = (PathBuf::from("lilith.toml"), "127.0.0.1:8787".to_string());
+    let (mut ui, mut mode, mut dev) = (None, None, false);
+    let mut it = std::env::args().skip(1);
+    while let Some(a) = it.next() {
+        let mut val = || it.next().ok_or_else(|| format!("{a} needs a value"));
+        match a.as_str() {
+            "--config" => config = PathBuf::from(val()?),
+            "--listen" => listen = val()?,
+            "--ui" => ui = Some(PathBuf::from(val()?)),
+            "seed" => mode = Some(("seed", false)),
+            "setup-link" => mode = Some(("setup-link", false)),
+            "--update" if mode == Some(("seed", false)) => mode = Some(("seed", true)),
+            "--recovery" if mode == Some(("setup-link", false)) => {
+                mode = Some(("setup-link", true))
+            }
+            "--dev" => dev = true,
+            other => return Err(format!("unknown argument {other}")),
+        }
+    }
+    let dir = config.parent().unwrap_or(Path::new(".")).to_path_buf();
+    let o = lilithd::BootOptions {
+        ui_dist: ui.unwrap_or_else(|| dir.join("ui-dist")),
+        config,
+        listen,
+        egress_fixtures: None,
+    };
+    Ok((o, mode, dev))
+}
+#[tokio::main]
+async fn main() -> ExitCode {
+    let fail = |what: &str, e: String| {
+        eprintln!("{{name}}-server: {what}: {e}");
+        ExitCode::FAILURE
+    };
+    let (o, mode, dev) = match options() {
+        Ok(o) => o,
+        Err(e) => return fail("usage", e),
+    };
+    let booted = match (dev, std::env::vars_os()) {
+        (true, env) => lilithd::boot::boot_local_dev(&o, env), // loopback --listen only
+        (false, env) => lilithd::boot(&o, env),
+    };
+    let b = match booted {
+        Ok(b) => b,
+        Err(e) => return fail("boot failed", e.to_string()),
+    };
+    if let Some((what, flag)) = mode {
+        let done = if what == "seed" {
+            load::run(
+                &b,
+                &o.config.parent().unwrap_or(Path::new(".")).join("site"),
+                flag,
+            )
+        } else {
+            let link = lilithd::setup::owner_link(&b, flag); // operator's terminal only
+            link.map(|l| format!("open within 30 minutes (single use):\n  {l}"))
+        };
+        let clean = b.crash.clean().map_err(|e| ("crash record", e.to_string()));
+        return match clean.and(done.map_err(|e| (what, e))) {
+            Ok(m) => {
+                println!("{{name}}-server: {m}");
+                ExitCode::SUCCESS
+            }
+            Err((w, e)) => fail(w, e),
+        };
+    }
+    if let Some(link) = &b.setup_link {
+        let open = "no owner yet. Open this link within 30 minutes to register";
+        println!("{{name}}-server: {open}:\n  {link}"); // operator's terminal only; never logged
+    }
+    let assets = match lilithd::ui::Assets::load(&o.ui_dist) {
+        Ok(a) => a,
+        Err(e) => return fail("admin UI assets", e.to_string()),
+    };
+    let warn = ui_warning(&assets, &o.ui_dist);
+    warn.into_iter().for_each(|w| eprintln!("{w}"));
+    let listener = match tokio::net::TcpListener::bind(&o.listen).await {
+        Ok(l) => l,
+        Err(e) => return fail("cannot listen", format!("{}: {e}", o.listen)),
+    };
+    let http = format!("http://{}", o.listen);
+    let at = if dev { b.state.origin.clone() } else { http };
+    let plugins: Vec<_> = PLUGINS.iter().filter(|p| p.1).map(|p| p.0).collect();
+    let plugins = plugins.join(", ");
+    println!("{{name}}-server: serving {at} plugins [{plugins}]");
+    let router = lilithd::app(&b, assets);
+    let stop = lilith_kernel::http::shutdown_signal();
+    match lilith_kernel::http::serve(listener, router, stop).await {
+        Ok(()) => b.crash.clean().map_or_else(
+            |e| fail("crash record", e.to_string()),
+            |_| ExitCode::SUCCESS,
+        ),
+        Err(e) => fail("server error", e.to_string()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn default_features_enable_every_listed_plugin() {
+        assert!(super::PLUGINS.iter().all(|p| p.1));
+    }
+    #[test]
+    fn empty_ui_dist_warns_once_and_a_bundle_does_not() {
+        let mut a = lilithd::ui::Assets::default();
+        let w = super::ui_warning(&a, "ui-dist".as_ref()).expect("warning");
+        assert!(w.contains("ui-dist") && w.contains("just ui") && !w.contains('\n'));
+        a.0.insert("x.js".into(), ("text/javascript", <_>::default()));
+        assert_eq!(super::ui_warning(&a, "ui-dist".as_ref()), None);
+    }
+}

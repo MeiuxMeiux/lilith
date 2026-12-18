@@ -1,0 +1,17 @@
+# Fixture product pack (DS-07): a product-owned skin with a layout and motion preset.
+# skins/check.sh runs on this dir; tests copy it into a temp product.
+name = "Nocturne Night"
+id = "nocturne-night"
+default_variant = "dark"
+motion = "lively"
+background = "corner-glow"
+
+[fonts]
+display = "Fraunces"
+body = "Albert Sans"
+mono = "Victor Mono"
+
+[layout]
+header = "centered"
+hero = "full-bleed"
+rhythm = "airy"

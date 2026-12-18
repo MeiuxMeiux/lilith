@@ -1,0 +1,7 @@
+slug = "features"
+title = "Features"
+summary = "What Nocturne does."
+[[blocks]]
+kind = "list"
+heading = "Highlights"
+items = ["Dim-friendly themes", "Offline notes", "Gentle reminders"]

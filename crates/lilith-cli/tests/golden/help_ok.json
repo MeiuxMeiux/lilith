@@ -1,0 +1,1110 @@
+{
+  "data": {
+    "cli": "lilith",
+    "commands": [
+      {
+        "args": [
+          {
+            "name": "n",
+            "required": true,
+            "type": "int"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2
+        ],
+        "flags": [
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "price table override (default: built in)",
+            "name": "--prices",
+            "type": "path"
+          },
+          {
+            "help": "512|1024|2048 (default 1024)",
+            "name": "--size",
+            "type": "int"
+          }
+        ],
+        "name": "art quote",
+        "schema": "lilith.cli/art-quote@1",
+        "summary": "price n images; never calls a provider, writes nothing"
+      },
+      {
+        "args": [
+          {
+            "name": "plugin",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product root holding lilith.toml (default: .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "add",
+        "schema": "lilith.cli/add@1",
+        "summary": "enable a plugin: lilith.toml + server cargo feature"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product data dir (default: data_dir of ./lilith.toml)",
+            "name": "--data",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "audit verify",
+        "schema": "lilith.cli/audit-verify@1",
+        "summary": "walk the audit hash chain read-only; names the first bad row"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "repo root holding docs/CARDS.md (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "cards check",
+        "schema": "lilith.cli/cards-check@1",
+        "summary": "card graph check: no dependency cycle, no owned-path overlap within a wave"
+      },
+      {
+        "args": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "comma list of card ids (default none)",
+            "name": "--depends",
+            "type": "list"
+          },
+          {
+            "help": "repo root holding docs/CARDS.md (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "comma list of owned paths (default TODO/)",
+            "name": "--paths",
+            "type": "list"
+          }
+        ],
+        "name": "cards new",
+        "schema": "lilith.cli/cards-new@1",
+        "summary": "append a card skeleton to its wave in docs/CARDS.md"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          10
+        ],
+        "flags": [
+          {
+            "help": "repo root holding docs/CARDS.md (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "cards status",
+        "schema": "lilith.cli/cards-status@1",
+        "summary": "done/open per card and per wave, the scripts/status.sh rule"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          10
+        ],
+        "flags": [
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "shell command run after each switch",
+            "name": "--restart",
+            "type": "string"
+          },
+          {
+            "help": "deploy root on the box (holds releases/, current)",
+            "name": "--root",
+            "type": "path"
+          }
+        ],
+        "name": "deploy back",
+        "schema": "lilith.cli/deploy-back@1",
+        "summary": "switch current to the release live before it; deletes nothing"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2
+        ],
+        "flags": [
+          {
+            "help": "binary name (default: <product>)",
+            "name": "--bin",
+            "type": "string"
+          },
+          {
+            "help": "health URL on the box (default: loopback /healthz)",
+            "name": "--health",
+            "type": "string"
+          },
+          {
+            "help": "target host (required)",
+            "name": "--host",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "product name (default: lilith.toml or `product`)",
+            "name": "--product",
+            "type": "string"
+          },
+          {
+            "help": "deploy root (default: /srv/<product>)",
+            "name": "--root",
+            "type": "path"
+          },
+          {
+            "help": "systemd unit (default: <product>.service)",
+            "name": "--unit",
+            "type": "string"
+          }
+        ],
+        "name": "deploy plan",
+        "schema": "lilith.cli/deploy-plan@1",
+        "summary": "print the exact deploy steps and a owner box; writes nothing"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "the new binary to ship (local path on the box)",
+            "name": "--bin",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "deploy root on the box (holds releases/, current)",
+            "name": "--root",
+            "type": "path"
+          },
+          {
+            "help": "expected owner uid (default: the running user)",
+            "name": "--uid",
+            "type": "int"
+          }
+        ],
+        "name": "deploy preflight",
+        "schema": "lilith.cli/deploy-preflight@1",
+        "summary": "ownership, fetch access, leftovers and live-binary drift; writes nothing"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "shell command; non-zero = unhealthy",
+            "name": "--health",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "pid of the running service",
+            "name": "--pid",
+            "type": "int"
+          },
+          {
+            "help": "file holding that pid",
+            "name": "--pidfile",
+            "type": "path"
+          },
+          {
+            "help": "deploy root on the box (holds releases/, current)",
+            "name": "--root",
+            "type": "path"
+          }
+        ],
+        "name": "deploy prove",
+        "schema": "lilith.cli/deploy-prove@1",
+        "summary": "the running binary's hash equals the live release; optional health"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "the new binary to ship (local path on the box)",
+            "name": "--bin",
+            "type": "path"
+          },
+          {
+            "help": "shell command; non-zero = unhealthy",
+            "name": "--health",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "shell command run after each switch",
+            "name": "--restart",
+            "type": "string"
+          },
+          {
+            "help": "deploy root on the box (holds releases/, current)",
+            "name": "--root",
+            "type": "path"
+          },
+          {
+            "help": "expected owner uid (default: the running user)",
+            "name": "--uid",
+            "type": "int"
+          }
+        ],
+        "name": "deploy ship",
+        "schema": "lilith.cli/deploy-ship@1",
+        "summary": "preflight, new release dir, atomic switch, health; unhealthy goes back by itself"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml naming the production data dir",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "dev data dir (default: ./.lilith-dev)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the plan; create and start nothing",
+            "name": "--dry-run",
+            "type": "bool"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "dev",
+        "schema": "lilith.cli/dev@1",
+        "summary": "run lilithd + the UI watcher on a dev data dir; never production"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product data dir (default: data_dir of ./lilith.toml)",
+            "name": "--data",
+            "type": "path"
+          },
+          {
+            "help": "only rows changed at/after this UTC date (ISO 8601)",
+            "name": "--since",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "export support",
+        "schema": "lilith.cli/export-support@1",
+        "summary": "tickets, roadmap and changelog as JSON, read-only, no personal data"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml (default: ./lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "doctor",
+        "schema": "lilith.cli/doctor@3",
+        "summary": "check toolchain, libs, targets, disk, budgets and perms; print fixes"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product repo (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "output dir (default <dir>/target/guide)",
+            "name": "--out",
+            "type": "path"
+          }
+        ],
+        "name": "guide build",
+        "schema": "lilith.cli/guide-build@1",
+        "summary": "lint, then write help.json + the static Help reader into --out"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "product repo (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "guide lint",
+        "schema": "lilith.cli/guide-lint@1",
+        "summary": "picture guide lint: missing/unused pictures, alt text, titles, demo mode off in prod"
+      },
+      {
+        "args": [
+          {
+            "name": "dir",
+            "required": false,
+            "type": "path"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          3,
+          10
+        ],
+        "flags": [
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "kit check",
+        "schema": "lilith.cli/kit-check@1",
+        "summary": "list every {{fill:<field>}} placeholder still unfilled in a product dir"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2
+        ],
+        "flags": [
+          {
+            "help": "flat contract lines for the detector",
+            "name": "--contract",
+            "type": "bool"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "help",
+        "schema": "lilith.cli/help@2",
+        "summary": "the command tree, exit codes and schema ids"
+      },
+      {
+        "args": [
+          {
+            "name": "file",
+            "required": true,
+            "type": "path"
+          }
+        ],
+        "exit_codes": [
+          0,
+          1,
+          2
+        ],
+        "flags": [
+          {
+            "help": "article|news|email|comment|doc",
+            "name": "--kind",
+            "type": "string"
+          }
+        ],
+        "name": "lint prose",
+        "schema": "lilith.cli/lint-prose@1",
+        "summary": "prose lint report; exit 1 when the verdict is heavy"
+      },
+      {
+        "args": [
+          {
+            "name": "name",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          6,
+          3,
+          10
+        ],
+        "flags": [
+          {
+            "help": "toml file with inputs; flags win",
+            "name": "--brief",
+            "type": "path"
+          },
+          {
+            "help": "target directory (default: <name>)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "product domain",
+            "name": "--domain",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "site content kit: artist",
+            "name": "--kit",
+            "type": "string"
+          },
+          {
+            "help": "skip the local git init",
+            "name": "--no-git",
+            "type": "bool"
+          },
+          {
+            "help": "comma list of plugins",
+            "name": "--plugins",
+            "type": "list"
+          },
+          {
+            "help": "cli|daemon|server|site|desktop|full (default site)",
+            "name": "--profile",
+            "type": "string"
+          },
+          {
+            "help": "skin id",
+            "name": "--skin",
+            "type": "string"
+          },
+          {
+            "help": "comma list: web,desktop",
+            "name": "--targets",
+            "type": "list"
+          },
+          {
+            "help": "scaffold into a non-empty foreign dir",
+            "name": "--yes",
+            "type": "bool"
+          }
+        ],
+        "name": "new",
+        "schema": "lilith.cli/new@2",
+        "summary": "scaffold a product monorepo; never overwrites"
+      },
+      {
+        "args": [
+          {
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "dir",
+            "required": false,
+            "type": "path"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "plugin new",
+        "schema": "lilith.cli/plugin-new@2",
+        "summary": "scaffold a plugin crate into a new directory"
+      },
+      {
+        "args": [
+          {
+            "name": "host",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          5
+        ],
+        "flags": [
+          {
+            "help": "expected A answer",
+            "name": "--ip",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "ravens probe",
+        "schema": "lilith.cli/ravens-probe@1",
+        "summary": "is the name up and safe: DNS, https, no .env/.git served"
+      },
+      {
+        "args": [
+          {
+            "name": "domain",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product repo for --write (default .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "deploy host for the deploy step (default <host>)",
+            "name": "--host",
+            "type": "string"
+          },
+          {
+            "help": "box IPv4 for the A row (default <box-ip>)",
+            "name": "--ip",
+            "type": "string"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "none|send|receive (default send)",
+            "name": "--mail",
+            "type": "string"
+          },
+          {
+            "help": "parent zone when the name is a subdomain",
+            "name": "--parent",
+            "type": "string"
+          },
+          {
+            "help": "service port behind the vhost (default 8787)",
+            "name": "--port",
+            "type": "int"
+          },
+          {
+            "help": "write ops/register/<domain>.toml inside the repo",
+            "name": "--write",
+            "type": "bool"
+          }
+        ],
+        "name": "register",
+        "schema": "lilith.cli/register@1",
+        "summary": "DNS rows, mail plan, name warnings and the owner box for a new name; --write keeps a record in the repo"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product root (default: .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "git URL (https, ssh or file) of lilith",
+            "name": "--lilith-git",
+            "type": "string"
+          },
+          {
+            "help": "a lilith checkout",
+            "name": "--lilith-path",
+            "type": "path"
+          },
+          {
+            "help": "tag to pin with --lilith-git",
+            "name": "--lilith-tag",
+            "type": "string"
+          }
+        ],
+        "name": "relink",
+        "schema": "lilith.cli/relink@1",
+        "summary": "switch a product's lilith deps between a checkout path and a git tag"
+      },
+      {
+        "args": [
+          {
+            "name": "plugin",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          5,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product root holding lilith.toml (default: .)",
+            "name": "--dir",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "remove",
+        "schema": "lilith.cli/remove@1",
+        "summary": "disable a plugin; its data, tables and migrations stay on disk"
+      },
+      {
+        "args": [
+          {
+            "name": "minutes",
+            "required": true,
+            "type": "int"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          4,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml (default lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "price table override (default: built in)",
+            "name": "--prices",
+            "type": "path"
+          },
+          {
+            "help": "CI run id (required)",
+            "name": "--run",
+            "type": "string"
+          }
+        ],
+        "name": "spend ci",
+        "schema": "lilith.cli/spend-ci@1",
+        "summary": "charge CI minutes to scope ci; one charge per run id"
+      },
+      {
+        "args": [
+          {
+            "name": "hold",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml (default lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "spend release",
+        "schema": "lilith.cli/spend-release@1",
+        "summary": "give a hold back (the call never ran); the row stays"
+      },
+      {
+        "args": [
+          {
+            "name": "item",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "qty",
+            "required": true,
+            "type": "int"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          4,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml (default lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "price table override (default: built in)",
+            "name": "--prices",
+            "type": "path"
+          },
+          {
+            "help": "budget scope (required)",
+            "name": "--scope",
+            "type": "string"
+          },
+          {
+            "help": "hold lifetime in seconds (default 900)",
+            "name": "--ttl",
+            "type": "int"
+          }
+        ],
+        "name": "spend reserve",
+        "schema": "lilith.cli/spend-reserve@1",
+        "summary": "price and hold source.item x qty against the scope caps"
+      },
+      {
+        "args": [
+          {
+            "name": "hold",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "exit_codes": [
+          0,
+          2,
+          6,
+          10
+        ],
+        "flags": [
+          {
+            "help": "units really used (default: reserved)",
+            "name": "--actual",
+            "type": "int"
+          },
+          {
+            "help": "product lilith.toml (default lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "spend settle",
+        "schema": "lilith.cli/spend-settle@1",
+        "summary": "commit a hold as spent, at most the reserved qty"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2,
+          10
+        ],
+        "flags": [
+          {
+            "help": "product lilith.toml (default lilith.toml)",
+            "name": "--config",
+            "type": "path"
+          },
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          },
+          {
+            "help": "one scope (default: all)",
+            "name": "--scope",
+            "type": "string"
+          }
+        ],
+        "name": "spend status",
+        "schema": "lilith.cli/spend-status@1",
+        "summary": "day and month held + committed vs caps, per scope"
+      },
+      {
+        "args": [],
+        "exit_codes": [
+          0,
+          2
+        ],
+        "flags": [
+          {
+            "help": "print the versioned JSON envelope",
+            "name": "--json",
+            "type": "bool"
+          }
+        ],
+        "name": "version",
+        "schema": "lilith.cli/version@2",
+        "summary": "cli and plugin api versions"
+      }
+    ],
+    "contract_version": 2,
+    "envelope": {
+      "error": [
+        "code",
+        "message",
+        "needs_human",
+        "instruction"
+      ],
+      "fields": [
+        "schema",
+        "ok",
+        "data",
+        "error"
+      ]
+    },
+    "exit_codes": [
+      {
+        "code": 0,
+        "meaning": "success",
+        "name": "ok"
+      },
+      {
+        "code": 1,
+        "meaning": "lint: heavy verdict",
+        "name": "heavy"
+      },
+      {
+        "code": 2,
+        "meaning": "bad arguments or flags; fix the call",
+        "name": "usage"
+      },
+      {
+        "code": 3,
+        "meaning": "a human must act; follow error.instruction",
+        "name": "needs_human"
+      },
+      {
+        "code": 4,
+        "meaning": "refused by a ledger or spend cap; only the owner raises caps",
+        "name": "budget"
+      },
+      {
+        "code": 5,
+        "meaning": "refused by policy or a security guard; an agent may not do this",
+        "name": "guard"
+      },
+      {
+        "code": 6,
+        "meaning": "existing state differs; nothing was overwritten",
+        "name": "conflict"
+      },
+      {
+        "code": 10,
+        "meaning": "unexpected failure (io or bug); safe to report",
+        "name": "internal"
+      }
+    ]
+  },
+  "ok": true,
+  "schema": "lilith.cli/help@2"
+}

@@ -1,0 +1,3 @@
+# W1-07 known gaps: `METHOD path CARD`, sample id `nocturne`. This file may only shrink:
+# the test fails when a listed route exists or is no longer called. Empty since W1-06
+# (11-20): every admin UI call has a route for its METHOD (405 counts as missing).

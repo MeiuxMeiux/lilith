@@ -1,0 +1,32 @@
+# jiva organ: hive-ready recipes. No Jiva code is vendored; `hive` never downloads.
+
+# session start: newest handoff + git state (40 lines max)
+pickup:
+    #!/usr/bin/env bash
+    { echo "=== docs/HANDOFF.md (newest entry) ==="
+      awk '/^## /{n++} n==1' docs/HANDOFF.md 2>/dev/null | cut -c1-160 | head -n 24
+      echo "=== git ==="
+      git status -sb 2>/dev/null | head -n 6
+      git log --oneline --no-decorate -5 2>/dev/null | cut -c1-140; } | head -n 40
+
+# cards per wave in docs/CARDS.md
+cards:
+    @grep -E '^## |^### ' docs/CARDS.md | awk '/^## /{w=$0; n[w]+=0} /^### /{n[w]++} END{for (k in n) print n[k], k}'
+
+# short status: branch, changed files, last commit
+st:
+    @git status -sb 2>/dev/null | head -n 12
+    @git log --oneline --no-decorate -1 2>/dev/null | cut -c1-120
+
+# quiet run: one line on pass, the output tail on fail (just q cargo test)
+q +cmd:
+    #!/usr/bin/env bash
+    log=$(mktemp "${TMPDIR:-/tmp}/q-XXXX.log")
+    if {{cmd}} >"$log" 2>&1; then echo "ok: {{cmd}}"; rm -f "$log"
+    else rc=$?; tail -n 40 "$log"; echo "FAILED ($rc): {{cmd}} (log $log)"; exit "$rc"; fi
+
+# start a solo hive if a jiva binary is on PATH; otherwise say how to get one
+hive:
+    #!/usr/bin/env bash
+    if command -v jiva >/dev/null 2>&1; then jiva init && jiva up solo
+    else echo "jiva is not on PATH: install Jiva (public, MIT), then run just hive again"; fi

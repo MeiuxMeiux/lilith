@@ -1,0 +1,14 @@
+/* The client shell: tokens only (kit/tokens.css + kit/skin.css), no raw colours. */
+html, body { height: 100%; }
+.shell { max-width: 40rem; margin: 0 auto; padding: var(--li-space-8) var(--li-space-6); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--li-space-4); margin-bottom: var(--li-space-6); }
+.top h1 { font-size: var(--li-text-2xl); margin: 0; }
+.status { display: inline-flex; align-items: center; gap: var(--li-space-2); margin: 0; font-size: var(--li-text-sm); color: var(--li-muted); }
+.dot { width: var(--li-space-2); height: var(--li-space-2); border-radius: var(--li-radius-pill); background: var(--li-muted); }
+.dot[data-state="ok"] { background: var(--li-ok); }
+.dot[data-state="bad"] { background: var(--li-danger); }
+.card { background: var(--li-surface); color: var(--li-on-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-lg); padding: var(--li-space-6); margin-bottom: var(--li-space-6); }
+.card h2 { font-size: var(--li-text-xl); }
+.muted { color: var(--li-muted); }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--li-space-4); }
+.row li-input { flex: 1 1 16rem; }

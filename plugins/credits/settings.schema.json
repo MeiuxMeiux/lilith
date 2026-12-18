@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "daily_member": { "type": "integer", "title": "Daily free units per member", "minimum": 0, "maximum": 1000, "default": 10 },
+    "daily_guest": { "type": "integer", "title": "Daily free units per guest", "minimum": 0, "maximum": 1000, "default": 3 },
+    "member_day_cap": { "type": "integer", "title": "Units a member may spend per day", "minimum": 0, "maximum": 100000, "default": 200 },
+    "guest_day_cap": { "type": "integer", "title": "Units a guest may spend per day", "minimum": 0, "maximum": 100000, "default": 20 },
+    "global_day_cap": { "type": "integer", "title": "Units all holders may spend per day", "minimum": 0, "maximum": 10000000, "default": 10000 },
+    "hold_ttl_ms": { "type": "integer", "title": "Hold lifetime (ms)", "minimum": 1000, "maximum": 86400000, "default": 900000 }
+  }
+}

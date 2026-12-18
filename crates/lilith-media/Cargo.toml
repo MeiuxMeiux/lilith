@@ -1,0 +1,25 @@
+[package]
+autotests = false
+name = "lilith-media"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# W4-02 Narcissus: sniff by magic, re-encode (metadata dropped), variants, colour,
+# placeholder, per-owner quota. Pure Rust codecs only; no network, no paid calls.
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+thiserror = "2"
+lilith-storage = { path = "../lilith-storage" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

@@ -1,0 +1,39 @@
+{
+ "FromName": "Night Fan",
+ "MessageStream": "inbound",
+ "From": "Night Fan <fan@listener.example>",
+ "FromFull": {
+  "Email": "fan@listener.example",
+  "Name": "Night Fan",
+  "MailboxHash": ""
+ },
+ "To": "bookings@nocturne.example",
+ "ToFull": [
+  {
+   "Email": "bookings@nocturne.example",
+   "Name": "",
+   "MailboxHash": ""
+  }
+ ],
+ "Cc": "",
+ "CcFull": [],
+ "Bcc": "",
+ "BccFull": [],
+ "OriginalRecipient": "bookings@nocturne.example",
+ "Subject": "RE: Fwd[2]:  booking FOR march",
+ "MessageID": "pm-nocturne-0003",
+ "ReplyTo": "",
+ "MailboxHash": "",
+ "Date": "Sat, 5 Dec 2026 10:00:00 +0000",
+ "TextBody": "Hello Nocturne,\nbody of pm-nocturne-0003\n",
+ "HtmlBody": "<p>Hello <b>Nocturne</b></p>",
+ "StrippedTextReply": "",
+ "Tag": "",
+ "Headers": [
+  {
+   "Name": "Message-ID",
+   "Value": "<a3@listener.example>"
+  }
+ ],
+ "Attachments": []
+}

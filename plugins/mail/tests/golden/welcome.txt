@@ -1,0 +1,14 @@
+Subject: Welcome to Nocturne, Rowan
+
+# Welcome, Rowan
+
+Thanks for joining Nocturne. Confirm your address to finish setting up your account.
+
+Confirm email: https://nocturne.example/confirm/sample
+
+----
+
+If you did not sign up for Nocturne, you can ignore this message.
+
+--
+Nocturne

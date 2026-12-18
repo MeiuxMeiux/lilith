@@ -1,0 +1,15 @@
+# Content: the node tree (area/page/section/post) with slugs, ordering, status,
+# scheduling and inherited settings. Hooks imply capabilities: migrations need
+# "store:own", routes "http:routes", jobs "jobs", MCP tools "mcp:tools". Archive, never delete.
+id = "content"
+name = "Content"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "jobs", "mcp:tools"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /sitemap.xml", "GET /search", "GET /tag/{tag}", "GET /area/{slug}/{file}", "GET /{file}"]

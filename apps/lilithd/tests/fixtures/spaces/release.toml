@@ -1,0 +1,43 @@
+id = "nocturne-release"
+name = "Nocturne release"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_release.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "nocturne_release.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "release"
+label = "Build and Release"
+order = 100
+
+[[nav]]
+id = "builds"
+label = "Builds"
+perm = "nocturne_release.view"
+
+[[nav]]
+id = "channels"
+label = "Channels"
+perm = "nocturne_release.view"
+
+[[nav]]
+id = "notes"
+label = "Release notes"
+perm = "nocturne_release.view"
+
+[[nav]]
+id = "rollbacks"
+label = "Rollbacks"
+perm = "nocturne_release.manage"
+
+[[nav]]
+id = "signing"
+label = "Signing"
+perm = "nocturne_release.manage"

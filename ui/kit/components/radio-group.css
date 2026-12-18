@@ -1,0 +1,5 @@
+:host { display: block; }
+:host([hidden]) { display: none; }
+[role='radiogroup'] { display: grid; gap: var(--li-space-2); }
+:host([disabled]) [role='radiogroup'] { opacity: 0.5; }
+.label { font-size: var(--li-text-sm); font-weight: 600; color: var(--li-text); }

@@ -1,0 +1,21 @@
+# The whole vehicle or room by the hour: a minimum, a gratuity, an optional deposit.
+id = "charter-hourly"
+mode = "charter"
+title = "Whole charter by the hour"
+sentence = "Book the whole thing at {rate_cents_per_hour} an hour, at least {min_hours} hours, plus {gratuity_bp} gratuity, up to {capacity} people."
+alternatives = [
+  { preset = "seat-runs", why = "Sell single seats on set runs instead" },
+  { preset = "request-confirm", why = "Take requests and quote each one yourself" },
+  { preset = "rental-days", why = "Rent it out by the night instead" },
+]
+[rules]
+rate_cents_per_hour = 15000
+min_hours = 4
+gratuity_bp = 2000
+capacity = 18
+deposit = "off"
+hold_minutes = 1440
+lead_hours = 48
+horizon_months = 12
+undo_minutes = 10
+remind_hours = [24, 2]

@@ -1,0 +1,2 @@
+wipe:
+    rm -rf data

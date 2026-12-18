@@ -1,0 +1,11 @@
+status 400
+content-type: application/json
+request-id: req_nocturne_0001
+
+{
+  "error": {
+    "type": "invalid_request_error",
+    "code": "charge_already_refunded",
+    "message": "This charge has already been refunded."
+  }
+}

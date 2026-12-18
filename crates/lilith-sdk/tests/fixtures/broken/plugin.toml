@@ -1,0 +1,8 @@
+# A deliberately broken Nocturne plugin for the contract suite: its migrations touch a
+# foreign table (v1) and drop a column (v2); its job kind lacks the id prefix.
+id = "nocturne-broken"
+name = "Nocturne Broken"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+capabilities = ["store:own", "jobs"]

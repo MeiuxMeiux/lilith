@@ -1,0 +1,11 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+name = "Obsidian-gold"
+id = "obsidian-gold"
+default_variant = "dark"
+motion = "subtle"
+background = "gold-sheen"
+
+[fonts]
+display = "Playfair Display"
+body = "Outfit"
+mono = "JetBrains Mono"

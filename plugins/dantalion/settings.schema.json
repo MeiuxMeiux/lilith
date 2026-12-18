@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "archive_base": { "type": "string", "title": "Archive base URL (https origin; empty = archive off)", "default": "" },
+    "posts_path": { "type": "string", "title": "Archive posts path", "default": "/api/posts/search" },
+    "comments_path": { "type": "string", "title": "Archive comments path", "default": "/api/comments/search" },
+    "community_param": { "type": "string", "title": "Archive community parameter name", "default": "community" },
+    "gap_ms": { "type": "integer", "title": "Least gap between two archive requests (ms)", "minimum": 250, "maximum": 50000, "default": 1000 },
+    "page_limit": { "type": "integer", "title": "Items per page", "minimum": 1, "maximum": 500, "default": 100 },
+    "refresh_ms": { "type": "integer", "title": "Rest after a finished pass (ms)", "minimum": 60000, "maximum": 2592000000, "default": 21600000 },
+    "backoff_ms": { "type": "integer", "title": "First wait after a failure (ms)", "minimum": 1000, "maximum": 86400000, "default": 60000 },
+    "steps_per_tick": { "type": "integer", "title": "Archive pages fetched per minute (0 = paused)", "minimum": 0, "maximum": 60, "default": 5 },
+    "prior_k": { "type": "integer", "title": "Shrinkage pseudo-samples", "minimum": 0, "maximum": 10000, "default": 10 },
+    "min_n": { "type": "integer", "title": "Small sample below", "minimum": 0, "maximum": 1000000, "default": 20 },
+    "label_budget_micros": { "type": "integer", "title": "Model labelling budget per pass (micro-dollars; 0 = free labellers only)", "minimum": 0, "default": 0 }
+  }
+}

@@ -1,0 +1,46 @@
+[package]
+name = "lilith-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[[bin]]
+name = "lilith"
+path = "src/main.rs"
+
+[dependencies]
+# W1-41: config + PLUGIN_API only, so the cli never builds the server stack.
+lilith-kernel = { path = "../lilith-kernel", default-features = false, features = ["store"] } # DOGFOOD-12: audit::verify
+lilith-sdk = { path = "../lilith-sdk", default-features = false } # plugin id rule only
+lilith-momus = { path = "../lilith-momus" }
+# W4-06a doctor web: every fetch goes through egress (allowlist, SSRF guard, caps).
+lilith-egress = { path = "../lilith-egress" }
+# W5-06 spend: the ledger (caps, holds) and its store; the one price table lives there.
+lilith-ledger = { path = "../lilith-ledger" }
+lilith-store = { path = "../lilith-store" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# W8-01 deploy: release and running-binary hashes.
+sha2 = "0.10"
+toml = "0.8"
+toml_edit = "0.22"
+url = "2"
+tokio = { version = "1", features = ["rt", "signal"] }
+
+[dev-dependencies]
+tempfile = "3"
+# REL-15 upgrade_path: load the beta schema dump and take the pre-upgrade backup (same
+# version and features as lilith-store's, so the lock gains no new package).
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+# DS-55: kit pages must parse with the content plugin's page parser.
+lilith-plugin-content = { path = "../../plugins/content" }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

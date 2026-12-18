@@ -1,0 +1,26 @@
+:host { display: block; min-inline-size: 0; max-inline-size: 100%; font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.spaces { display: flex; align-items: center; gap: var(--li-space-2); min-inline-size: 0; }
+.seg {
+  display: inline-flex; gap: var(--li-space-1); padding: var(--li-space-1); min-inline-size: 0;
+  border: 1px solid var(--li-border); border-radius: var(--li-radius-pill); background: var(--li-surface);
+  overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track);
+}
+button {
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--li-space-1);
+  padding: var(--li-space-1) var(--li-space-3); border-radius: var(--li-radius-pill); cursor: pointer;
+  color: var(--li-muted); font-size: var(--li-text-sm); font-weight: 600; white-space: nowrap;
+  transition: background var(--li-motion-fast) var(--li-ease-out), color var(--li-motion-fast) var(--li-ease-out);
+}
+button:hover { color: var(--li-text); }
+button:focus-visible { outline: 2px solid var(--li-accent); outline-offset: 2px; }
+button[aria-checked='true'] { background: var(--li-accent); color: var(--li-on-accent); box-shadow: var(--li-glow); }
+.pin { border: 1px solid var(--li-border); color: var(--li-text); }
+.pin:hover { border-color: var(--li-accent); color: var(--li-accent); }
+.glyph { flex: none; inline-size: 1rem; block-size: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tile { flex: none; display: inline-grid; place-items: center; inline-size: 1rem; block-size: 1rem; font-size: var(--li-text-xs); font-weight: 700; }
+.home { display: inline-flex; color: var(--li-accent); }
+.sr, .pin .lbl { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 641px) { .pin .lbl { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+@media (forced-colors: active) { button[aria-checked='true'] { outline: 2px solid Highlight; } }

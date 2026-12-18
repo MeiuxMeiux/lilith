@@ -1,0 +1,34 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.h3, .h4, .note, .err, .warn, .label, p { margin: 0; }
+.h3 { font-size: var(--li-text-md); }
+.h4 { font-size: var(--li-text-sm); font-weight: 600; color: var(--li-on-surface); }
+.h4:focus-visible, .paste:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.warn { padding: var(--li-space-2); color: var(--li-danger); border: 1px solid var(--li-danger); border-radius: var(--li-radius-sm); font-size: var(--li-text-sm); }
+.label { font-size: var(--li-text-sm); font-weight: 600; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.addr, .code { font-family: var(--li-font-mono); overflow-wrap: anywhere; }
+.code { font-size: var(--li-text-sm); }
+.body { margin: 0; padding: var(--li-space-2); font-family: var(--li-font-mono); font-size: var(--li-text-sm); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--li-bg); border-radius: var(--li-radius-sm); }
+.paste { inline-size: 100%; box-sizing: border-box; padding: var(--li-space-2); font-family: var(--li-font-body); font-size: var(--li-text-sm); color: var(--li-text); background: var(--li-bg); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); resize: vertical; }
+.vars { margin: 0; padding: var(--li-space-3); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--li-space-1) var(--li-space-3); margin: 0; font-size: var(--li-text-sm); }
+.facts dd { margin: 0; font-family: var(--li-font-mono); }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--li-space-2); align-items: center; }
+@media (max-width: 30rem) {
+  .kv { grid-template-columns: minmax(0, 1fr) auto; }
+  .kv .label { grid-column: 1 / -1; }
+}
+/* Outbox: search grows, subject wraps, Export CSV is a link with a 44px target. */
+.grow { flex: 1 1 12rem; min-inline-size: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.dl { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--li-accent-text); font-size: var(--li-text-sm); text-underline-offset: 0.2em; }
+.dl:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; border-radius: var(--li-radius-sm); }

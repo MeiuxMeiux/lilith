@@ -1,0 +1,52 @@
+{
+  "lines": [
+    {
+      "sku": "NOC-APP",
+      "qty": 1,
+      "unit_cents": 6900,
+      "list_cents": 6900,
+      "net_cents": 5089
+    },
+    {
+      "sku": "NOC-SETUP",
+      "qty": 2,
+      "unit_cents": 10500,
+      "list_cents": 21000,
+      "net_cents": 17850
+    },
+    {
+      "sku": "NOC-SYNC",
+      "qty": 1,
+      "unit_cents": 1500,
+      "list_cents": 1500,
+      "net_cents": 1080
+    },
+    {
+      "sku": "NOC-THEME",
+      "qty": 1,
+      "unit_cents": 900,
+      "list_cents": 900,
+      "net_cents": 648
+    }
+  ],
+  "subtotal_cents": 30300,
+  "adjustments": [
+    {
+      "source": "combo:bundle-starter",
+      "cents": 2790
+    },
+    {
+      "source": "combo:theme-sync",
+      "cents": 480
+    },
+    {
+      "source": "coupon:NIGHT10",
+      "cents": 1863
+    },
+    {
+      "source": "coupon:LOYAL5",
+      "cents": 500
+    }
+  ],
+  "total_cents": 24667
+}

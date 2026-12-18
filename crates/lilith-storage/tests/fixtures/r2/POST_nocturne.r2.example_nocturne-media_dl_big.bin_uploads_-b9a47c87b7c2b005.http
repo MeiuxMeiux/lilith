@@ -1,0 +1,5 @@
+status 200
+content-type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<InitiateMultipartUploadResult><Bucket>nocturne-media</Bucket><Key>dl/big.bin</Key><UploadId>nocturne-upload-1</UploadId></InitiateMultipartUploadResult>

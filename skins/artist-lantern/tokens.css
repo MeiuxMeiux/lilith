@@ -1,0 +1,135 @@
+/* Skin "artist-lantern" (artist kit, DS-57): A dim room and one soft sage lamp: quiet, wide, unhurried.
+   Neutral kit flavor: lilith fonts only, CSS gradients only, no art. Raw colors live only here; #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --li-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #0d0f0e;
+  --li-on-bg: #e6ebe5;
+  --li-surface: #171b19;
+  --li-on-surface: #e6ebe5;
+  --li-text: #e6ebe5;
+  --li-muted: #9aa59c;
+  --li-on-muted: #0d0f0e;
+  --li-accent: #a6c79a;
+  --li-on-accent: #0d0f0e;
+  --li-accent-text: #bcd9b0;
+  --li-danger: #ef7a6e;
+  --li-on-danger: #0d0f0e;
+  --li-ok: #7fcf95;
+  --li-on-ok: #0d0f0e;
+  --li-border: #2b332e;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #040506;
+  --li-shadow-sm: 0 1px 2px #00000099;
+  --li-shadow-md: 0 8px 28px #000000b3;
+  --li-glow: 0 0 28px #a6c79a33;
+  --li-texture: radial-gradient(90% 60% at 80% -10%, #1f2b23, transparent 60%);
+}
+[data-theme="light"] {
+  --li-bg: #f1f3ee;
+  --li-on-bg: #1b221d;
+  --li-surface: #fbfcf9;
+  --li-on-surface: #1b221d;
+  --li-text: #1b221d;
+  --li-muted: #56625a;
+  --li-on-muted: #ffffff;
+  --li-accent: #3f6b37;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #355c2e;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #d6ddd3;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fcfcfa;
+  --li-shadow-sm: 0 1px 2px #1018201f;
+  --li-shadow-md: 0 8px 28px #10182029;
+  --li-glow: 0 0 28px #3f6b3726;
+  --li-texture: radial-gradient(90% 60% at 80% -10%, #dfe8da, transparent 60%);
+}
+
+/* DS-57b flavor (a) "full-bleed gradient field": the lamp-lit field runs edge to edge behind a
+   bottom-anchored headline; glass sticky bar, glowing pill CTA, hairline date rows, soft tiles.
+   Depth is CSS only (layered radial gradients, conic grain, rules, glows); tokens only. */
+[data-skin="artist-lantern"] body {
+  background-image:
+    radial-gradient(60rem 38rem at 82% -6%, color-mix(in srgb, var(--li-accent) 48%, transparent), transparent 70%),
+    radial-gradient(40rem 30rem at 4% 46%, color-mix(in srgb, var(--li-accent) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--li-surface) 70%, var(--li-bg)) 0, var(--li-bg) 46rem);
+  background-repeat: no-repeat;
+}
+[data-skin="artist-lantern"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-conic-gradient(from 11deg at 17% 31%, color-mix(in srgb, var(--li-text) 3%, transparent) 0 0.0008turn, transparent 0 0.0021turn),
+    repeating-conic-gradient(from 53deg at 71% 83%, color-mix(in srgb, var(--li-bg) 15%, transparent) 0 0.0011turn, transparent 0 0.0027turn);
+}
+html[data-skin="artist-lantern"] { --li-scrollbar-thumb: var(--li-accent); --li-scrollbar-track: var(--li-bg); scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+html[data-skin="artist-lantern"]::-webkit-scrollbar { width: 0.625rem; background: var(--li-bg); }
+html[data-skin="artist-lantern"]::-webkit-scrollbar-thumb { background: var(--li-accent); border: 3px solid var(--li-bg); border-radius: 999px; }
+[data-skin="artist-lantern"] body .li-site-header { /* full-bleed glass bar; content aligned with main */
+  position: sticky; top: 0; z-index: 10; max-width: none; padding-inline: max(clamp(1rem, 4vw, 3rem), calc((100% - 80rem) / 2 + clamp(1rem, 4vw, 3rem)));
+  border-bottom: 1px solid color-mix(in srgb, var(--li-border) 70%, transparent); background: color-mix(in srgb, var(--li-bg) 72%, transparent); backdrop-filter: blur(10px);
+}
+[data-skin="artist-lantern"] .li-site-name { letter-spacing: 0.32em; text-transform: uppercase; font-size: 0.95rem; }
+[data-skin="artist-lantern"] .li-site-header a { color: var(--li-text); text-decoration: none; }
+@media (min-width: 48rem) {
+  [data-skin="artist-lantern"] .li-site-header ul { gap: 0.5rem; }
+  [data-skin="artist-lantern"] .li-site-header ul a {
+    display: block; padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.9rem; border: 1px solid color-mix(in srgb, var(--li-text) 14%, transparent);
+    background: color-mix(in srgb, var(--li-text) 6%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--li-text) 12%, transparent);
+  }
+  [data-skin="artist-lantern"] .li-site-header ul a:hover, [data-skin="artist-lantern"] .li-site-header a[aria-current="page"] { border-color: var(--li-accent); box-shadow: var(--li-glow); }
+}
+[data-skin="artist-lantern"] body .li-hero {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  min-height: clamp(22rem, 70vh, 44rem); padding-block: 4rem 3rem; background: none; box-shadow: none; clip-path: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--li-accent) 45%, transparent);
+}
+[data-skin="artist-lantern"] .li-hero h1 {
+  margin: 0; font-size: clamp(3.5rem, 8vw + 1rem, 7.5rem); font-weight: 300; line-height: 0.95; letter-spacing: -0.03em;
+  text-shadow: 0 0 48px color-mix(in srgb, var(--li-accent) 40%, transparent);
+}
+[data-skin="artist-lantern"] .li-hero p { max-width: 34ch; font-size: clamp(1.1rem, 1vw + 0.8rem, 1.5rem); color: var(--li-muted); }
+[data-skin="artist-lantern"] .li-cta, [data-skin="artist-lantern"] .li-link {
+  display: inline-block; padding: 0.95rem 1.75rem; border-radius: 999px; border: 0; font-weight: 600; text-decoration: none;
+  color: var(--li-on-accent); background: var(--li-accent); box-shadow: var(--li-glow), 0 0 0 1px var(--li-accent);
+}
+[data-skin="artist-lantern"] .li-link:hover { color: var(--li-on-accent); }
+[data-skin="artist-lantern"] main { max-width: 80rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+[data-skin="artist-lantern"] main > h2 {
+  display: flex; align-items: center; gap: 1rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--li-accent-text);
+}
+[data-skin="artist-lantern"] main > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--li-accent), transparent); }
+[data-skin="artist-lantern"] main > ul { list-style: none; padding: 0; }
+[data-skin="artist-lantern"] main > ul li { padding: 1.1rem 0; border-bottom: 1px solid var(--li-border); font-size: clamp(1rem, 0.6vw + 0.9rem, 1.35rem); white-space: pre-line; }
+[data-skin="artist-lantern"] main > ul li::first-line { font-variant-caps: all-small-caps; letter-spacing: 0.18em; color: var(--li-accent-text); } /* DS-57d: the date line above the title */
+[data-skin="artist-lantern"] .li-mixes { max-width: none; margin-inline: 0; } /* DS-57d: the mix row spans main like the tiles */
+[data-skin="artist-lantern"] .li-mix-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+[data-skin="artist-lantern"] .li-mixes > h2 { font-size: 0.85rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--li-accent-text); }
+[data-skin="artist-lantern"] .li-mix { border-radius: 1.5rem; border: 1px solid var(--li-border); box-shadow: var(--li-shadow-md); }
+[data-skin="artist-lantern"] .li-mix-cover { background: radial-gradient(circle at 70% 25%, color-mix(in srgb, var(--li-accent) 55%, transparent), transparent 60%), radial-gradient(circle at 20% 90%, color-mix(in srgb, var(--li-accent) 18%, transparent), transparent 55%), var(--li-surface); }
+[data-skin="artist-lantern"] .li-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+[data-skin="artist-lantern"] .li-col {
+  display: flex; align-items: flex-end; min-height: 13rem; padding: 1.25rem; border-radius: 1.5rem; color: var(--li-muted);
+  background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--li-accent) 26%, transparent), transparent 70%), var(--li-surface);
+}
+[data-skin="artist-lantern"] .li-col p { margin: 0; }
+[data-skin="artist-lantern"] blockquote {
+  margin-inline: 0; padding: clamp(2rem, 6vw, 5rem) 0; text-align: center; font-family: var(--li-font-display); font-weight: 300;
+  font-size: clamp(1.5rem, 2.5vw + 0.8rem, 3rem); line-height: 1.25;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--li-accent) 14%, transparent), transparent);
+}
+[data-skin="artist-lantern"] blockquote footer, [data-skin="artist-lantern"] blockquote cite { font-family: var(--li-font-body); font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--li-accent-text); }
+[data-skin="artist-lantern"] .li-links { max-width: 40rem; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="artist-lantern"] .li-cta, [data-skin="artist-lantern"] .li-link { transition: box-shadow 0.6s, transform 0.6s; }
+  [data-skin="artist-lantern"] .li-cta:hover, [data-skin="artist-lantern"] .li-link:hover { transform: translateY(-2px); box-shadow: 0 0 48px color-mix(in srgb, var(--li-accent) 50%, transparent); }
+}
+@media (max-width: 47.99rem) { /* 390: no empty dark field above the title; the lamp sits behind it */
+  [data-skin="artist-lantern"] body .li-hero { min-height: 0; padding-block: 5rem 2.5rem; }
+}

@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "lilith version [--json]",
+    "message": "unexpected [\"extra\"]"
+  },
+  "ok": false,
+  "schema": "lilith.cli/version@2"
+}

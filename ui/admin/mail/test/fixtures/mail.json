@@ -1,0 +1,31 @@
+{
+  "inbox": [
+    { "id": 12, "from": "r***@n***", "to": "h***@n***", "subject": "Nocturne beta feedback", "received_ms": 1795000000000 },
+    { "id": 11, "from": "m***@n***", "to": "h***@n***", "subject": "Question about the Nocturne roadmap", "received_ms": 1794990000000 }
+  ],
+  "older": [
+    { "id": 4, "from": "a***@n***", "to": "h***@n***", "subject": "Hello from an early reader", "received_ms": 1794000000000 }
+  ],
+  "message": {
+    "id": 12, "from": "r***@n***", "to": "h***@n***", "subject": "Nocturne beta feedback",
+    "text": "Loving the night mode.\n<script>alert(1)</script> <b>bold?</b>", "html_text": "", "received_ms": 1795000000000
+  },
+  "outbox": [
+    { "id": 7, "stream": "transactional", "status": "sent", "subject": "Welcome to Nocturne", "to": "***", "last_error": null, "created_ms": 1795000000000 },
+    { "id": 6, "stream": "broadcast", "status": "held", "subject": "Nocturne monthly", "to": "***", "last_error": "suppressed", "created_ms": 1794000000000 }
+  ],
+  "templates": [
+    { "name": "welcome", "title": "Welcome", "vars": ["name", "plan"] },
+    { "name": "receipt", "title": "Receipt", "vars": [] }
+  ],
+  "deliverability": {
+    "domain": "nocturne.example",
+    "checks": [
+      { "id": "spf", "title": "SPF", "record_type": "TXT", "host": "nocturne.example", "value": "v=spf1 include:spf.sender.example ~all", "state": "unverified", "how": "Add the include to your one existing SPF TXT record (never publish two)." },
+      { "id": "dkim", "title": "DKIM", "record_type": "TXT", "host": "<selector>._domainkey.nocturne.example", "value": "copy the exact host and value from the sending provider's domain page", "state": "unverified", "how": "Create the TXT record exactly as shown by the provider, then press verify there." },
+      { "id": "return_path", "title": "Return-Path", "record_type": "CNAME", "host": "pm-bounces.nocturne.example", "value": "bounces.sender.example", "state": "unverified", "how": "Create the CNAME so bounces align with your domain." },
+      { "id": "dmarc", "title": "DMARC", "record_type": "TXT", "host": "_dmarc.nocturne.example", "value": "v=DMARC1; p=none; rua=mailto:dmarc@nocturne.example", "state": "unverified", "how": "Start with p=none, read the reports, then tighten to quarantine or reject." }
+    ],
+    "note": "Instructions only. Lilith never resolves, checks or changes DNS; make these changes at your DNS host yourself."
+  }
+}

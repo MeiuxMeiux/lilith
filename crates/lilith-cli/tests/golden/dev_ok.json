@@ -1,0 +1,41 @@
+{
+  "data": {
+    "desktop": "desktop window: needs B10-03",
+    "dir": "<tmp>/d",
+    "dry_run": true,
+    "plan": [
+      {
+        "argv": [
+          "cargo",
+          "run",
+          "-q",
+          "-p",
+          "lilithd",
+          "--",
+          "--config",
+          "<tmp>/d/lilith.toml",
+          "--ui",
+          "<tmp>/d/ui-dist"
+        ],
+        "name": "server"
+      },
+      {
+        "argv": [
+          "pnpm",
+          "-C",
+          "ui/admin/shell",
+          "exec",
+          "vite",
+          "build",
+          "--watch",
+          "--outDir",
+          "<tmp>/d/ui-dist",
+          "--emptyOutDir"
+        ],
+        "name": "ui"
+      }
+    ]
+  },
+  "ok": true,
+  "schema": "lilith.cli/dev@1"
+}

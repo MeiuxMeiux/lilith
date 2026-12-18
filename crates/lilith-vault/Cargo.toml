@@ -1,0 +1,38 @@
+[package]
+name = "lilith-vault"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-store = { path = "../lilith-store" }
+# FromRow impls name rusqlite::Result; same version as lilith-store (no extra build).
+rusqlite = { version = "0.42", default-features = false }
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+zeroize = { version = "1.8", features = ["zeroize_derive"] }
+getrandom = "0.3"
+sha2 = "0.10"
+# MSG-03b: HMAC-SHA1 for Twilio signatures (same version as plugins/sms dev, in the lock).
+sha1 = "0.11"
+thiserror = "2"
+# V2-07 API: axum routes behind the A2-04 session extractors; audit through the sdk
+# AuditSink port (the kernel's StoreAudit implements it); probes go through egress.
+lilith-auth = { path = "../lilith-auth" }
+lilith-sdk = { path = "../lilith-sdk" }
+lilith-egress = { path = "../lilith-egress" }
+axum = { version = "0.8", default-features = false }
+# BETA-SEC-V7 master key export: age scrypt recipient (no feature needed). Same pin as
+# plugins/backups (REL-24b: 0.13.0 clears RUSTSEC-2026-0173/0620).
+age = { version = "=0.13.0", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+# Dev-only: the real K1-07 audit log behind the AuditSink (cargo allows the dev cycle).
+lilith-kernel = { path = "../lilith-kernel" }
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }

@@ -1,0 +1,43 @@
+id = "nocturne-brand"
+name = "Nocturne brand"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_brand.view"
+default_roles = ["editor", "admin"]
+
+[[permissions]]
+id = "nocturne_brand.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "brand"
+label = "Brand"
+order = 80
+
+[[nav]]
+id = "logos"
+label = "Logos"
+perm = "nocturne_brand.view"
+
+[[nav]]
+id = "palettes"
+label = "Palettes"
+perm = "nocturne_brand.view"
+
+[[nav]]
+id = "art"
+label = "Art"
+perm = "nocturne_brand.manage"
+
+[[nav]]
+id = "voice"
+label = "Voice"
+perm = "nocturne_brand.view"
+
+[[nav]]
+id = "guides"
+label = "Guides"
+perm = "nocturne_brand.view"

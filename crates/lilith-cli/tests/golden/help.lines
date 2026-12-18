@@ -1,0 +1,303 @@
+cmd add arg plugin string required
+cmd add exit 0
+cmd add exit 10
+cmd add exit 2
+cmd add exit 5
+cmd add exit 6
+cmd add flag --dir path
+cmd add flag --json bool
+cmd add schema lilith.cli/add
+cmd add version 1
+cmd art_quote arg n int required
+cmd art_quote exit 0
+cmd art_quote exit 2
+cmd art_quote flag --json bool
+cmd art_quote flag --prices path
+cmd art_quote flag --size int
+cmd art_quote schema lilith.cli/art-quote
+cmd art_quote version 1
+cmd audit_verify exit 0
+cmd audit_verify exit 10
+cmd audit_verify exit 2
+cmd audit_verify exit 6
+cmd audit_verify flag --data path
+cmd audit_verify flag --json bool
+cmd audit_verify schema lilith.cli/audit-verify
+cmd audit_verify version 1
+cmd cards_check exit 0
+cmd cards_check exit 2
+cmd cards_check exit 5
+cmd cards_check flag --dir path
+cmd cards_check flag --json bool
+cmd cards_check schema lilith.cli/cards-check
+cmd cards_check version 1
+cmd cards_new arg id string required
+cmd cards_new arg title string required
+cmd cards_new exit 0
+cmd cards_new exit 10
+cmd cards_new exit 2
+cmd cards_new exit 5
+cmd cards_new exit 6
+cmd cards_new flag --depends list
+cmd cards_new flag --dir path
+cmd cards_new flag --json bool
+cmd cards_new flag --paths list
+cmd cards_new schema lilith.cli/cards-new
+cmd cards_new version 1
+cmd cards_status exit 0
+cmd cards_status exit 10
+cmd cards_status exit 2
+cmd cards_status flag --dir path
+cmd cards_status flag --json bool
+cmd cards_status schema lilith.cli/cards-status
+cmd cards_status version 1
+cmd deploy_back exit 0
+cmd deploy_back exit 10
+cmd deploy_back exit 2
+cmd deploy_back exit 5
+cmd deploy_back flag --json bool
+cmd deploy_back flag --restart string
+cmd deploy_back flag --root path
+cmd deploy_back schema lilith.cli/deploy-back
+cmd deploy_back version 1
+cmd deploy_plan exit 0
+cmd deploy_plan exit 2
+cmd deploy_plan flag --bin string
+cmd deploy_plan flag --health string
+cmd deploy_plan flag --host string
+cmd deploy_plan flag --json bool
+cmd deploy_plan flag --product string
+cmd deploy_plan flag --root path
+cmd deploy_plan flag --unit string
+cmd deploy_plan schema lilith.cli/deploy-plan
+cmd deploy_plan version 1
+cmd deploy_preflight exit 0
+cmd deploy_preflight exit 2
+cmd deploy_preflight exit 5
+cmd deploy_preflight flag --bin path
+cmd deploy_preflight flag --json bool
+cmd deploy_preflight flag --root path
+cmd deploy_preflight flag --uid int
+cmd deploy_preflight schema lilith.cli/deploy-preflight
+cmd deploy_preflight version 1
+cmd deploy_prove exit 0
+cmd deploy_prove exit 2
+cmd deploy_prove exit 5
+cmd deploy_prove flag --health string
+cmd deploy_prove flag --json bool
+cmd deploy_prove flag --pid int
+cmd deploy_prove flag --pidfile path
+cmd deploy_prove flag --root path
+cmd deploy_prove schema lilith.cli/deploy-prove
+cmd deploy_prove version 1
+cmd deploy_ship exit 0
+cmd deploy_ship exit 10
+cmd deploy_ship exit 2
+cmd deploy_ship exit 5
+cmd deploy_ship exit 6
+cmd deploy_ship flag --bin path
+cmd deploy_ship flag --health string
+cmd deploy_ship flag --json bool
+cmd deploy_ship flag --restart string
+cmd deploy_ship flag --root path
+cmd deploy_ship flag --uid int
+cmd deploy_ship schema lilith.cli/deploy-ship
+cmd deploy_ship version 1
+cmd dev exit 0
+cmd dev exit 10
+cmd dev exit 2
+cmd dev exit 5
+cmd dev flag --config path
+cmd dev flag --dir path
+cmd dev flag --dry-run bool
+cmd dev flag --json bool
+cmd dev schema lilith.cli/dev
+cmd dev version 1
+cmd doctor exit 0
+cmd doctor exit 2
+cmd doctor exit 5
+cmd doctor flag --config path
+cmd doctor flag --json bool
+cmd doctor schema lilith.cli/doctor
+cmd doctor version 3
+cmd export_support exit 0
+cmd export_support exit 10
+cmd export_support exit 2
+cmd export_support flag --data path
+cmd export_support flag --json bool
+cmd export_support flag --since string
+cmd export_support schema lilith.cli/export-support
+cmd export_support version 1
+cmd guide_build exit 0
+cmd guide_build exit 10
+cmd guide_build exit 2
+cmd guide_build exit 5
+cmd guide_build flag --dir path
+cmd guide_build flag --json bool
+cmd guide_build flag --out path
+cmd guide_build schema lilith.cli/guide-build
+cmd guide_build version 1
+cmd guide_lint exit 0
+cmd guide_lint exit 2
+cmd guide_lint exit 5
+cmd guide_lint flag --dir path
+cmd guide_lint flag --json bool
+cmd guide_lint schema lilith.cli/guide-lint
+cmd guide_lint version 1
+cmd help exit 0
+cmd help exit 2
+cmd help flag --contract bool
+cmd help flag --json bool
+cmd help schema lilith.cli/help
+cmd help version 2
+cmd kit_check arg dir path optional
+cmd kit_check exit 0
+cmd kit_check exit 10
+cmd kit_check exit 2
+cmd kit_check exit 3
+cmd kit_check flag --json bool
+cmd kit_check schema lilith.cli/kit-check
+cmd kit_check version 1
+cmd lint_prose arg file path required
+cmd lint_prose exit 0
+cmd lint_prose exit 1
+cmd lint_prose exit 2
+cmd lint_prose flag --kind string
+cmd lint_prose schema lilith.cli/lint-prose
+cmd lint_prose version 1
+cmd new arg name string required
+cmd new exit 0
+cmd new exit 10
+cmd new exit 2
+cmd new exit 3
+cmd new exit 6
+cmd new flag --brief path
+cmd new flag --dir path
+cmd new flag --domain string
+cmd new flag --json bool
+cmd new flag --kit string
+cmd new flag --no-git bool
+cmd new flag --plugins list
+cmd new flag --profile string
+cmd new flag --skin string
+cmd new flag --targets list
+cmd new flag --yes bool
+cmd new schema lilith.cli/new
+cmd new version 2
+cmd plugin_new arg dir path optional
+cmd plugin_new arg id string required
+cmd plugin_new exit 0
+cmd plugin_new exit 10
+cmd plugin_new exit 2
+cmd plugin_new exit 6
+cmd plugin_new flag --json bool
+cmd plugin_new schema lilith.cli/plugin-new
+cmd plugin_new version 2
+cmd ravens_probe arg host string required
+cmd ravens_probe exit 0
+cmd ravens_probe exit 2
+cmd ravens_probe exit 5
+cmd ravens_probe flag --ip string
+cmd ravens_probe flag --json bool
+cmd ravens_probe schema lilith.cli/ravens-probe
+cmd ravens_probe version 1
+cmd register arg domain string required
+cmd register exit 0
+cmd register exit 10
+cmd register exit 2
+cmd register exit 5
+cmd register exit 6
+cmd register flag --dir path
+cmd register flag --host string
+cmd register flag --ip string
+cmd register flag --json bool
+cmd register flag --mail string
+cmd register flag --parent string
+cmd register flag --port int
+cmd register flag --write bool
+cmd register schema lilith.cli/register
+cmd register version 1
+cmd relink exit 0
+cmd relink exit 10
+cmd relink exit 2
+cmd relink flag --dir path
+cmd relink flag --json bool
+cmd relink flag --lilith-git string
+cmd relink flag --lilith-path path
+cmd relink flag --lilith-tag string
+cmd relink schema lilith.cli/relink
+cmd relink version 1
+cmd remove arg plugin string required
+cmd remove exit 0
+cmd remove exit 10
+cmd remove exit 2
+cmd remove exit 5
+cmd remove flag --dir path
+cmd remove flag --json bool
+cmd remove schema lilith.cli/remove
+cmd remove version 1
+cmd spend_ci arg minutes int required
+cmd spend_ci exit 0
+cmd spend_ci exit 10
+cmd spend_ci exit 2
+cmd spend_ci exit 4
+cmd spend_ci flag --config path
+cmd spend_ci flag --json bool
+cmd spend_ci flag --prices path
+cmd spend_ci flag --run string
+cmd spend_ci schema lilith.cli/spend-ci
+cmd spend_ci version 1
+cmd spend_release arg hold string required
+cmd spend_release exit 0
+cmd spend_release exit 10
+cmd spend_release exit 2
+cmd spend_release exit 6
+cmd spend_release flag --config path
+cmd spend_release flag --json bool
+cmd spend_release schema lilith.cli/spend-release
+cmd spend_release version 1
+cmd spend_reserve arg item string required
+cmd spend_reserve arg qty int required
+cmd spend_reserve exit 0
+cmd spend_reserve exit 10
+cmd spend_reserve exit 2
+cmd spend_reserve exit 4
+cmd spend_reserve flag --config path
+cmd spend_reserve flag --json bool
+cmd spend_reserve flag --prices path
+cmd spend_reserve flag --scope string
+cmd spend_reserve flag --ttl int
+cmd spend_reserve schema lilith.cli/spend-reserve
+cmd spend_reserve version 1
+cmd spend_settle arg hold string required
+cmd spend_settle exit 0
+cmd spend_settle exit 10
+cmd spend_settle exit 2
+cmd spend_settle exit 6
+cmd spend_settle flag --actual int
+cmd spend_settle flag --config path
+cmd spend_settle flag --json bool
+cmd spend_settle schema lilith.cli/spend-settle
+cmd spend_settle version 1
+cmd spend_status exit 0
+cmd spend_status exit 10
+cmd spend_status exit 2
+cmd spend_status flag --config path
+cmd spend_status flag --json bool
+cmd spend_status flag --scope string
+cmd spend_status schema lilith.cli/spend-status
+cmd spend_status version 1
+cmd version exit 0
+cmd version exit 2
+cmd version flag --json bool
+cmd version schema lilith.cli/version
+cmd version version 2
+contract version 2
+exit 0 ok
+exit 1 heavy
+exit 10 internal
+exit 2 usage
+exit 3 needs_human
+exit 4 budget
+exit 5 guard
+exit 6 conflict

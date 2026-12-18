@@ -1,0 +1,133 @@
+{
+  "data": {
+    "checks": [
+      {
+        "detail": "https://nocturne.example/ 200, 627 bytes",
+        "fix": null,
+        "id": "fetch",
+        "status": "pass"
+      },
+      {
+        "detail": "<title> \"Nocturne\"",
+        "fix": null,
+        "id": "meta.title",
+        "status": "pass"
+      },
+      {
+        "detail": "meta description present",
+        "fix": null,
+        "id": "meta.description",
+        "status": "pass"
+      },
+      {
+        "detail": "canonical https://nocturne.example/",
+        "fix": null,
+        "id": "meta.canonical",
+        "status": "pass"
+      },
+      {
+        "detail": "og:title and og:url https://nocturne.example/",
+        "fix": null,
+        "id": "meta.og",
+        "status": "pass"
+      },
+      {
+        "detail": "og:image https://nocturne.example/og.png",
+        "fix": null,
+        "id": "meta.og_image",
+        "status": "pass"
+      },
+      {
+        "detail": "twitter:card summary_large_image",
+        "fix": null,
+        "id": "meta.twitter",
+        "status": "pass"
+      },
+      {
+        "detail": "one <h1>, 2 heading(s) in order",
+        "fix": null,
+        "id": "headings",
+        "status": "pass"
+      },
+      {
+        "detail": "2 <img> with alt",
+        "fix": null,
+        "id": "images.alt",
+        "status": "pass"
+      },
+      {
+        "detail": "2 image url(s) answer 200 image/*",
+        "fix": null,
+        "id": "images",
+        "status": "pass"
+      },
+      {
+        "detail": "Content-Security-Policy present",
+        "fix": null,
+        "id": "headers.csp",
+        "status": "pass"
+      },
+      {
+        "detail": "X-Content-Type-Options: nosniff",
+        "fix": null,
+        "id": "headers.nosniff",
+        "status": "pass"
+      },
+      {
+        "detail": "CSP frame-ancestors set",
+        "fix": null,
+        "id": "headers.framing",
+        "status": "pass"
+      },
+      {
+        "detail": "Strict-Transport-Security max-age=31536000",
+        "fix": null,
+        "id": "headers.hsts",
+        "status": "pass"
+      },
+      {
+        "detail": "/.env -> 404",
+        "fix": null,
+        "id": "dotfiles.env",
+        "status": "pass"
+      },
+      {
+        "detail": "/.git/HEAD -> 404",
+        "fix": null,
+        "id": "dotfiles.git",
+        "status": "pass"
+      },
+      {
+        "detail": "https://nocturne.example/sitemap.xml 200, sitemap xml",
+        "fix": null,
+        "id": "sitemap",
+        "status": "pass"
+      },
+      {
+        "detail": "30 token pair(s) meet AA 4.5:1",
+        "fix": null,
+        "id": "contrast",
+        "status": "pass"
+      },
+      {
+        "detail": "page_bytes 4827 images 2 within budget.json",
+        "fix": null,
+        "id": "budgets",
+        "status": "pass"
+      },
+      {
+        "detail": "skipped: no --ratchet file given",
+        "fix": null,
+        "id": "ratchet",
+        "status": "pass"
+      }
+    ],
+    "summary": {
+      "fail": 0,
+      "pass": 20,
+      "warn": 0
+    }
+  },
+  "ok": true,
+  "schema": "lilith.cli/doctor@3"
+}

@@ -1,0 +1,60 @@
+/* Skin "high-contrast": AAA 7.0 contrast, no texture, no motion. Data only. Raw colors live only here; values are #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --li-font-body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-motion-fast: 0ms;
+  --li-motion-base: 0ms;
+  --li-motion-slow: 0ms;
+  --li-bg: #000000;
+  --li-on-bg: #ffffff;
+  --li-surface: #0a0a0a;
+  --li-on-surface: #ffffff;
+  --li-text: #ffffff;
+  --li-muted: #d0d0d0;
+  --li-on-muted: #000000;
+  --li-accent: #ffd60a;
+  --li-on-accent: #000000;
+  --li-accent-text: #ffd60a;
+  --li-danger: #ff8a8a;
+  --li-on-danger: #000000;
+  --li-ok: #6dff9c;
+  --li-on-ok: #000000;
+  --li-border: #ffffff;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #000000;
+  --li-shadow-sm: 0 0 0 1px #ffffff;
+  --li-glow: 0 0 0 #0000;
+  --li-texture: none;
+}
+[data-theme="light"] {
+  --li-bg: #ffffff;
+  --li-on-bg: #000000;
+  --li-surface: #f2f2f2;
+  --li-on-surface: #000000;
+  --li-text: #000000;
+  --li-muted: #3a3a3a;
+  --li-on-muted: #ffffff;
+  --li-accent: #0033cc;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #0029a3;
+  --li-danger: #a00000;
+  --li-on-danger: #ffffff;
+  --li-ok: #005a1f;
+  --li-on-ok: #ffffff;
+  --li-border: #000000;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #ffffff;
+  --li-shadow-sm: 0 0 0 1px #000000;
+  --li-glow: 0 0 0 #0000;
+  --li-texture: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme="dark"], [data-theme="light"] {
+    --li-motion-fast: 0ms;
+    --li-motion-base: 0ms;
+    --li-motion-slow: 0ms;
+  }
+}

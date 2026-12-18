@@ -1,0 +1,9 @@
+:host { display: block; color: var(--li-text); background: var(--li-bg); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); padding-block-end: var(--li-space-4); }
+.grid { display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1.2fr); gap: var(--li-space-6); }
+@media (max-width: 52rem) { .grid { grid-template-columns: minmax(0, 1fr); } } /* never min-content wide (UI-02-F2) */
+.grid > * { min-inline-size: 0; }
+.status { min-height: 1.5em; color: var(--li-muted); font-size: var(--li-text-sm); }
+.status[data-bad] { color: var(--li-danger); }
+li-file-drop { flex: 1 1 14rem; }

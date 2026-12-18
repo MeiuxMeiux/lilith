@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# {{title}} structural guards. One line per finding; any failure exits 1.
+# Usage: scripts/check.sh [root]
+set -euo pipefail
+shopt -s lastpipe # the last stage of a pipe runs in this shell (guardrails below)
+cd "${1:-$(dirname "$0")/..}"
+fail=0
+bad() { echo "check: $*"; fail=1; }
+
+# required files: the core, plus each organ listed in lilith.toml `organs = [..]`
+need() { for f in "$@"; do [ -f "$f" ] || bad "missing $f"; done; }
+need lilith.toml justfile Cargo.toml AGENTS.md
+organs=$(sed -n 's/^organs = \[\(.*\)\]$/\1/p' lilith.toml | tr -d '",')
+for o in $organs; do
+  case "$o" in
+{{organ_checks}}    *) bad "unknown organ $o in lilith.toml" ;;
+  esac
+done
+
+# no secret files: keys live in the vault, never in the tree
+while IFS= read -r f; do bad "secret-looking file: $f"; done < <(find . \
+  \( -name target -o -name .git -o -name node_modules \) -prune -o -type f \
+  \( -name '.env*' -o -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.age' \
+     -o -iname '*secret*' -o -iname 'id_rsa*' -o -iname 'id_ed25519*' \) -print)
+
+# lilith.toml names no secret values
+if grep -nEi '^[[:space:]]*[a-z_.]*(secret|token|password|passwd|api_key|private_key)[a-z_]*[[:space:]]*=' \
+  lilith.toml; then bad "lilith.toml holds a secret-looking field"; fi
+
+# no wipes in code or migrations
+w='DROP[[:space:]]+(TABLE|DATABASE)|TRUNCATE[[:space:]]|remove_dir_all'
+if grep -rnEi "$w" apps site mail --include='*.rs' --include='*.sql' 2>/dev/null; then
+  bad "no-wipe violation"
+fi
+
+# code files stay small
+while IFS= read -r f; do
+  n=$(wc -l < "$f"); [ "$n" -le 150 ] || bad "too long ($n lines, cap 150): $f"
+done < <(find apps scripts \( -name target -o -name node_modules \) -prune -o -type f \
+  \( -name '*.rs' -o -name '*.sh' -o -name '*.ts' -o -name '*.js' -o -name '*.svelte' \) -print)
+
+# notes stay short: one fact per line, <=30 lines per notes/<area>.md
+for f in notes/*.md; do
+  [ -e "$f" ] || continue
+  n=$(wc -l < "$f"); [ "$n" -le 30 ] || bad "note too long ($n lines, cap 30): $f"
+done
+
+# CI cost gate: Linux only, push jobs carry the [ci] gate
+for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+  [ -e "$f" ] || continue
+  if grep -qEi 'runs-on:.*(macos|windows)' "$f"; then bad "paid runner in $f"; fi
+  if grep -qE '^  push:' "$f" && ! grep -q "\[ci\]" "$f"; then bad "ungated push in $f"; fi
+done
+
+# guardrails (Lilith W3-09, same rules as lilith scripts/guardrails.sh): no flock in
+# recipes, no heredoc inside ssh, no `pgrep -f` waits, gen-* scripts dry-run unless
+# --write, no Electron (Tauri 2 only)
+hit() { local l; while IFS= read -r l; do bad "$1: $l"; done; }
+skip=(-name target -o -name node_modules -o -name dist -o -name .git)
+w='(^|[^[:alnum:]_-])'
+find . \( "${skip[@]}" \) -prune -o -type f \( -name justfile -o -name '*.just' \) -print |
+  while IFS= read -r f; do { grep -nE "${w}flock([[:space:]]|\$)" "$f" || true; } | hit "flock in $f"; done
+find . \( "${skip[@]}" \) -prune -o -type f \( -name justfile -o -name '*.just' -o -name '*.sh' \) \
+  ! -path ./scripts/check.sh -print | while IFS= read -r f; do
+  { grep -nE "${w}ssh[[:space:]][^|;#]*<<" "$f" || true; } | hit "ssh heredoc in $f (copy a file)"
+  { grep -nE "${w}pgrep[[:space:]]+(.*[[:space:]])?-[a-z]*f" "$f" || true; } | hit "pgrep -f in $f"
+done
+find . \( "${skip[@]}" \) -prune -o -type f -name 'gen-*.sh' -print | while IFS= read -r f; do
+  grep -q -- '--write' "$f" || bad "generator $f must dry-run unless --write"
+done
+find . \( "${skip[@]}" \) -prune -o -type f -name package.json -print | while IFS= read -r f; do
+  { grep -nE '"electron(-[a-z-]+)?"[[:space:]]*:' "$f" || true; } | hit "electron in $f (Tauri 2 only)"
+done
+
+# guardrails part 2 (Lilith W8-04): Bael keeps every cap; mail goes from the real domain
+if [ -f ops/bael.toml ]; then
+  for k in jobs mem_limit_mb scratch_budget_gb disk_warn_gb disk_floor_gb; do
+    grep -qE "^[[:space:]]*$k[[:space:]]*=[[:space:]]*[0-9]" ops/bael.toml || bad "ops/bael.toml lacks $k"
+  done
+fi
+find . \( "${skip[@]}" \) -prune -o -type f -name '*.toml' -print | while IFS= read -r f; do
+  { grep -nE '^[[:space:]]*(from|mail_from|sender)[[:space:]]*=[[:space:]]*"[^"]*@[^".@]+\.[^".@]+\.[^"]+"' "$f" |
+    grep -vE '\.(co|org|com)\.(uk|au|nz|br|jp|za|mx)"' || true; } | hit "mail From on a subdomain in $f"
+done
+
+if [ "$fail" = 0 ]; then echo "check: ok"; else echo "check: FAILED"; exit 1; fi

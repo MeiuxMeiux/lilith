@@ -1,0 +1,45 @@
+id = "nocturne-mod"
+name = "Nocturne mod"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_mod.view"
+default_roles = ["moderator", "admin"]
+
+[[permissions]]
+id = "nocturne_mod.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "moderation"
+label = "Moderation"
+order = 30
+landing = "queue"
+home_for = ["moderator"]
+
+[[nav]]
+id = "reports"
+label = "Reports"
+perm = "nocturne_mod.view"
+
+[[nav]]
+id = "queue"
+label = "Queue"
+perm = "nocturne_mod.view"
+
+[[nav]]
+id = "appeals"
+label = "Appeals"
+perm = "nocturne_mod.view"
+
+[[nav]]
+id = "bans"
+label = "Bans"
+perm = "nocturne_mod.manage"
+
+[[nav]]
+id = "rules"
+label = "Rules"
+perm = "nocturne_mod.manage"

@@ -1,0 +1,332 @@
+{
+  "type": "object",
+  "properties": {
+    "embed_providers": {
+      "type": "array",
+      "title": "Embed players (click to load; each one adds its player origin to the page CSP)",
+      "items": {
+        "type": "string",
+        "enum": [
+          "soundcloud",
+          "youtube",
+          "mixcloud",
+          "spotify",
+          "bandcamp"
+        ]
+      },
+      "default": []
+    },
+    "identity": {
+      "type": "object",
+      "title": "Identity",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Name (header, footer, JSON-LD)",
+          "maxLength": 80
+        },
+        "alternate_name": {
+          "type": "string",
+          "title": "Also known as",
+          "maxLength": 80
+        },
+        "style": {
+          "type": "string",
+          "title": "Name styling",
+          "enum": [
+            "plain",
+            "upper",
+            "smallcaps"
+          ],
+          "default": "plain"
+        },
+        "kind": {
+          "type": "string",
+          "title": "Schema type (Organization: a project or company)",
+          "enum": [
+            "Person",
+            "MusicGroup",
+            "Organization",
+            "LocalBusiness"
+          ],
+          "default": "Person"
+        },
+        "tagline": {
+          "type": "string",
+          "title": "Tagline (one line)",
+          "maxLength": 140
+        },
+        "what_is": {
+          "type": "string",
+          "title": "What it is (a short paragraph)",
+          "maxLength": 600
+        },
+        "area_served": {
+          "type": "string",
+          "title": "Area served (a business's JSON-LD areaServed, e.g. Tampa Bay)",
+          "maxLength": 120
+        },
+        "owner_name": {
+          "type": "string",
+          "title": "Owner or founder (an organization's JSON-LD founder)",
+          "maxLength": 80
+        },
+        "logo_media": {
+          "type": "string",
+          "title": "Logo (site path or https URL)",
+          "maxLength": 400
+        }
+      }
+    },
+    "nav": {
+      "type": "object",
+      "title": "Header nav",
+      "properties": {
+        "order": {
+          "type": "string",
+          "title": "Order (page slugs, comma separated; unlisted pages follow)",
+          "maxLength": 400
+        },
+        "hidden": {
+          "type": "string",
+          "title": "Hidden (page slugs, comma separated)",
+          "maxLength": 400
+        },
+        "footer": {
+          "type": "string",
+          "title": "Footer links (page slugs, comma separated)",
+          "maxLength": 400
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "title": "Footer",
+      "properties": {
+        "blurb": {
+          "type": "string",
+          "title": "Blurb",
+          "maxLength": 280
+        },
+        "legal": {
+          "type": "string",
+          "title": "Legal line",
+          "maxLength": 280
+        }
+      }
+    },
+    "socials": {
+      "type": "object",
+      "title": "Socials (https links; footer and sameAs)",
+      "properties": {
+        "instagram": {
+          "type": "string",
+          "title": "Instagram",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "tiktok": {
+          "type": "string",
+          "title": "TikTok",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "soundcloud": {
+          "type": "string",
+          "title": "SoundCloud",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "mixcloud": {
+          "type": "string",
+          "title": "Mixcloud",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "youtube": {
+          "type": "string",
+          "title": "YouTube",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "spotify": {
+          "type": "string",
+          "title": "Spotify",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "apple_music": {
+          "type": "string",
+          "title": "Apple Music",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "bandcamp": {
+          "type": "string",
+          "title": "Bandcamp",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "beatport": {
+          "type": "string",
+          "title": "Beatport",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "twitch": {
+          "type": "string",
+          "title": "Twitch",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "facebook": {
+          "type": "string",
+          "title": "Facebook",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "x": {
+          "type": "string",
+          "title": "X",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 400
+        },
+        "order": {
+          "type": "array",
+          "title": "Footer order (drag, or Alt+arrow keys)",
+          "x-lilith-order": true,
+          "items": {
+            "type": "string",
+            "enum": ["instagram", "tiktok", "soundcloud", "mixcloud", "youtube", "spotify", "apple_music", "bandcamp", "beatport", "twitch", "facebook", "x"]
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object",
+      "title": "Contact",
+      "properties": {
+        "email": {
+          "type": "string",
+          "title": "Email",
+          "format": "email",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "title": "Phone (start with + to make it a link)",
+          "maxLength": 40
+        },
+        "booking_url": {
+          "type": "string",
+          "title": "Booking link (https URL or a site path like /book)",
+          "pattern": "^(https://[^\\s\\\\]+|/([^/\\\\\\s][^\\\\\\s]*)?)$",
+          "maxLength": 400
+        },
+        "booking_label": {
+          "type": "string",
+          "title": "Booking link label",
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "title": "Location (city)",
+          "maxLength": 80
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "title": "Search and sharing",
+      "properties": {
+        "description": {
+          "type": "string",
+          "title": "Default description",
+          "maxLength": 300
+        },
+        "og_image": {
+          "type": "string",
+          "title": "Default share image (site path or https URL)",
+          "maxLength": 400
+        }
+      }
+    },
+    "subscribe": {
+      "type": "object",
+      "title": "Subscribe",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Show subscribe blocks (turn on once the list is open)",
+          "default": false
+        }
+      }
+    },
+    "unconfirmed": {
+      "type": "array",
+      "title": "Unconfirmed facts (never shown publicly)",
+      "items": {
+        "type": "string",
+        "enum": [
+          "identity.name",
+          "identity.alternate_name",
+          "identity.tagline",
+          "identity.what_is",
+          "identity.area_served",
+          "identity.owner_name",
+          "identity.logo_media",
+          "footer.blurb",
+          "footer.legal",
+          "socials.instagram",
+          "socials.tiktok",
+          "socials.soundcloud",
+          "socials.mixcloud",
+          "socials.youtube",
+          "socials.spotify",
+          "socials.apple_music",
+          "socials.bandcamp",
+          "socials.beatport",
+          "socials.twitch",
+          "socials.facebook",
+          "socials.x",
+          "contact.email",
+          "contact.phone",
+          "contact.booking_url",
+          "contact.location",
+          "seo.description",
+          "seo.og_image"
+        ]
+      },
+      "default": []
+    },
+    "motion": {
+      "type": "object",
+      "title": "Motion",
+      "properties": {
+        "level": {
+          "type": "string",
+          "title": "Default motion level (visitors can still pick their own; reduced-motion devices always get off)",
+          "enum": [
+            "skin",
+            "full",
+            "calm",
+            "off"
+          ],
+          "default": "skin"
+        }
+      }
+    }
+  }
+}

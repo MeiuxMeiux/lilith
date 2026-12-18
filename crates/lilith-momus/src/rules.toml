@@ -1,0 +1,150 @@
+# Momus rules (W4-01). Data only: each rule needs a `bad` example it must hit and a
+# `good` example it must not (tests/examples.rs). Classes weigh leak 10, tell 3, tic 1.
+# match: words (patterns, `*` = 1..4 words, one sentence) | mark (literal) |
+#        stack (>= min pattern matches in one sentence) | run (>= min sentences of <= max_words)
+# Density = weight per 1,000 words (at least 100). Below clean: clean; at or above heavy: heavy.
+
+[thresholds]
+article = { clean = 4.0, heavy = 12.0 }
+news = { clean = 3.0, heavy = 9.0 }
+email = { clean = 6.0, heavy = 18.0 }
+comment = { clean = 10.0, heavy = 30.0 }
+doc = { clean = 5.0, heavy = 15.0 }
+
+[[rule]]
+id = "leak.assistant-self"
+group = "wrapper leak"
+class = "leak"
+match = "words"
+patterns = ["as an ai", "as a language model", "as an assistant", "my training data", "my knowledge cutoff"]
+bad = "As an AI, I cannot review the Nocturne roadmap."
+good = "The Nocturne team reviewed the roadmap on Monday."
+
+[[rule]]
+id = "leak.reply-frame"
+group = "wrapper leak"
+class = "leak"
+match = "words"
+patterns = ["great question", "here is a revised version", "here's a revised version", "here is the rewritten", "here's the rewritten", "here is a polished", "here's a polished"]
+bad = "Great question! Here is a revised version of the Nocturne note."
+good = "The Nocturne release note ships with version two."
+
+[[rule]]
+id = "leak.sign-off"
+group = "wrapper leak"
+class = "leak"
+match = "words"
+patterns = ["i hope this helps", "let me know if you'd like", "feel free to ask", "happy to help further"]
+skip = ["email"]
+bad = "Nocturne now syncs offline. I hope this helps!"
+good = "Nocturne now syncs offline."
+
+[[rule]]
+id = "vocab.inflated"
+group = "stock vocabulary"
+class = "tell"
+match = "words"
+patterns = ["delve", "delves", "delving", "tapestry", "testament to", "ever-evolving", "ever-changing landscape", "realm of", "unlock the power", "game-changer", "game changer"]
+bad = "Nocturne is a testament to careful design."
+good = "Nocturne shows what careful design buys you."
+
+[[rule]]
+id = "vocab.business"
+group = "stock vocabulary"
+class = "tell"
+match = "words"
+patterns = ["seamless", "seamlessly", "leverage", "leveraging", "robust solution", "cutting-edge", "elevate your", "empower", "empowers"]
+bad = "Nocturne lets you seamlessly sync notes."
+good = "Nocturne syncs notes between devices."
+
+[[rule]]
+id = "vocab.fast-paced"
+group = "stock vocabulary"
+class = "tell"
+match = "words"
+patterns = ["in today's fast-paced", "in today's digital", "in an increasingly", "in the modern world"]
+bad = "In today's fast-paced world, Nocturne keeps notes close."
+good = "Nocturne keeps notes close."
+
+[[rule]]
+id = "fiction.body"
+group = "fiction cliche"
+class = "tell"
+match = "words"
+patterns = ["breath * didn't know * was holding", "shiver down * spine", "shivers down * spine", "heart skipped a beat", "barely above a whisper", "eyes sparkled with"]
+bad = "She let out a breath she didn't know she was holding."
+good = "She breathed out and opened Nocturne."
+
+[[rule]]
+id = "fiction.stillness"
+group = "fiction cliche"
+class = "tell"
+match = "words"
+patterns = ["silence was deafening", "time seemed to stop", "time stood still", "the air was thick with", "little did * know"]
+bad = "The silence was deafening when the server stopped."
+good = "The room went quiet when the server stopped."
+
+[[rule]]
+id = "scaffold.openers"
+group = "essay scaffolding"
+class = "tell"
+match = "words"
+patterns = ["in this article * will", "let's dive in", "let's dive into", "without further ado", "first and foremost", "buckle up"]
+bad = "In this article we will explore Nocturne sync."
+good = "This article covers Nocturne sync."
+
+[[rule]]
+id = "scaffold.signposts"
+group = "essay scaffolding"
+class = "tell"
+match = "words"
+patterns = ["it is important to note", "it's important to note", "it is worth noting", "it's worth noting", "in conclusion", "in summary", "at the end of the day"]
+bad = "It is important to note that Nocturne stores notes locally."
+good = "Nocturne stores notes locally."
+
+[[rule]]
+id = "contrast.not-but"
+group = "contrast construction"
+class = "tell"
+match = "words"
+patterns = ["not just * but", "not merely * but", "isn't just * it's", "isn't about * it's", "it's not * it's", "not because * but because"]
+bad = "Nocturne is not just an app, but a way of life."
+good = "Nocturne is an app for notes."
+
+[[rule]]
+id = "hedge.stack"
+group = "hedge stacking"
+class = "tell"
+match = "stack"
+min = 3
+patterns = ["perhaps", "possibly", "arguably", "might", "may", "somewhat", "potentially", "seems", "likely", "could be argued", "to some extent"]
+bad = "Perhaps the Nocturne sync might arguably be somewhat slow."
+good = "Nocturne sync might be slow on large vaults."
+
+[[rule]]
+id = "dash.em"
+group = "dash punctuation"
+class = "tic"
+match = "mark"
+patterns = ["—", " – ", " -- "]
+bad = "Nocturne is fast — and quiet."
+good = "Nocturne is fast and quiet."
+
+[[rule]]
+id = "rhythm.fragments"
+group = "rhythm tic"
+class = "tic"
+match = "run"
+min = 3
+max_words = 2
+bad = "Nocturne is ready. Fast. Quiet. Yours."
+good = "Nocturne is ready, fast and quiet, and it is yours."
+
+[[rule]]
+id = "rhythm.reveal"
+group = "rhythm tic"
+class = "tic"
+match = "words"
+patterns = ["here's the thing", "here's the kicker", "the best part", "let that sink in", "spoiler alert", "and honestly"]
+bad = "Here's the thing: Nocturne works offline."
+good = "Nocturne works offline."

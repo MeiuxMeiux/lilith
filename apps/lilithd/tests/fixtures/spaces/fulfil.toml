@@ -1,0 +1,43 @@
+id = "nocturne-fulfil"
+name = "Nocturne fulfil"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_fulfil.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "nocturne_fulfil.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "fulfilment"
+label = "Fulfilment"
+order = 50
+
+[[nav]]
+id = "picks"
+label = "Picks"
+perm = "nocturne_fulfil.view"
+
+[[nav]]
+id = "packs"
+label = "Packs"
+perm = "nocturne_fulfil.view"
+
+[[nav]]
+id = "shipments"
+label = "Shipments"
+perm = "nocturne_fulfil.view"
+
+[[nav]]
+id = "carriers"
+label = "Carriers"
+perm = "nocturne_fulfil.manage"
+
+[[nav]]
+id = "stock"
+label = "Stock"
+perm = "nocturne_fulfil.view"

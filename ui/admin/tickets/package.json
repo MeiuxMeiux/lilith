@@ -1,0 +1,19 @@
+{
+  "name": "@lilith/admin-tickets",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "li-tickets: tickets triage panel: filter bar, list, detail (plain-text body, screenshots, comment thread with internal notes), allowed status moves, hide (Svelte 5 custom element, kit build)",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "happy-dom": "21.0.4",
+    "svelte": "5.57.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

@@ -1,0 +1,66 @@
+# Mail: outbox -> Postmark through lilith-egress. Hooks imply capabilities:
+# migrations need "store:own", jobs need "jobs". Secrets are vault names only.
+id = "mail"
+name = "Mail"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "jobs", "mail:send", "mail:broadcast", "seal:subscribers", "storage:mail_files", "admin:panels"]
+secrets = ["postmark_server_token"]
+
+# One host per capability; the host's egress registry marks mail:broadcast paid.
+[egress]
+"mail:send" = ["api.postmarkapp.com"]
+"mail:broadcast" = ["api.postmarkapp.com"]
+
+[budget]
+unit = "usd"
+default_cap = 0
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "mail.send"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "mail.broadcast"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "mail.view"
+default_roles = ["admin", "support"]
+
+# Mailboxes: create/edit addresses; read and reply are narrowed per address
+# (mail_address_grants) on top of the role check.
+[[permissions]]
+id = "mail.addresses"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "mail.read"
+default_roles = ["admin", "support"]
+
+[[permissions]]
+id = "mail.reply"
+default_roles = ["admin", "support"]
+
+# Test mode and its allowlist: no default role, so only the owner's "*" holds it.
+[[permissions]]
+id = "mail.settings"
+default_roles = []
+
+# The Mail panel (li-admin-mail): inbox, mailboxes (addresses), compose, deliverability.
+[[nav]]
+id = "mail"
+label = "Mail"
+perm = "mail.view"
+tag = "li-admin-mail"
+keywords = ["mail", "email", "inbox", "mailboxes", "addresses", "reply"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["POST /hooks/{secret}/{kind}", "GET /lists/subscribe", "POST /lists/subscribe", "GET /lists/confirm/{token}", "POST /lists/unsubscribe/{token}", "GET /lists/export/{token}"]
+anansi = ["POST /lists/subscribe"]
+signed = ["POST /hooks/{secret}/{kind}", "POST /lists/unsubscribe/{token}"]

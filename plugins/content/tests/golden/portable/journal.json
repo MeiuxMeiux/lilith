@@ -1,0 +1,17 @@
+{
+  "id": "01NOCJOURNAL",
+  "kind": "area",
+  "slug": "journal",
+  "parent": "",
+  "title": "JOURNAL",
+  "status": "published",
+  "order": 0,
+  "publish_at": null,
+  "published_at": 1000,
+  "settings": {
+    "comments.on": "1",
+    "theme": "dusk"
+  },
+  "media": [],
+  "body": []
+}

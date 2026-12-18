@@ -1,0 +1,7 @@
+-- {{name}} v1. Additive only (no DROP, RENAME or unscoped DELETE); every table,
+-- index and trigger starts with "{{prefix}}". Later changes go in new numbered files.
+CREATE TABLE IF NOT EXISTS {{prefix}}items (
+    id INTEGER PRIMARY KEY,
+    body TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS {{prefix}}items_body ON {{prefix}}items (body);

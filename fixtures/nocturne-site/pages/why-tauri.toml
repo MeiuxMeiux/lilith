@@ -1,0 +1,27 @@
+slug = "why-tauri"
+title = "Why Tauri 2"
+summary = "Why the desktop app is built on Tauri 2."
+[[blocks]]
+kind = "text"
+heading = "Small"
+body = "A Tauri app uses the webview the operating system already ships, so an installer is a few megabytes instead of a hundred. Faster downloads, faster updates, less to host."
+[[blocks]]
+kind = "text"
+heading = "Locked down by default"
+body = "Every window gets an explicit list of what it may do: which commands, which files, which hosts. Nothing is reachable from the page unless a capability grants it. A bug in the interface is not automatically a bug in your computer."
+[[blocks]]
+kind = "text"
+heading = "Rust at the core"
+body = "The part of the app that touches files, keys and the network is written in a memory-safe language, with no bundled browser engine to keep patched."
+[[blocks]]
+kind = "text"
+heading = "One codebase"
+body = "The same interface runs as the website, the admin panel and the desktop app, and Tauri 2 also targets iOS and Android when a product needs it."
+[[blocks]]
+kind = "text"
+heading = "Signed updates"
+body = "The updater only installs releases signed with the publisher's key."
+[[blocks]]
+kind = "text"
+heading = "Honest trade-offs"
+body = "System webviews differ slightly between Windows, macOS and Linux, so the interface is tested on each. macOS builds need a Mac. The kit and build recipes exist to absorb exactly these costs."

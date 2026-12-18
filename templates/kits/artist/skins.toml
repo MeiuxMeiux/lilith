@@ -1,0 +1,40 @@
+# Artist kit skins (DS-57d): the six flavors the desk approved on the DS-57c contact sheet
+# (run-sPHtRz). A brief's `skin` picks one by id; the pack lives in skins/<id>/ and a kit site
+# carries it in site/skins/<id>/. Guards: skins/check.sh, crates/lilith-skin/tests/artist_skins.rs,
+# e2e/flows/kit-skins.spec.js. Add a flavor here only after its sheet is approved.
+
+[[skin]]
+id = "artist-lantern"
+name = "Lantern"
+variant = "dark"
+mood = "A dim room and one soft sage lamp: quiet, wide, unhurried."
+
+[[skin]]
+id = "artist-pulse"
+name = "Pulse"
+variant = "dark"
+mood = "Strobe energy: tight blocks, loud type, a lime flash on deep navy."
+
+[[skin]]
+id = "artist-salon"
+name = "Salon"
+variant = "light"
+mood = "An evening salon: serif headlines, petrol ink on warm paper, room to breathe."
+
+[[skin]]
+id = "artist-signal"
+name = "Signal"
+variant = "dark"
+mood = "A broadcast desk: mono captions, aqua meters on graphite, fast cuts."
+
+[[skin]]
+id = "artist-cassette"
+name = "Cassette"
+variant = "light"
+mood = "A worn tape deck: chunky serif, olive and sand, typed-in headlines."
+
+[[skin]]
+id = "artist-gallery"
+name = "Gallery"
+variant = "light"
+mood = "A white-wall gallery: one sans, cobalt labels, nothing in the way."

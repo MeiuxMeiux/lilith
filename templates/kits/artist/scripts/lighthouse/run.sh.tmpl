@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# `just lighthouse`: mobile Lighthouse on Home, Mixes, Book of a seeded throwaway instance
+# (scripts/uitest/fixture.sh boots it on a free loopback port) against scripts/lighthouse/budget.json.
+#   scripts/lighthouse/run.sh          # the budget run
+#   scripts/lighthouse/run.sh plant    # Home against an LCP cap of 1 ms: must fail, proves the gate bites
+# Lighthouse is not vendored: LH_NODE_PATH names a node_modules holding lighthouse@13 (+ its
+# puppeteer-core); default ~/.cache/lilith-lh/node_modules (`npm i --prefix ~/.cache/lilith-lh lighthouse@13`).
+# Playwright comes from scripts/uitest/node_modules. Browsers run under prlimit --core=1.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export LH_NODE_PATH="${LH_NODE_PATH:-$HOME/.cache/lilith-lh/node_modules}"
+[ -f "$LH_NODE_PATH/lighthouse/core/index.js" ] || {
+    echo "lighthouse: not found in $LH_NODE_PATH: run 'npm i --prefix ~/.cache/lilith-lh lighthouse@13' or set LH_NODE_PATH" >&2
+    exit 2
+}
+[ -d scripts/uitest/node_modules ] || npm ci --prefer-offline --no-audit --no-fund --prefix scripts/uitest
+if [ "${1:-}" = plant ]; then export LH_PLANT=1; fi
+exec prlimit --core=1 scripts/uitest/fixture.sh node scripts/lighthouse/lh.mjs

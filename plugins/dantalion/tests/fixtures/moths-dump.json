@@ -1,0 +1,31 @@
+{
+ "data": [
+  {
+   "id": "mp1",
+   "community": "moths",
+   "kind": "post",
+   "title": "Moth census 1",
+   "text": "Counted at dusk.",
+   "author": "MothCounter",
+   "created": 1790000060
+  },
+  {
+   "id": "mp2",
+   "community": "moths",
+   "kind": "post",
+   "title": "Moth census 2",
+   "text": "Counted at dusk.",
+   "author": "MothCounter",
+   "created": 1790000120
+  },
+  {
+   "id": "mp3",
+   "community": "moths",
+   "kind": "post",
+   "title": "Moth census 3",
+   "text": "Counted at dusk.",
+   "author": "MothCounter",
+   "created": 1790000180
+  }
+ ]
+}

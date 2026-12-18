@@ -1,0 +1,99 @@
+// browser matrix: engines x widths x light/dark x flavors x pages, each page probed
+// per probes.mjs. Runs against $UIT_BASE, which fixture.sh exports for
+// a seeded throwaway instance; `just ui-sweep` wraps both under prlimit --core=1.
+//   node scripts/uitest/matrix.mjs [--engine chromium,webkit] [--only home,admin] [--flavor -,paper]
+// --flavor takes skin packs (the li_skin cookie); '-' is the configured default. Without it,
+// $UIT_FLAVORS (comma list) or '-'. Silent on pass except one summary line; FAIL lines and
+// target/ui-sweep/report.json say what broke. Flows (flows/*.mjs) run after the matrix.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ENGINES, coreGuard, launch, contexts, cname, newContext, listen, within } from './lib.mjs';
+import { probe } from './probes.mjs';
+import { triage } from './known.mjs';
+
+const ROOT = new URL('../../', import.meta.url).pathname, OUT = join(ROOT, 'target/ui-sweep');
+const ARGS = process.argv.slice(2);
+const arg = k => { const i = ARGS.indexOf(k); return i >= 0 ? ARGS[i + 1] : null; };
+const list = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+const base = process.env.UIT_BASE;
+if (!base) { console.error('matrix: no $UIT_BASE; run `just ui-sweep` (fixture.sh boots the instance)'); process.exit(2); }
+coreGuard();
+
+const engines = list(arg('--engine')).length ? list(arg('--engine')) : Object.keys(ENGINES);
+for (const e of engines) if (!ENGINES[e]) { console.error(`matrix: unknown engine ${e}`); process.exit(2); }
+const flavors = list(arg('--flavor') || process.env.UIT_FLAVORS || '-');
+
+// Public pages come from site/pages/*.toml (slug `home` is /); the admin shell is probed
+// signed out, in the default flavor only.
+// A page still holding a brief fill marker is held (404) until the brief or admin fills it: not
+// probed, named in the summary line (`lilith kit check` lists the markers).
+const MARK = '{' + '{fill:'; // built, so `lilith kit check` does not list this file
+const src = f => readFileSync(join(ROOT, 'site/pages', f), 'utf8'), slug = t => (t.match(/^slug\s*=\s*"([^"]+)"/m) || [])[1];
+const files = readdirSync(join(ROOT, 'site/pages')).filter(f => f.endsWith('.toml')).sort();
+const HELD = files.filter(f => src(f).includes(MARK)).map(f => slug(src(f))).filter(Boolean);
+const PUBLIC = files.map(f => slug(src(f))).filter(s => s && !HELD.includes(s))
+  .map(s => ({ surface: 'public', name: s, path: s === 'home' ? '/' : `/${s}` }));
+const PAGES = [...PUBLIC, { surface: 'admin', name: 'admin', path: '/admin', oneFlavor: true }]
+  .filter(p => !arg('--only') || list(arg('--only')).some(o => o === p.name || o === p.surface));
+if (!PAGES.length) { console.error('matrix: --only matched no page'); process.exit(2); }
+
+async function one(ctx, c, p, fl, shot) {
+  const page = await ctx.newPage(), r = listen(page, base);
+  const res = await page.goto(base + p.path, { waitUntil: 'load', timeout: 30000 });
+  // Firefox can lose the context colour scheme across a COOP navigation; re-assert it.
+  await page.emulateMedia({ colorScheme: c.theme, reducedMotion: c.rm ? 'reduce' : 'no-preference' });
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+  if (!res || res.status() >= 400) r.failed.push(`${p.path} HTTP ${res?.status()}`);
+  const out = await probe(page, r, c, fl);
+  await page.screenshot({ path: join(OUT, shot), type: 'jpeg', quality: 55 }).catch(() => {});
+  return out;
+}
+
+async function runEngine(engine) {
+  const rows = [];
+  let browser;
+  try {
+    browser = await launch(engine);
+    for (const fl of flavors) for (const c of contexts(engine)) for (const p of PAGES) {
+      if (p.oneFlavor && (fl !== flavors[0] || c.rm || c.extra)) continue;
+      const ctx = await newContext(browser, engine, base, c, fl);
+      const what = `${engine} ${fl} ${cname(c)} ${p.name}`;
+      const shot = join(engine, `${p.name}-${fl === '-' ? 'default' : fl}-${cname(c)}.jpg`);
+      const res = await within(90000, one(ctx, c, p, fl, shot), what).catch(e => ({ bad: [String(e).slice(0, 200)] }));
+      const row = triage({ engine, flavor: fl, ctx: cname(c), page: p.name, path: p.path, shot, ...res });
+      rows.push(row);
+      if (row.bad.length) console.log(`FAIL ${what}: ${row.bad.join(' ')}`);
+      await ctx.close().catch(() => {});
+    }
+    rows.version = browser.version();
+  } catch (e) {
+    rows.push({ engine, page: 'setup', bad: [String(e).slice(0, 300)] });
+    console.log(`FAIL ${engine} setup: ${String(e).split('\n')[0]}`);
+  } finally { await browser?.close().catch(() => {}); }
+  return rows;
+}
+
+// Flows: each flows/*.mjs exports `run({ base, launch, engines })` -> [{ name, bad: [] }], and may
+// export `limit` (ms) when it needs more than the 180s default (qa-sweep walks six flavors).
+async function flows() {
+  const dir = new URL('./flows/', import.meta.url).pathname, rows = [];
+  for (const f of readdirSync(dir).filter(f => f.endsWith('.mjs')).sort()) {
+    if (arg('--only') && !list(arg('--only')).includes(f.replace(/\.mjs$/, ''))) continue;
+    const mod = await import(join(dir, f));
+    const got = await within(mod.limit ?? 180000, mod.run({ base, launch, engines }), f).catch(e => [{ name: f, bad: [String(e).slice(0, 300)] }]);
+    for (const g of got) { rows.push({ flow: f, ...g }); if (g.bad.length) console.log(`FAIL flow ${f} ${g.name}: ${g.bad.join(' ')}`); }
+  }
+  return rows;
+}
+
+// One engine at a time: three in parallel starved WebKit into timeouts.
+for (const e of engines) mkdirSync(join(OUT, e), { recursive: true });
+const all = [], versions = {};
+for (const e of engines) { const rows = await runEngine(e); versions[e] = rows.version; all.push(...rows); }
+all.push(...await flows());
+const failed = all.filter(r => r.bad.length), known = all.filter(r => r.known?.length).length;
+writeFileSync(join(OUT, 'report.json'), JSON.stringify({ at: new Date().toISOString(), versions, flavors,
+  probes: all.length, failed: failed.length, rows: all }, null, 1));
+const tally = `${all.length - failed.length}/${all.length} clean (${engines.join(', ')}; flavors ${flavors.join(', ')}; ${known} with known gaps, see known.mjs${HELD.length ? `; held unfilled: ${HELD.join(', ')}` : ''})`;
+console.log(failed.length ? `ui-sweep: FAIL ${tally}; target/ui-sweep/report.json` : `ui-sweep: ok ${tally}`);
+process.exit(failed.length ? 1 : 0);

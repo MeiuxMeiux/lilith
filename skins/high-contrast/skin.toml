@@ -1,0 +1,11 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+name = "High-contrast"
+id = "high-contrast"
+default_variant = "dark"
+motion = "none"
+background = "flat"
+
+[fonts]
+display = "Atkinson Hyperlegible"
+body = "Atkinson Hyperlegible"
+mono = "JetBrains Mono"

@@ -1,0 +1,138 @@
+/* Skin "artist-pulse" (artist kit, DS-57): Strobe energy: tight blocks, loud type, a lime flash on deep navy.
+   Neutral kit flavor: lilith fonts only, CSS gradients only, no art. Raw colors live only here; #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --li-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #080b16;
+  --li-on-bg: #eef1fa;
+  --li-surface: #111628;
+  --li-on-surface: #eef1fa;
+  --li-text: #eef1fa;
+  --li-muted: #9aa2bd;
+  --li-on-muted: #080b16;
+  --li-accent: #c6f04a;
+  --li-on-accent: #080b16;
+  --li-accent-text: #d4f57a;
+  --li-danger: #ef7a6e;
+  --li-on-danger: #080b16;
+  --li-ok: #7fcf95;
+  --li-on-ok: #080b16;
+  --li-border: #232a45;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #040506;
+  --li-shadow-sm: 0 1px 2px #00000099;
+  --li-shadow-md: 0 8px 28px #000000b3;
+  --li-glow: 0 0 28px #c6f04a40;
+  --li-texture: linear-gradient(160deg, #141b3a66, transparent 70%);
+}
+[data-theme="light"] {
+  --li-bg: #f2f4fa;
+  --li-on-bg: #10152a;
+  --li-surface: #ffffff;
+  --li-on-surface: #10152a;
+  --li-text: #10152a;
+  --li-muted: #4f5875;
+  --li-on-muted: #ffffff;
+  --li-accent: #3d5a00;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #3a5500;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #d5d9e8;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fcfcfa;
+  --li-shadow-sm: 0 1px 2px #1018201f;
+  --li-shadow-md: 0 8px 28px #10182029;
+  --li-glow: 0 0 28px #3d5a0026;
+  --li-texture: linear-gradient(160deg, #dde3f566, transparent 70%);
+}
+
+/* DS-57c flavor (f) "framed gallery": a night poster wall. The viewport sits in a lime frame;
+   the hero is one framed poster (strobe beams, stacked 900-weight caps); bold caps nav with lime
+   slashes, parallelogram CTA, highlighter section heads, framed date cards, matted mix prints,
+   an irregular salon hang of frames, a quote on a plate. Depth: beams, mats, glow, grain. */
+html[data-skin="artist-pulse"] { --li-scrollbar-thumb: var(--li-accent); --li-scrollbar-track: var(--li-bg); scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+html[data-skin="artist-pulse"]::-webkit-scrollbar { width: 0.625rem; background: var(--li-bg); }
+html[data-skin="artist-pulse"]::-webkit-scrollbar-thumb { background: var(--li-accent); border: 2px solid var(--li-bg); border-radius: 0; }
+[data-skin="artist-pulse"] body {
+  counter-reset: li-frame;
+  background-image:
+    repeating-conic-gradient(from 31deg at 63% 27%, color-mix(in srgb, var(--li-text) 3%, transparent) 0 0.0009turn, transparent 0 0.0024turn),
+    radial-gradient(50rem 30rem at 50% 0, color-mix(in srgb, var(--li-accent) 12%, transparent), transparent 70%);
+}
+[data-skin="artist-pulse"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; border: 0.375rem solid var(--li-accent); }
+[data-skin="artist-pulse"] body .li-site-header {
+  position: sticky; top: 0; z-index: 10; max-width: none; padding: 1rem max(1.25rem, calc((100% - 80rem) / 2 + 1.25rem));
+  background: var(--li-bg); border-bottom: 2px solid var(--li-accent);
+}
+[data-skin="artist-pulse"] .li-site-name { font-size: 1.35rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; }
+[data-skin="artist-pulse"] .li-site-header ul { gap: 0; }
+[data-skin="artist-pulse"] .li-site-header ul a { font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; color: var(--li-text); }
+[data-skin="artist-pulse"] .li-site-header ul a:hover, [data-skin="artist-pulse"] .li-site-header a[aria-current="page"] { color: var(--li-accent-text); }
+@media (min-width: 48rem) { [data-skin="artist-pulse"] .li-site-header li + li::before { content: "/"; padding-inline: 0.75rem; font-weight: 300; color: var(--li-accent-text); } }
+[data-skin="artist-pulse"] main { max-width: 80rem; padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem; }
+[data-skin="artist-pulse"] body .li-hero {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 1.25rem; min-height: clamp(24rem, 64vh, 40rem);
+  padding: clamp(1.5rem, 5vw, 4rem); border: 0.75rem solid var(--li-accent); clip-path: none;
+  box-shadow: inset 0 0 0 0.5rem var(--li-bg), inset 0 0 0 calc(0.5rem + 1px) color-mix(in srgb, var(--li-accent) 50%, transparent), 0 24px 60px #00000066;
+  background:
+    repeating-conic-gradient(from -12deg at 80% -10%, color-mix(in srgb, var(--li-accent) 16%, transparent) 0 2deg, transparent 2deg 9deg),
+    radial-gradient(70% 60% at 80% 0, color-mix(in srgb, var(--li-accent) 30%, transparent), transparent 70%), var(--li-surface);
+}
+[data-skin="artist-pulse"] .li-hero h1 { margin: 0; font-size: clamp(2.75rem, 9vw + 0.5rem, 8.5rem); font-weight: 900; line-height: 0.82; letter-spacing: -0.04em; text-transform: uppercase; }
+[data-skin="artist-pulse"] .li-hero p { margin: 0; max-width: 32ch; font-size: clamp(1.05rem, 0.8vw + 0.9rem, 1.4rem); font-weight: 500; }
+[data-skin="artist-pulse"] .li-cta, [data-skin="artist-pulse"] .li-link {
+  display: inline-block; padding: 1rem 2.25rem; border: 0; border-radius: 0; text-decoration: none; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em;
+  color: var(--li-on-accent); background: var(--li-accent); clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+}
+[data-skin="artist-pulse"] .li-cta::after, [data-skin="artist-pulse"] .li-link::after { content: "\00a0\00a0\2197"; }
+[data-skin="artist-pulse"] .li-link:hover { color: var(--li-on-accent); }
+[data-skin="artist-pulse"] main > h2, [data-skin="artist-pulse"] .li-mixes > h2 {
+  width: fit-content; margin: 3.5rem 0 1.25rem; padding: 0.15rem 1.25rem 0.15rem 0.75rem; font-size: clamp(1.6rem, 2.2vw + 1rem, 2.75rem);
+  font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: var(--li-on-accent); background: var(--li-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+}
+[data-skin="artist-pulse"] main > ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+[data-skin="artist-pulse"] main > ul li {
+  padding: 1rem 1.25rem; white-space: pre-line; font-weight: 600; border: 2px solid var(--li-border); border-left: 0.5rem solid var(--li-accent); background: var(--li-surface);
+}
+[data-skin="artist-pulse"] main > ul li::first-line { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; color: var(--li-accent-text); }
+[data-skin="artist-pulse"] .li-mix { border-radius: 0; padding: 0.75rem; border: 0.375rem solid var(--li-on-surface); background: var(--li-surface); box-shadow: 0 18px 40px #00000066; }
+[data-skin="artist-pulse"] .li-mix-cover {
+  border: 1px solid var(--li-border); box-shadow: inset 0 0 0 0.75rem var(--li-bg);
+  background: repeating-linear-gradient(115deg, color-mix(in srgb, var(--li-accent) 40%, transparent) 0 0.4rem, transparent 0.4rem 1.6rem), var(--li-surface);
+}
+[data-skin="artist-pulse"] .li-mix-mono { font-weight: 900; font-size: 4.5rem; text-transform: uppercase; color: var(--li-text); }
+[data-skin="artist-pulse"] .li-mix-body { padding-inline: 0.25rem; }
+[data-skin="artist-pulse"] .li-mix-link { margin-inline: 0.25rem; }
+[data-skin="artist-pulse"] .li-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); grid-auto-rows: 9rem; grid-auto-flow: dense; gap: 1.25rem; }
+[data-skin="artist-pulse"] .li-col {
+  counter-increment: li-frame; display: flex; align-items: flex-end; padding: 1rem; font-weight: 800; text-transform: uppercase; font-size: 0.85rem;
+  border: 0.5rem solid var(--li-text); box-shadow: inset 0 0 0 0.6rem var(--li-surface), 0 14px 30px #00000066;
+  background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--li-accent) 55%, transparent), transparent 60%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--li-accent) 12%, transparent) 0 2px, transparent 2px 10px), var(--li-surface);
+}
+[data-skin="artist-pulse"] .li-col:nth-child(4n + 1) { grid-row: span 2; }
+[data-skin="artist-pulse"] .li-col:nth-child(4n + 2) { border-color: var(--li-accent); }
+[data-skin="artist-pulse"] .li-col p { margin: 0; padding: 0.2rem 0.5rem; color: var(--li-text); background: var(--li-bg); }
+@media (min-width: 40rem) { [data-skin="artist-pulse"] .li-col:nth-child(4n + 3) { grid-column: span 2; } }
+[data-skin="artist-pulse"] blockquote {
+  margin: 4rem 0; padding: clamp(1.5rem, 4vw, 3rem); border: 0.5rem solid var(--li-accent); box-shadow: inset 0 0 0 0.5rem var(--li-bg), inset 0 0 0 calc(0.5rem + 1px) var(--li-border);
+  font-family: var(--li-font-display); font-weight: 800; font-size: clamp(1.5rem, 2.4vw + 0.8rem, 2.9rem); line-height: 1.1; text-transform: uppercase; letter-spacing: -0.02em; background: var(--li-surface);
+}
+[data-skin="artist-pulse"] blockquote footer, [data-skin="artist-pulse"] blockquote cite {
+  display: inline-block; margin-top: 1rem; padding: 0.3rem 0.75rem; font-size: 0.8rem; font-style: normal; font-weight: 700; letter-spacing: 0.15em; color: var(--li-on-accent); background: var(--li-accent);
+}
+[data-skin="artist-pulse"] main > p { max-width: 44rem; font-size: 1.15rem; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="artist-pulse"] .li-col, [data-skin="artist-pulse"] .li-mix { transition: transform 0.2s, border-color 0.2s; }
+  [data-skin="artist-pulse"] .li-col:hover, [data-skin="artist-pulse"] .li-mix:hover { transform: scale(1.02); border-color: var(--li-accent); }
+}
+@media (max-width: 47.99rem) { /* DS-57d: the hero CTA holds one line at 390 */
+  [data-skin="artist-pulse"] .li-hero .li-cta { padding: 0.9rem 1.4rem; font-size: 0.85rem; letter-spacing: -0.01em; white-space: nowrap; }
+  [data-skin="artist-pulse"] .li-cta::after { content: "\00a0\2197"; }
+}

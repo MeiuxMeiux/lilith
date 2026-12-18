@@ -1,0 +1,197 @@
+[package]
+name = "lilithd"
+description = "The Lilith server: one binary that boots the kernel, auth, vault and admin API"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[features]
+default = ["content", "roadmap", "curtain", "events", "mail", "licensing", "community", "desk", "pricing", "credits", "commerce", "intake", "calendar", "backups", "telemetry"]
+content = ["dep:lilith-plugin-content"]
+roadmap = ["dep:lilith-plugin-roadmap"]
+curtain = ["dep:lilith-plugin-curtain"]
+events = ["dep:lilith-plugin-events", "dep:lilith-poster"]
+# DS-15 calendar: ICS feed out, ICS busy import in (egress calendar:import).
+calendar = ["dep:lilith-plugin-calendar"]
+# Media library at /p/media (off by default; a product turns it on).
+media = ["dep:lilith-plugin-media", "dep:lilith-storage"]
+mail = ["dep:lilith-plugin-mail"]
+licensing = ["dep:lilith-plugin-licensing"]
+# W4-04 community lineage walks the content tree.
+community = ["content", "dep:lilith-plugin-community"]
+# W4-09 desk publishes through content's Tree/Revisions.
+desk = ["content", "dep:lilith-plugin-desk"]
+# W5-01b pricing: book revisions, public quote, admin editor at /p/pricing.
+pricing = ["dep:lilith-plugin-pricing"]
+# W5-05b credits: member balance/history and audited admin grants at /p/credits.
+credits = ["dep:lilith-plugin-credits"]
+# W5-03c commerce: catalog, guest/member cart, bot-checked checkout, staff writes at /p/commerce.
+commerce = ["dep:lilith-plugin-commerce", "dep:getrandom"]
+# W5-07c intake: inquiry form, slots, quote link + booking, audited admin at /p/intake;
+# quotes price from the pricing plugin's live book.
+intake = ["pricing", "dep:lilith-plugin-intake", "dep:lilith-pricing"]
+# W3-02b2 Hecate passphrase routes (account + sign-in + owner switch). REL-09: OFF by default
+# (passkeys only); a product that wants the fallback opts in. Other crates pull lilith-auth
+# with defaults, so the auth-side code may still be compiled in; this gates lilithd's routes.
+passphrase = ["lilith-auth/passphrase"]
+# W5-11b sms: signed webhooks + admin at /p/sms. OFF by default (not in `default`, so not
+# in full builds either); no provider is wired and the $0 ledger cap refuses every send.
+sms = ["dep:lilith-plugin-sms"]
+# W7-05b tickets: report-a-problem form at /p/tickets/new (bot-checked, rate limited) and
+# the staff API at /admin/api/tickets. OFF by default (not in `default`).
+tickets = ["dep:lilith-plugin-tickets", "dep:lilith-storage"]
+
+# BETA-E2E-02a backups: owner-only status/key/run/drill at /p/backups (step-up on writes),
+# li-backups panel; drills restore into NEW files under <data>/backups/drills.
+backups = ["dep:lilith-plugin-backups", "dep:lilith-storage"]
+# BETA-E2E-02a telemetry: the real plugin at /p/telemetry (ingest/forget under Anansi rows).
+telemetry = ["dep:lilith-plugin-telemetry"]
+# DS-76 changelog: release notes at /p/changelog (public /, /whats-new.json). OFF by default.
+changelog = ["dep:lilith-plugin-changelog"]
+# DS-88 coin: a coin shown at /p/coin/show/{slug}, admin + repoint (step-up, egress). OFF by default.
+coin = ["dep:lilith-plugin-coin"]
+# W7-02 Dantalion: archive + labels + pages at /p/dantalion, worker on the minute tick (off by default).
+dantalion = ["dep:lilith-plugin-dantalion"]
+# CHAN-MOUNT channels: sealed outbox drained on the minute tick into the Loopback adapter
+# only (no real platform, no routes). OFF by default (not in `default`).
+channels = ["dep:lilith-plugin-channels"]
+# BETA-REL-01b releases: beta-code downloads page at /p/releases + admin API at
+# /admin/api/releases (releases.manage, step-up on writes). OFF by default (not in `default`).
+releases = ["dep:lilith-plugin-releases"]
+# BETA-SEC-V7 owner-only vault master key export (age scrypt) at /admin/api/vault/export.
+# OFF by default (not in `default`) until the keeper signs off on the shape (plan J2).
+vault-export = []
+# G9-SPEND-ADAPTER genart budget over the host ledger (wire::genart_spend). OFF by default.
+genart = ["dep:genart"]
+waivers = ["dep:lilith-plugin-waivers", "dep:lilith-storage"] # DD-04 waivers: versioned docs, e-sign, PDF copies at /p/waivers. OFF by default.
+household = ["dep:lilith-plugin-household", "dep:lilith-storage"] # DD-02 household: guardians, dependents, pickups, sealed medical at /p/household. OFF by default.
+runs = ["dep:lilith-plugin-runs"] # DD-06 runs: scheduled seated runs, holds, gate, waitlist, pricing at /p/runs. OFF by default.
+crew = ["dep:lilith-plugin-crew", "runs"] # DD-10 crew: roster, tiers, certs, run assignment, ratio cap at /p/crew. OFF by default.
+funnels = ["dep:lilith-plugin-funnels"] # F8-07 funnels: no-JS steps, capture (anansi, sealed leads, mail opt-in), daily aggregates at /p/funnels. OFF by default.
+visits = ["dep:lilith-plugin-visits"] # OH-02 visits: server-side page counts at /p/visits (no JS, aggregates only). OFF by default.
+
+[dependencies]
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+lilith-store = { path = "../../crates/lilith-store" }
+lilith-auth = { path = "../../crates/lilith-auth", default-features = false }
+lilith-vault = { path = "../../crates/lilith-vault" }
+lilith-ledger = { path = "../../crates/lilith-ledger" }
+lilith-egress = { path = "../../crates/lilith-egress" }
+lilith-pay = { path = "../../crates/lilith-pay" } # DD-12 stripe wire (also a dev-dep below)
+# W6-02b downloads page reads the Hermes manifest shape (no verify server-side).
+lilith-update = { path = "../../crates/lilith-update", default-features = false }
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+# W7-04e POST /mcp: registry, server and plugin tool types.
+lilith-mcp = { path = "../../crates/lilith-mcp" }
+lilith-skin = { path = "../../crates/lilith-skin" }
+# W3-06b bot protection on public forms and auth POSTs.
+lilith-anansi = { path = "../../crates/lilith-anansi" }
+form_urlencoded = "1"
+lilith-search = { path = "../../crates/lilith-search" }
+lilith-plugin-content = { path = "../../plugins/content", optional = true }
+lilith-plugin-channels = { path = "../../plugins/channels", optional = true }
+lilith-plugin-roadmap = { path = "../../plugins/roadmap", optional = true }
+lilith-plugin-curtain = { path = "../../plugins/curtain", optional = true }
+lilith-plugin-events = { path = "../../plugins/events", optional = true }
+lilith-plugin-calendar = { path = "../../plugins/calendar", optional = true }
+lilith-plugin-media = { path = "../../plugins/media", optional = true }
+lilith-plugin-mail = { package = "mail", path = "../../plugins/mail", optional = true }
+lilith-plugin-licensing = { path = "../../plugins/licensing", optional = true }
+lilith-plugin-community = { path = "../../plugins/community", optional = true }
+lilith-plugin-desk = { path = "../../plugins/desk", optional = true }
+lilith-plugin-pricing = { path = "../../plugins/pricing", optional = true }
+lilith-plugin-credits = { path = "../../plugins/credits", optional = true }
+lilith-plugin-commerce = { path = "../../plugins/commerce", optional = true }
+lilith-plugin-intake = { path = "../../plugins/intake", optional = true }
+lilith-plugin-sms = { path = "../../plugins/sms", optional = true }
+lilith-plugin-tickets = { path = "../../plugins/tickets", optional = true }
+lilith-plugin-backups = { path = "../../plugins/backups", optional = true }
+lilith-plugin-changelog = { path = "../../plugins/changelog", optional = true }
+lilith-plugin-coin = { path = "../../plugins/coin", optional = true }
+lilith-plugin-telemetry = { path = "../../plugins/telemetry", optional = true }
+lilith-plugin-visits = { path = "../../plugins/visits", optional = true }
+lilith-plugin-funnels = { path = "../../plugins/funnels", optional = true }
+lilith-plugin-waivers = { path = "../../plugins/waivers", optional = true }
+lilith-plugin-household = { path = "../../plugins/household", optional = true }
+lilith-plugin-runs = { path = "../../plugins/runs", optional = true }
+lilith-plugin-crew = { path = "../../plugins/crew", optional = true }
+lilith-plugin-dantalion = { path = "../../plugins/dantalion", optional = true }
+lilith-plugin-releases = { path = "../../plugins/releases", optional = true }
+genart = { path = "../../plugins/genart", optional = true }
+lilith-storage = { path = "../../crates/lilith-storage", optional = true }
+lilith-pricing = { path = "../../crates/lilith-pricing", optional = true }
+# Guest cart tokens (commerce); same version the workspace already locks.
+getrandom = { version = "0.3", optional = true }
+# W4-07b Echo: OG cards, QR, share tokens, the embed route (always on, mounted at /p/echo).
+lilith-echo = { path = "../../crates/lilith-echo" }
+lilith-poster = { path = "../../crates/lilith-poster", optional = true } # DS-48 event posters
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "signal", "macros", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+sha2 = "0.10"
+# BETA-UP-02 woff2 check: pure-Rust brotli decode, output bounded by the caller.
+brotli-decompressor = "6.3"
+url = "2"
+tracing = "0.1"
+
+[build-dependencies]
+sha2 = "0.10" # DS-100: build.rs hashes the island sources (islands version)
+
+[dev-dependencies]
+# TEST-ONLY passkey rig (SoftKey); resolver 2 keeps testkit out of normal builds.
+lilith-auth = { path = "../../crates/lilith-auth", default-features = false, features = ["testkit"] }
+tempfile = "3"
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+lilith-pay = { path = "../../crates/lilith-pay" }
+# BETA-E2E-02a backups test: an owner age identity (same pin as the plugin).
+age = { version = "=0.13.0", default-features = false, features = ["legacy"] }
+# BETA-UP-02 hostile-font tests build woff2 streams (brotli bombs included).
+brotli = { version = "9.1", default-features = false, features = ["std"] }
+# SEC2-C2 releases_fx signs manifests at test time with a seeded in-memory key (same pins as lilith-update).
+ed25519-dalek = "=3.0.0"
+base64 = "0.22"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[[test]]
+name = "releases_unlock"
+path = "tests/releases_unlock.rs"
+
+[[test]]
+name = "proxy_trust"
+path = "tests/proxy_trust.rs"
+
+[[test]]
+name = "site_art"
+path = "tests/site_art.rs"
+
+[[test]]
+name = "site_fonts"
+path = "tests/site_fonts.rs"
+
+[[test]]
+name = "skin_admin_pack"
+path = "tests/skin_admin_pack.rs"
+
+[[test]]
+name = "skin_cookie_attrs"
+path = "tests/skin_cookie_attrs.rs"
+
+[[test]]
+name = "skin_product"
+path = "tests/skin_product.rs"
+
+[[test]]
+name = "skin_default_product"
+path = "tests/skin_default_product.rs"

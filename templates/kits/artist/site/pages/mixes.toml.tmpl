@@ -1,0 +1,11 @@
+# Mixes (artist kit): an empty list; add one [[blocks.mixes]] per mix (title, url, length,
+# genres) from the brief's mixes[]. Embeds load on click (settings/content.toml providers).
+slug = "mixes"
+title = "Mixes"
+summary = "Mixes from {{title}}."
+
+[[blocks]]
+kind = "mix_list"
+title = "Mixes"
+bar = true
+mixes = [] # {{fill:mixes}}

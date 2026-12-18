@@ -1,0 +1,9 @@
+# Fixture for the fictional product "Nocturne": a notes plugin offering one MCP tool.
+id = "nocturne-notes"
+name = "Nocturne Notes"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "mcp:tools"]
+budget = { unit = "usd", default_cap = 0 }

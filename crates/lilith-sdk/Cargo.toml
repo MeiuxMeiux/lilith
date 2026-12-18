@@ -1,0 +1,49 @@
+[package]
+name = "lilith-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+# W1-41 feature gates. Default = today's full host surface. With default-features = false
+# only the std/serde core is built (Manifest, ApiVersion, grants, port traits): no SQLite,
+# no axum/hyper/tokio, so a cli or daemon product can link the sdk and stay lean.
+[features]
+default = ["host"]
+# Ctx and the bound store handle (SQLite through lilith-store).
+store = ["dep:lilith-store", "dep:url"]
+# Plugin::routes (axum Router).
+http = ["dep:axum"]
+# Registry + registration checks: everything a server host needs.
+host = ["store", "http"]
+
+[dependencies]
+lilith-store = { path = "../lilith-store", optional = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"], optional = true }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+thiserror = "2"
+# URL host parsing for the egress grant check (same version lilith-egress uses).
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+# Dev-only: proves plugin routes mount through kernel http::with_layers. The kernel may
+# depend on this crate later (P4-02); cargo allows a dev-dependency cycle.
+lilith-kernel = { path = "../lilith-kernel" }
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+tempfile = "3"
+# P4-03 tests wire the real host crates behind the caps ports.
+lilith-egress = { path = "../lilith-egress" }
+lilith-storage = { path = "../lilith-storage" }
+lilith-vault = { path = "../lilith-vault" }
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

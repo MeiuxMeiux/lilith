@@ -1,0 +1,14 @@
+# argus organ: the web doctor for {{title}} (works on any URL; no deploy, no DNS)
+# static checks on a public page: meta, OG, canonical, headings, alt, images, CSP and headers,
+# /.env and /.git probes, sitemap; page-weight ratchet in docs/budgets/web.json (fail = exit 5)
+web-doctor url="https://{{domain}}/":
+    lilith doctor web {{url}} --ratchet docs/budgets/web.json
+
+# record the current page weight as the new ratchet (keeps the old file as .bak)
+web-ratchet url="https://{{domain}}/":
+    lilith doctor web {{url}} --ratchet docs/budgets/web.json --ratchet-write
+
+# mobile Lighthouse against the local server (`just dev` first); lilith runs one at a time in
+# the build slot with core dumps capped (prlimit --core=1); floor 90 per category + ratchet
+web-lighthouse port="8080" page="/":
+    lilith doctor web --lighthouse http://127.0.0.1:{{port}} --page {{page}} --floor 90 --ratchet docs/budgets/lighthouse.json

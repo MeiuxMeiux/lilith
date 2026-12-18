@@ -1,0 +1,25 @@
+:host { display: block; }
+:host([hidden]) { display: none; }
+.field { display: grid; gap: var(--li-space-1); }
+label { font-size: var(--li-text-sm); font-weight: 600; color: var(--li-text); }
+input {
+  box-sizing: border-box;
+  inline-size: 100%; /* a % width is compressible: the field's intrinsic size never widens its host (UI-02-F2/F3) */
+  min-inline-size: 0;
+  min-height: 2.5rem;
+  padding: var(--li-space-2) var(--li-space-3);
+  border: 1px solid var(--li-border);
+  border-radius: var(--li-radius-md);
+  background: var(--li-surface);
+  color: var(--li-on-surface);
+  font: inherit;
+  transition: border-color var(--li-motion-fast) var(--li-ease-out);
+}
+input::placeholder { color: var(--li-muted); }
+input:hover:not(:disabled) { border-color: var(--li-muted); }
+input:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 1px; border-color: var(--li-accent-text); }
+input:disabled { opacity: 0.5; cursor: not-allowed; }
+input[aria-invalid='true'] { border-color: var(--li-danger); }
+.hint, .error { margin: 0; font-size: var(--li-text-xs); }
+.hint { color: var(--li-muted); }
+.error { color: var(--li-danger); }

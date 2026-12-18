@@ -1,0 +1,70 @@
+[package]
+name = "lilith-kernel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+# W1-41 feature gates. Default = today's full kernel. With default-features = false only
+# config + events + consts build (std + toml): no SQLite, no axum/hyper/tokio, no reqwest.
+[features]
+default = ["server"]
+# audit chain, durable jobs, rate-limit primitives (SQLite through lilith-store; no async).
+store = ["dep:lilith-store", "dep:rusqlite", "dep:sha2", "dep:uuid"]
+# http, plugins host, packs, MCP host, rate-limit layer: the reference server.
+server = [
+    "store",
+    "dep:lilith-sdk",
+    "dep:lilith-egress",
+    "dep:lilith-storage",
+    "dep:lilith-vault",
+    "dep:lilith-skin",
+    "dep:lilith-mcp",
+    "dep:zip",
+    "dep:flate2",
+    "dep:ed25519-dalek",
+    "dep:serde",
+    "dep:axum",
+    "dep:tokio",
+    "dep:tower-http",
+    "dep:tracing",
+]
+
+[dependencies]
+lilith-store = { path = "../lilith-store", optional = true }
+lilith-sdk = { path = "../lilith-sdk", optional = true }
+# P4-03b: real backends behind the sdk caps ports (none of these depend on the kernel).
+lilith-egress = { path = "../lilith-egress", optional = true }
+lilith-storage = { path = "../lilith-storage", optional = true }
+lilith-vault = { path = "../lilith-vault", optional = true }
+# P4-05 packs: skin packs hand off to the skin loader; zip (stored+deflate only); Ed25519 verify.
+lilith-skin = { path = "../lilith-skin", optional = true }
+# X12-01b: MCP host wiring (kernel audit, plugin tools via caps::Ctx, HTTP transport).
+lilith-mcp = { path = "../lilith-mcp", optional = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"], optional = true }
+flate2 = { version = "1", optional = true }
+ed25519-dalek = { version = "3", optional = true }
+thiserror = "2"
+rusqlite = { version = "0.42", features = ["bundled", "backup"], optional = true }
+toml = "0.8"
+serde = { version = "1", features = ["derive"], optional = true }
+sha2 = { version = "0.10", optional = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "signal", "fs", "macros"], optional = true }
+tower-http = { version = "0.6", default-features = false, features = ["limit"], optional = true }
+tracing = { version = "0.1", optional = true }
+uuid = { version = "1", default-features = false, features = ["v4", "std"], optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

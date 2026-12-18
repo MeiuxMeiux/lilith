@@ -1,0 +1,15 @@
+[package]
+name = "{{name}}-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# daemon organ: a long-running worker with no HTTP listener and no async runtime.
+
+# lilith libraries (W3-01, from lilith's src/new/libs.rs): a path to the lilith checkout
+# recorded by `lilith new`. `store` adds the audit chain and durable jobs over SQLite;
+# still no web server or async runtime.
+{{libs_daemon}}
+[lints]
+workspace = true

@@ -1,0 +1,45 @@
+[package]
+name = "lilith-skin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+minijinja = { version = "3", default-features = false, features = ["builtins", "macros", "multi_template", "fuel", "serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[[test]]
+name = "season_render"
+path = "tests/season_render.rs"
+
+[[test]]
+name = "skip_link"
+path = "tests/skip_link.rs"
+
+[[test]]
+name = "report_page"
+path = "tests/report_page.rs"
+
+[[test]]
+name = "booking_form"
+path = "tests/booking_form.rs"
+
+[[test]]
+name = "booking_icons"
+path = "tests/booking_icons.rs"

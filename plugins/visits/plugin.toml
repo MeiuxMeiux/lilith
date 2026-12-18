@@ -1,0 +1,33 @@
+# Visits: first-party page counts taken server-side in the site serve path (0 bytes of
+# JS). Only daily aggregates are stored; never an IP, user agent, cookie, full referrer
+# or visitor id. Daily uniques live in memory under a salt that rotates at UTC midnight
+# and is never written. Own tables (visits_*), additive, disabled = inert (nothing counted).
+id = "visits"
+name = "Visits"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# Read the counts (summary, pages, referrers, devices).
+[[permissions]]
+id = "visits.view"
+default_roles = ["admin"]
+
+# Forget old days and set retention. Owner only (no default role); needs step-up.
+[[permissions]]
+id = "visits.forget"
+default_roles = []
+
+# OH-03: the Visits panel (li-admin-visits, ui/admin/visits): counts, tables, forget.
+[[nav]]
+id = "visits"
+label = "Visits"
+perm = "visits.view"
+tag = "li-admin-visits"
+keywords = ["visits", "visitors", "analytics", "traffic", "pages", "referrers", "devices"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping"]

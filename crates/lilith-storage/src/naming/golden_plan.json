@@ -1,0 +1,135 @@
+{
+  "buckets": [
+    {
+      "kind": "media",
+      "lifecycle": [
+        {
+          "action": "expire",
+          "days": 1,
+          "id": "tmp-expire",
+          "prefix": "tmp/"
+        },
+        {
+          "action": "abort-incomplete-multipart",
+          "days": 1,
+          "id": "multipart-abort",
+          "prefix": ""
+        }
+      ],
+      "name": "nocturne-media",
+      "public": true,
+      "token": {
+        "bucket": "nocturne-media",
+        "list": false,
+        "name": "nocturne-media-rw",
+        "scope": [
+          "object:read",
+          "object:write"
+        ]
+      }
+    },
+    {
+      "kind": "dl",
+      "lifecycle": [
+        {
+          "action": "expire",
+          "days": 1,
+          "id": "tmp-expire",
+          "prefix": "tmp/"
+        },
+        {
+          "action": "abort-incomplete-multipart",
+          "days": 1,
+          "id": "multipart-abort",
+          "prefix": ""
+        },
+        {
+          "id": "installers-keep",
+          "keep_last_per_channel": 5,
+          "keep_tagged_stable": true
+        }
+      ],
+      "name": "nocturne-dl",
+      "public": true,
+      "token": {
+        "bucket": "nocturne-dl",
+        "list": false,
+        "name": "nocturne-dl-rw",
+        "scope": [
+          "object:read",
+          "object:write"
+        ]
+      }
+    },
+    {
+      "kind": "backups",
+      "lifecycle": [
+        {
+          "action": "expire",
+          "days": 1,
+          "id": "tmp-expire",
+          "prefix": "tmp/"
+        },
+        {
+          "action": "abort-incomplete-multipart",
+          "days": 1,
+          "id": "multipart-abort",
+          "prefix": ""
+        },
+        {
+          "daily": 7,
+          "id": "backups-retain",
+          "monthly": 6,
+          "weekly": 4
+        }
+      ],
+      "name": "nocturne-backups",
+      "public": false,
+      "token": {
+        "bucket": "nocturne-backups",
+        "list": false,
+        "name": "nocturne-backups-rw",
+        "scope": [
+          "object:read",
+          "object:write"
+        ]
+      }
+    },
+    {
+      "kind": "private",
+      "lifecycle": [
+        {
+          "action": "expire",
+          "days": 1,
+          "id": "tmp-expire",
+          "prefix": "tmp/"
+        },
+        {
+          "action": "abort-incomplete-multipart",
+          "days": 1,
+          "id": "multipart-abort",
+          "prefix": ""
+        },
+        {
+          "action": "expire",
+          "days": 30,
+          "id": "rejected-expire",
+          "prefix": "rejected/"
+        }
+      ],
+      "name": "nocturne-private",
+      "public": false,
+      "token": {
+        "bucket": "nocturne-private",
+        "list": false,
+        "name": "nocturne-private-rw",
+        "scope": [
+          "object:read",
+          "object:write"
+        ]
+      }
+    }
+  ],
+  "needs_human": true,
+  "product": "nocturne"
+}

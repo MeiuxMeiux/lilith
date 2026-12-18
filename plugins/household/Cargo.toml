@@ -1,0 +1,36 @@
+[package]
+name = "lilith-plugin-household"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# Private photos go to the host's object store (content-addressed, never the public media dir).
+lilith-storage = { path = "../../crates/lilith-storage" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Pickup codes come from the OS random source (same version already in Cargo.lock).
+getrandom = "0.3"
+# FromRow impls name rusqlite::Result; same version as lilith-store (no extra build).
+rusqlite = { version = "0.42", default-features = false }
+
+[dev-dependencies]
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+sha2 = "0.11"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

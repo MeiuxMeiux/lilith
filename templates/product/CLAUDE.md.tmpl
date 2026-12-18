@@ -1,0 +1,13 @@
+# {{title}}
+{{title}} is a product built on lilith. Every agent rule lives once, in AGENTS.md, imported below.
+
+@AGENTS.md
+
+Shell: `just --list` first, `just pickup` at session start (newest handoff + git state).
+Quiet recipes: `just st` (short status), `just q <cmd>` (one line on pass, the failure on fail).
+Cards: docs/CARDS.md and docs/plans/ (shape in docs/plans/README.md); handoffs in docs/HANDOFF.md.
+Hive: `just hive` starts Jiva if it is installed; nothing is downloaded.
+
+## Core tenets
+- One shared branch: parallel agents work in main in one checkout; claims keep them off each
+  other's files. No per-agent branches or worktrees.

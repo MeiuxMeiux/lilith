@@ -1,0 +1,11 @@
+{
+  "name": "@lilith/lighthouse",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Pinned Lighthouse for `lilith doctor web --lighthouse` (run by the CLI under prlimit --core=1, one at a time)",
+  "devDependencies": {
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.6.0"
+  },
+  "packageManager": "pnpm@12.6.0"
+}

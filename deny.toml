@@ -1,0 +1,30 @@
+# cargo-deny policy (Q0-06). Run: cargo deny check
+[graph]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[licenses]
+# Permissive only. Anything else (GPL, AGPL, LGPL, unlicensed) fails.
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "MPL-2.0", "Unicode-3.0"]
+confidence-threshold = 0.9
+
+[bans]
+# Duplicate major versions warn only: a transitive split is not ours to fix,
+# but each one costs build time and binary size, so review it when it appears.
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true  # workspace path deps carry no version
+highlight = "all"
+
+[advisories]
+yanked = "deny"
+ignore = [
+    # 2026-12-17 (REL-24b): age 0.13.0 + resvg 0.51.0 + webauthn-rs 0.6.3 landed and cleared
+    # 0071, 0173, 0192, 0206, 0620; only basic-toml (via age i18n-embed-fl) stays.
+    { id = "RUSTSEC-2026-0374", reason = "2026-12-17: unmaintained basic-toml, compile-time only via age i18n-embed-fl; still pulled by age 0.13.0 (i18n-embed-fl 0.10.1). Revisit when: i18n-embed-fl or age drops basic-toml" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

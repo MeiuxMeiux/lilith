@@ -1,0 +1,5 @@
+subject: Your hold for {when} has ended
+Hi {name},
+
+We held {when} ({venue_time}) for you, but it was not confirmed in time, so the
+date is open again. If you still want it, just ask again and we will check.

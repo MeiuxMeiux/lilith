@@ -1,0 +1,22 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--li-space-3); min-inline-size: 0; }
+.head { background: var(--li-art-welcome, none) right center / cover no-repeat; border-radius: var(--li-radius-md); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.grow { flex: 1 1 auto; min-inline-size: 0; }
+.note, .err, p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.note:focus-visible, .err:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.bar { block-size: 4px; background: var(--li-border); border-radius: var(--li-radius-sm); overflow: hidden; }
+.bar > span { display: block; block-size: 100%; background: var(--li-accent); transition: inline-size 0.3s ease; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; }
+.step { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.mark { inline-size: 1.25rem; block-size: 1.25rem; flex: none; display: grid; place-items: center; border: 2px solid var(--li-border); border-radius: 50%; font-size: 0.75rem; line-height: 1; }
+.done .mark { background: var(--li-accent); border-color: var(--li-accent); color: var(--li-on-accent); }
+.done .name { color: var(--li-muted); text-decoration: line-through; }
+.text { display: grid; gap: var(--li-space-1); flex: 1 1 12rem; min-inline-size: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

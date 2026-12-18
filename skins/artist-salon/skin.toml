@@ -1,0 +1,24 @@
+# Artist kit flavor (DS-57). An evening salon: serif headlines, petrol ink on warm paper, room to breathe.
+# Data only: fonts from ui/kit/fonts/fonts.toml, motion from the li-textfx registry, no assets.
+name = "Salon"
+id = "artist-salon"
+default_variant = "light"
+motion = "lively"
+background = "shimmer"
+
+[fonts]
+display = "Playfair Display"
+body = "Lora"
+mono = "JetBrains Mono"
+
+[layout]
+header = "centered"
+hero = "split"
+rhythm = "airy"
+
+[motion_preset]
+heading = "wipe+dust"
+subheading = "wipe"
+reveal = "rise"
+stagger_ms = 90
+transition = 600

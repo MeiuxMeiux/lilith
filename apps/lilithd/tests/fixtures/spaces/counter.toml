@@ -1,0 +1,43 @@
+id = "nocturne-counter"
+name = "Nocturne counter"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_counter.view"
+default_roles = ["support", "admin"]
+
+[[permissions]]
+id = "nocturne_counter.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "counter"
+label = "Counter"
+order = 40
+
+[[nav]]
+id = "orders"
+label = "Orders"
+perm = "nocturne_counter.view"
+
+[[nav]]
+id = "refunds"
+label = "Refunds"
+perm = "nocturne_counter.manage"
+
+[[nav]]
+id = "customers"
+label = "Customers"
+perm = "nocturne_counter.view"
+
+[[nav]]
+id = "pos"
+label = "Point of sale"
+perm = "nocturne_counter.view"
+
+[[nav]]
+id = "returns"
+label = "Returns"
+perm = "nocturne_counter.view"

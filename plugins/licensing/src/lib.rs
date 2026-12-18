@@ -1,0 +1,76 @@
+//! Licensing, server half (card W1-13 / L11-07): license keys, Ed25519-signed leases
+//! and revocations for a product. No network, no price logic, no egress.
+//!
+//! - [`key`]: human keys, 5x5 Crockford base32 with a check symbol; only a hash is stored.
+//! - [`lease`]: canonical JSON lease, clock skew (+-10 min) and grace math.
+//! - [`sign`]: lease text, public key text, verification with the public key alone.
+//! - [`signer`]: signing key made on enable, sealed via `ctx.seal("licensing")`.
+//! - [`issue`]: issue keys, lease/renew per device (seat limit), revoke (a new row).
+//! - [`admin`] + [`routes`]: the owner's list, issue and revoke at `/p/licensing/admin/*`
+//!   (live permission, step-up on writes, audited); the host wires them.
+//! - [`routes_lease`]: the public `POST /p/licensing/lease` (typed key to signed lease).
+//! - [`client`]: the app side, offline: verify + bind to this machine, local never gated.
+//!
+//! Registration is compile-time only. Tables start with `licensing_`, the migration is
+//! additive, routes mount under `/p/licensing`. Disabled means inert; nothing deletes.
+
+pub mod admin;
+pub mod client;
+pub mod error;
+pub mod issue;
+pub mod key;
+pub mod lease;
+pub mod routes;
+pub mod routes_lease;
+mod rows;
+pub mod sign;
+pub mod signer;
+
+use axum::routing::get;
+use axum::Router;
+use lilith_sdk::{MigrationSrc, Plugin};
+
+pub use admin::{Keys, NewKey};
+pub use client::{Activation, Entitled, Scope};
+pub use error::Error;
+pub use issue::{issue_key, lease as lease_for, revoke, Issued, Terms};
+pub use key::{HumanKey, KeyError};
+pub use lease::{Lease, LeaseError, Status, SKEW_SECS};
+pub use rows::{KeyRow, LeaseRow};
+
+/// The plugin. Hooks left out default to "contributes nothing".
+#[derive(Debug, Default, Clone, Copy)]
+pub struct Licensing;
+
+impl Plugin for Licensing {
+    fn manifest(&self) -> &'static str {
+        include_str!("../plugin.toml")
+    }
+    fn migrations(&self) -> Vec<MigrationSrc> {
+        vec![
+            MigrationSrc {
+                version: 1,
+                sql: include_str!("../migrations/0001_init.sql"),
+            },
+            MigrationSrc {
+                version: 2,
+                sql: include_str!("../migrations/0002_labels.sql"),
+            },
+        ]
+    }
+    /// L1-05: one admin panel, `li-admin-licences` (ui/admin/licences).
+    fn panels(&self) -> Vec<lilith_sdk::Panel> {
+        vec![lilith_sdk::Panel {
+            id: "licences".into(),
+            title: "Licences".into(),
+        }]
+    }
+    fn routes(&self) -> Option<Router> {
+        Some(Router::new().route("/ping", get(|| async { "licensing ok" })))
+    }
+}
+
+/// Lowercase hex.
+pub(crate) fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}

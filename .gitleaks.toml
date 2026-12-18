@@ -1,0 +1,90 @@
+title = "lilith"
+
+# Default gitleaks rules plus the provider token shapes lilith handles (Q0-03).
+# Never add an allow-comment or a path allowlist entry to silence a real hit.
+[extend]
+useDefault = true
+
+# Allowlists: lockfiles, plus documented false positives (never a real hit).
+[[allowlists]]
+description = "lockfiles only; never add a path to silence a real hit"
+paths = ['''Cargo\.lock$''']
+
+# False positive: the phrase "keys, Ed25519-signed" (the licensing crate's doc comment
+# "license keys, Ed25519-signed leases", and handoffs that quote it) trips the default
+# generic-api-key rule, which reads "Ed25519-signed" as a secret after "keys,". That
+# literal is prose about the signing scheme, never a credential, so the match is
+# allowlisted wherever it appears. Verified 2026-11-19.
+[[allowlists]]
+description = "false positive: the prose phrase 'keys, Ed25519-signed' (not a secret)"
+regexes = ['''keys, Ed25519-signed''']
+regexTarget = "match"
+
+# Build outputs are gitignored and never committed: `gitleaks dir` otherwise flags the
+# RFC test-vector keys compiled into dependency rlibs (p256/p384/p521/pkcs1/pkcs8/
+# pem-rfc7468) under target/. Source, history and dist inputs are still scanned.
+# Verified 2026-11-20: all 24 dir hits were target/debug/deps/lib*.rlib.
+[[allowlists]]
+description = "build outputs only (gitignored): target/ and node_modules/"
+paths = ['''(^|/)target/''', '''(^|/)node_modules/''']
+
+# Postmark server/account tokens are UUIDs; only flag them next to a Postmark name.
+[[rules]]
+id = "lilith-postmark-token"
+description = "Postmark server or account token"
+regex = '''(?i)(?:postmark|x-postmark-(?:server|account)-token)[\w.\-]{0,30}["']?\s*[:=,]?\s*["']?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'''
+secretGroup = 1
+keywords = ["postmark"]
+
+# Cloudflare API tokens (40 chars) and global API keys (37 hex) near a Cloudflare name.
+[[rules]]
+id = "lilith-cloudflare-token"
+description = "Cloudflare API token or global API key"
+regex = '''(?i)(?:cloudflare|\bcf[_-](?:api|account|zone|r2)?[_-]?(?:token|key|secret))[\w.\-]{0,30}["']?\s*[:=]\s*["']?([A-Za-z0-9_\-]{40}|[0-9a-f]{37})\b'''
+secretGroup = 1
+keywords = ["cloudflare", "cf_", "cf-"]
+
+# R2 S3-compatible secret access keys are 64 hex chars.
+[[rules]]
+id = "lilith-r2-secret"
+description = "Cloudflare R2 secret access key"
+regex = '''(?i)(?:r2|aws)[\w.\-]{0,20}secret[\w.\-]{0,20}["']?\s*[:=]\s*["']?([0-9a-f]{64})\b'''
+secretGroup = 1
+keywords = ["r2", "secret"]
+
+# OpenRouter keys have a fixed prefix; no context needed.
+[[rules]]
+id = "lilith-openrouter-key"
+description = "OpenRouter API key"
+regex = '''\b(sk-or-v1-[0-9a-f]{64})\b'''
+secretGroup = 1
+keywords = ["sk-or-v1-"]
+
+# ImageRouter keys have no public prefix; flag long tokens next to an ImageRouter name.
+[[rules]]
+id = "lilith-imagerouter-key"
+description = "ImageRouter API key"
+regex = '''(?i)image[_\-]?router[\w.\-]{0,30}["']?\s*[:=]\s*["']?([A-Za-z0-9_\-]{32,128})\b'''
+secretGroup = 1
+entropy = 3.0
+keywords = ["imagerouter", "image_router", "image-router"]
+
+# Release signing keys (AUDIT-LOG F2). minisign / rsign secret key files: the key line is
+# base64 of "EdScB2" (encrypted) or "Ed\0\0B2" (unencrypted) + 152 bytes, so it starts
+# RWRTY0Iy or RWQAAEIy. Public keys are 56 chars and never match the length.
+[[rules]]
+id = "lilith-minisign-secret-key"
+description = "minisign or rsign secret key (release signing)"
+regex = '''\b(RW(?:RTY0Iy|QAAEIy)[A-Za-z0-9+/]{150,}={0,2})'''
+secretGroup = 1
+keywords = ["rwrty0iy", "rwqaaeiy"]
+
+# The Tauri updater private key is that whole file base64'd once more; its first line is
+# "untrusted comment: <rsign|minisign> [encrypted] secret key". Public key files say
+# "public key" and never match.
+[[rules]]
+id = "lilith-signer-secret-key-file"
+description = "Tauri / minisign secret key file, base64-wrapped"
+regex = '''(dW50cnVzdGVkIGNvbW1lbnQ6I(?:HJzaWduIGVuY3J5cHRlZCBzZWNyZXQga2V5|G1pbmlzaWduIGVuY3J5cHRlZCBzZWNyZXQga2V5|G1pbmlzaWduIHNlY3JldCBr)[A-Za-z0-9+/=]{100,})'''
+secretGroup = 1
+keywords = ["dw50cnvzdgvkignvbw1lbnq6i"]

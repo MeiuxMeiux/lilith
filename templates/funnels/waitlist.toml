@@ -1,0 +1,22 @@
+# Funnel starter (F8-08): a waitlist. Each step gets one draft variant "A" with these words;
+# the owner edits them, then puts the funnel live. Plain text only; pages escape it.
+title = "Nocturne waitlist"
+
+[[steps]]
+kind = "landing"
+headline = "Nocturne is almost ready"
+text = "A quiet app for evenings. Join the waitlist and hear first when seats open."
+button = "Join the waitlist"
+
+[[steps]]
+kind = "capture"
+headline = "Save your place"
+text = "One address, one note when your seat opens. Nothing else."
+button = "Save my place"
+consent = "I agree to get email about Nocturne. I can unsubscribe at any time."
+
+[[steps]]
+kind = "thank_you"
+headline = "You are on the list"
+text = "Check your mail and press Confirm to finish."
+button = ""

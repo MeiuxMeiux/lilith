@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "conflict",
+    "message": "<tmp>/p exists; refusing to overwrite"
+  },
+  "ok": false,
+  "schema": "lilith.cli/plugin-new@2"
+}

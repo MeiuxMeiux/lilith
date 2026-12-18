@@ -1,0 +1,5 @@
+# Pinned Vizeiux lite tier for li-viz (scripts/vizeiux-pull.sh). Do not edit by hand.
+version=0.1.1
+ref=39144ae
+commit=39144aed1cb41e208a9f954a28a9353b4cf4d104
+manifest_sha256=2671be5fe2335176c16aedc9615930e6bdce926015959355de16e7e646820278

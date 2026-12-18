@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "required": ["venue", "capacity"],
+  "properties": {
+    "venue": { "type": "string", "title": "Venue name", "minLength": 2, "maxLength": 60, "default": "Nocturne Hall" },
+    "capacity": { "type": "integer", "minimum": 1, "maximum": 5000, "default": 200 },
+    "waitlist": { "type": "boolean", "title": "Waitlist", "default": true },
+    "theme": { "type": "string", "enum": ["dusk", "midnight", "dawn"], "default": "midnight" },
+    "days": { "type": "array", "items": { "type": "string", "enum": ["fri", "sat", "sun"] }, "title": "Open days" },
+    "ticketing_key": { "type": "string", "title": "Ticketing API key", "x-lilith-secret": "nocturne-ticketing" },
+    "mail": {
+      "type": "object",
+      "title": "Reminder mail",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "hours_before": { "type": "integer", "minimum": 1, "maximum": 72, "default": 24 },
+        "smtp_password": { "type": "string", "x-lilith-secret": true }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Telemetry (W1-15, server half): opt-in product analytics. Off by default (plugins
+# start disabled). Events are declared in events.schema.json (enums and bounded ints,
+# no free text); ingest keeps daily aggregates under a weekly-rotating install hash.
+# No IP is stored anywhere. Hooks imply capabilities: migrations "store:own",
+# routes "http:routes".
+id = "telemetry"
+name = "Telemetry"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "telemetry.view"
+default_roles = ["admin"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /schema", "POST /ingest", "POST /forget"]
+anansi = ["POST /ingest", "POST /forget"]

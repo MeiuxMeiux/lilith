@@ -1,0 +1,11 @@
+slug = "home"
+title = "Nocturne"
+summary = "A calm workspace for late-night focus."
+[[blocks]]
+kind = "hero"
+heading = "Focus after dark"
+body = "Nocturne keeps your notes and tasks in one quiet place."
+[[blocks]]
+kind = "cta"
+heading = "Ready when you are"
+body = "Start free, no card needed."

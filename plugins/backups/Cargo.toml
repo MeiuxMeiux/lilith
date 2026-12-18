@@ -1,0 +1,44 @@
+[package]
+autotests = false
+name = "lilith-plugin-backups"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+# Switch (O5-09b): owner role checked live + session step-up, like the ledger cap raise.
+lilith-auth = { path = "../../crates/lilith-auth" }
+lilith-store = { path = "../../crates/lilith-store" }
+lilith-storage = { path = "../../crates/lilith-storage" }
+# Same version and features as lilith-store; the snapshot uses the online backup API.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+# Pinned (REL-24b, 0.11.5 -> 0.13.0): x25519 only. 0.13 gates x25519 seal behind `legacy`;
+# kept so existing owner recipients and old backups still work (pq move = own card).
+age = { version = "=0.13.0", default-features = false, features = ["legacy"] }
+zstd = { version = "0.13", default-features = false }
+tempfile = "3"
+thiserror = "2"
+# Routes (BETA-E2E-02a): owner-only status/key/run/drill at /p/backups.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
+tokio = { version = "1", features = ["rt"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# tests/contract.rs loads the plugin through the kernel registry; tests/retry.rs runs
+# backups.run through the real K1-04 queue and worker.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+lilith-heimdall = { path = "../../crates/lilith-heimdall" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["rt"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

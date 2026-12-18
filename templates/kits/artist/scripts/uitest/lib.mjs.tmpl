@@ -1,0 +1,92 @@
+// harness machinery: engines (the cached build playwright-core pins, else the newest
+// older one), the core-dump guard, browser contexts per (width, theme, flavor, motion) and
+// the per-page listeners.mjs.
+import { chromium, firefox, webkit } from 'playwright-core';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+const HERE = new URL('.', import.meta.url).pathname;
+const CACHE = process.env.PLAYWRIGHT_BROWSERS_PATH || join(homedir(), '.cache/ms-playwright');
+const PINS = (() => {
+  try {
+    const f = join(HERE, 'node_modules/playwright-core/browsers.json');
+    return Object.fromEntries(JSON.parse(readFileSync(f, 'utf8')).browsers.map(b => [b.name, +b.revision]));
+  } catch { return {}; }
+})();
+// Highest cached revision <= the pin (a newer build can die under an older driver).
+export const pick = (dirs, prefix, want) => dirs.map(n => n.match(new RegExp(`^${prefix}-(\\d+)$`)))
+  .filter(Boolean).map(m => [+m[1], m[0]]).filter(([r]) => !(want > 0) || r <= want)
+  .sort((a, b) => b[0] - a[0]).map(([, n]) => n);
+const cached = (prefix, rel) => pick(existsSync(CACHE) ? readdirSync(CACHE) : [], prefix, PINS[prefix])
+  .map(n => join(CACHE, n, rel)).find(existsSync);
+export const ENGINES = {
+  chromium: { type: chromium, env: 'UIT_CHROME', exe: () => cached('chromium', 'chrome-linux64/chrome') },
+  firefox: { type: firefox, env: 'UIT_FIREFOX', exe: () => cached('firefox', 'firefox/firefox') },
+  webkit: { type: webkit, env: 'UIT_WEBKIT', exe: () => cached('webkit', 'pw_run.sh') },
+};
+
+// Browsers inherit this process's rlimits; the sweep refuses to start without the core cap
+// (a crashing WebKit otherwise drops gigabyte cores into the repo).
+export function coreGuard() {
+  const line = readFileSync('/proc/self/limits', 'utf8').split('\n').find(l => l.startsWith('Max core file size'));
+  const [soft, hard] = (line || '').trim().split(/\s+/).slice(4, 6).map(Number);
+  if (!(soft <= 1 && hard <= 1)) throw new Error('run under `prlimit --core=1` (just ui-sweep does)');
+}
+
+export async function launch(name) {
+  const e = ENGINES[name];
+  if (!e) throw new Error(`unknown engine ${name}`);
+  const executablePath = process.env[e.env] || e.exe();
+  if (!executablePath) throw new Error(`${name}: no cached build in ${CACHE} (pin ${PINS[name]})`);
+  return e.type.launch({ executablePath });
+}
+
+// Viewport contexts: 390 and 1440 in both themes, reduced motion on the phone, and the
+// extra overflow widths (320, 768, 1920) in Chromium only.
+export function contexts(engine) {
+  const out = [390, 1440].flatMap(w => ['light', 'dark'].map(theme => ({ w, theme, rm: false })));
+  out.push({ w: 390, theme: 'light', rm: true });
+  if (engine === 'chromium') for (const w of [320, 768, 1920]) out.push({ w, theme: 'light', rm: false, extra: true });
+  return out;
+}
+export const height = w => (w <= 390 ? 844 : w <= 768 ? 1024 : w >= 1920 ? 1080 : 900);
+export const cname = c => `${c.w}-${c.theme}${c.rm ? '-rm' : ''}`;
+
+// A flavor is a skin pack chosen by the visitor cookie `li_skin=<skin|->.<mode>`.
+export async function newContext(browser, engine, base, c, flavor) {
+  const phone = c.w <= 390;
+  const ctx = await browser.newContext({
+    viewport: { width: c.w, height: height(c.w) }, colorScheme: c.theme,
+    reducedMotion: c.rm ? 'reduce' : 'no-preference',
+    // Firefox has no isMobile; touch + DPR 3 is what it can emulate.
+    ...(phone ? { deviceScaleFactor: 3, hasTouch: true, ...(engine === 'firefox' ? {} : { isMobile: true }) } : {}),
+  });
+  await ctx.addCookies([{ name: 'li_skin', value: `${flavor}.${c.theme}`, url: base }]);
+  await ctx.addInitScript(() => {
+    window.__nativeDialogs = [];
+    for (const k of ['alert', 'confirm', 'prompt'])
+      window[k] = () => { window.__nativeDialogs.push(k); return k === 'confirm' ? false : null; };
+  });
+  return ctx;
+}
+
+// Console / page errors / failed requests / third-party requests, wired once per page.
+// The matrix never clicks, so every off-origin request counts as "before a click".
+export function listen(page, base) {
+  const origin = new URL(base).origin;
+  const r = { console: [], pageErrors: [], failed: [], thirdParty: [] };
+  page.on('console', m => { if (m.type() === 'error') r.console.push(m.text().slice(0, 200)); });
+  page.on('pageerror', e => r.pageErrors.push(String(e).slice(0, 200)));
+  page.on('request', q => {
+    const u = q.url();
+    if (/^(https?|wss?):/.test(u) && new URL(u).origin !== origin) r.thirdParty.push(u.slice(0, 160));
+  });
+  page.on('requestfailed', q => r.failed.push(`${q.url()} ${q.failure()?.errorText}`));
+  page.on('response', q => { if (q.status() >= 400) r.failed.push(`${q.url()} HTTP ${q.status()}`); });
+  return r;
+}
+
+// A probe that hangs becomes a finding, not a stalled matrix.
+export const within = (ms, p, what) => Promise.race([p,
+  new Promise((_, no) => setTimeout(() => no(new Error(`${what}: no answer in ${ms / 1000}s`)), ms))]);

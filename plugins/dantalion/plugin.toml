@@ -1,0 +1,37 @@
+# Dantalion (LILITH-W7-01): a read-only archive of public forum posts and comments for
+# a watch list of communities. Sources are adapters (an archive HTTP API through the
+# host's egress, a dump file import offline); backfill is resumable and throttled; the
+# store is SQLite with an FTS5 index. Authors are kept as hashes only. No posting, no
+# contact with authors. W7-02: labels, aggregation, browse/search/entity pages, report
+# dumps; settings hold the archive base URL and paths (empty base = archive off).
+id = "dantalion"
+name = "Dantalion"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "jobs", "mcp:tools", "dantalion:archive"]
+settings = "settings.schema.json"
+
+[[permissions]]
+id = "dantalion.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "dantalion.label"
+default_roles = ["admin"]
+
+# W7-03: the agent-token scope of the same name (staging only; promotion is a person's).
+[[permissions]]
+id = "dantalion.ingest"
+default_roles = ["admin"]
+
+# The archive adapter reaches only hosts a product lists here (default: none).
+[egress]
+"dantalion:archive" = []
+
+# BETA-PL-05: plugin routes are deny by default; these answer anonymously.
+[routes]
+public = ["GET /ping", "POST /ingest"]
+# W7-03: the route verifies a bearer agent token (scope dantalion.ingest) itself.
+signed = ["POST /ingest"]

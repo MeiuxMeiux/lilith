@@ -1,0 +1,15 @@
+# Changelog: release notes from conventional commits, release tags and shipped card ids.
+# Hand edits are overrides keyed by entry id and survive regeneration; drafts publish
+# per release. Hooks imply capabilities: migrations need "store:own", routes "http:routes".
+id = "changelog"
+name = "Changelog"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /", "GET /whats-new.json"]

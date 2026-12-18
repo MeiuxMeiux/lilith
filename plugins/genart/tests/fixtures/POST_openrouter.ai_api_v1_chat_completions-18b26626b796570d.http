@@ -1,0 +1,4 @@
+status 200
+content-type: application/json
+
+{"id":"gen-nocturne-1","model":"nocturne/quill-1","choices":[{"index":0,"message":{"role":"assistant","content":"A quiet harbor under a violet Nocturne sky."},"finish_reason":"stop"}]}

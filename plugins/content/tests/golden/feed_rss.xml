@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Nocturne</title>
+<link>https://nocturne.test/</link>
+<description>Nocturne</description>
+<atom:link href="https://nocturne.test/p/content/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Thu, 19 Nov 2026 03:58:00 +0000</lastBuildDate>
+<item>
+<title>Moth hour</title>
+<link>https://nocturne.test/notes/moth-hour</link>
+<guid isPermaLink="true">https://nocturne.test/notes/moth-hour</guid>
+<pubDate>Thu, 19 Nov 2026 03:58:00 +0000</pubDate>
+<description>Lanterns and moths.</description>
+</item>
+<item>
+<title>First light</title>
+<link>https://nocturne.test/notes/first-light</link>
+<guid isPermaLink="true">https://nocturne.test/notes/first-light</guid>
+<pubDate>Thu, 19 Nov 2026 03:56:00 +0000</pubDate>
+<description>The night market opens at dusk.</description>
+</item>
+</channel>
+</rss>

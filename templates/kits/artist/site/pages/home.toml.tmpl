@@ -1,0 +1,21 @@
+# Home (artist kit): hero, next gig, featured mix, booking call. Fill from the artist brief.
+slug = "home"
+title = "{{title}}"
+summary = "{{title}}: mixes, gigs and bookings."
+
+[[blocks]]
+kind = "hero"
+heading = "{{title}}"
+body = "{{fill:tagline}}"
+
+[[blocks]]
+kind = "next_event"
+title = "Next up"
+
+[[blocks]]
+kind = "links"
+heading = "Book {{title}}"
+[[blocks.links]]
+label = "Send a booking request"
+href = "/book"
+note = "Clubs, parties, private events"

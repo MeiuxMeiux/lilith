@@ -1,0 +1,43 @@
+cmd doctor exit 0
+cmd doctor exit 2
+cmd doctor flag --json bool
+cmd doctor schema lilith.cli/doctor
+cmd help exit 0
+cmd help exit 2
+cmd help flag --contract bool
+cmd help flag --json bool
+cmd help schema lilith.cli/help
+cmd new arg name string required
+cmd new exit 0
+cmd new exit 10
+cmd new exit 2
+cmd new exit 4
+cmd new exit 5
+cmd new flag --brief path
+cmd new flag --dir path
+cmd new flag --domain string
+cmd new flag --json bool
+cmd new flag --no-git bool
+cmd new flag --plugins list
+cmd new flag --skin string
+cmd new flag --targets list
+cmd new flag --yes bool
+cmd new schema lilith.cli/new
+cmd plugin_new arg dir path optional
+cmd plugin_new arg id string required
+cmd plugin_new exit 0
+cmd plugin_new exit 10
+cmd plugin_new exit 2
+cmd plugin_new exit 4
+cmd plugin_new flag --json bool
+cmd plugin_new schema lilith.cli/plugin-new
+cmd version exit 0
+cmd version exit 2
+cmd version flag --json bool
+cmd version schema lilith.cli/version
+exit 0 ok
+exit 10 internal
+exit 2 usage
+exit 3 refused
+exit 4 conflict
+exit 5 needs_human

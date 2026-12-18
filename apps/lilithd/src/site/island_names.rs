@@ -1,0 +1,38 @@
+//! Island names (entries under `site-islands/`); also reachable at `/assets/islands/<name>.js`.
+//! Split out of `islands.rs` to keep it under the line cap; re-exported there as `NAMES`.
+
+/// Island names (entries under `site-islands/`); also reachable at `/assets/islands/<name>.js`.
+pub const NAMES: &[&str] = &[
+    "textfx",
+    "embed",
+    "mixes",
+    "flavors",
+    "report",
+    "pin",
+    "booking",
+    "quote",
+    "nav",
+    "motion-reveal",
+    "motion-marquee",
+    "motion-scroll",
+    "motion-sheen",
+    "motion-transition",
+    "motion-ambient",
+    "motion-level",
+    "motion-preset",
+    "waiver",
+    "household",
+    "runs-seats",
+    "runs-hero",
+    "runs-book",
+    "runs-mine",
+    "sign-in",
+    "join",
+    "hero-rope",
+    "depth-hero",
+    "faces-fan",
+    "pantheon",
+    "product-box",
+    "proof-strip",
+    "portal-home",
+];

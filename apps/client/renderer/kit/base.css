@@ -1,0 +1,48 @@
+/* Base reset and element defaults. Tokens only; load after tokens + a skin. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark light; }
+/* Thin themed scrollbars on the page and every scroll container (scrollbar-color inherits). */
+html { scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+* { scrollbar-width: thin; }
+::-webkit-scrollbar { width: 0.5rem; height: 0.5rem; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--li-scrollbar-track); }
+::-webkit-scrollbar-thumb { border: 2px solid var(--li-scrollbar-track); border-radius: var(--li-radius-pill); background: var(--li-scrollbar-thumb); }
+body {
+  margin: 0;
+  background: var(--li-bg);
+  color: var(--li-text);
+  font-family: var(--li-font-body);
+  font-size: var(--li-text-md);
+  line-height: var(--li-leading-body);
+  background-image: var(--li-texture);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+h1, h2, h3, h4 { font-family: var(--li-font-display); line-height: var(--li-leading-tight); margin: 0 0 var(--li-space-4); }
+h1 { font-size: var(--li-text-3xl); }
+h2 { font-size: var(--li-text-2xl); }
+h3 { font-size: var(--li-text-xl); }
+h4 { font-size: var(--li-text-lg); }
+p, ul, ol, dl, figure, blockquote { margin: 0 0 var(--li-space-4); }
+a { color: var(--li-accent-text); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+code, kbd, pre, samp { font-family: var(--li-font-mono); font-size: 0.92em; }
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+::selection { background: var(--li-accent); color: var(--li-on-accent); }
+[hidden] { display: none !important; }
+*, *::before, *::after {
+  transition-duration: var(--li-motion-base);
+  transition-timing-function: var(--li-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0ms !important;
+  }
+}

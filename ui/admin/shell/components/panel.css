@@ -1,0 +1,16 @@
+:host { display: block; min-inline-size: 0; }
+.panel { min-inline-size: 0; }
+.mount { min-inline-size: 0; }
+.mount[hidden] { display: none; }
+.state {
+  display: grid;
+  justify-items: start;
+  gap: var(--li-space-3);
+  padding: var(--li-space-6);
+  border: 1px solid var(--li-border);
+  border-radius: var(--li-radius-lg);
+  background: var(--li-surface);
+  color: var(--li-text);
+}
+.state h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.state p { margin: 0; color: var(--li-muted); }

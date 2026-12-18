@@ -1,0 +1,40 @@
+[package]
+autotests = false
+name = "lilith-plugin-releases"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# Version ordering and the client manifest shape; verify-only, no egress.
+lilith-update = { path = "../../crates/lilith-update", default-features = false }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# Same version and features as lilith-store; only for the `FromRow` row types.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Beta codes and download grants are stored as SHA-256 hex (sha2 0.10 already locked).
+sha2 = "0.10"
+getrandom = "0.3"
+thiserror = "2"
+# spawn_blocking for the hash check; fs + sync stream `/dl` under a slot cap (R2).
+tokio = { version = "1", features = ["rt", "fs", "io-util", "sync"] }
+# R2 stream body (same version axum already locks).
+futures-util = { version = "0.3", default-features = false }
+
+[dev-dependencies]
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

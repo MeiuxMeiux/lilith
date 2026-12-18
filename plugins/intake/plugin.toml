@@ -1,0 +1,38 @@
+# Intake (W5-07a): inquiry -> quote -> booking -> project. Booking rules are settings,
+# read live on every booking. Own tables only (intake_), migrations additive,
+# disabled = inert, disabling never deletes. Routes W5-07b (/p/intake); host wiring W5-07c.
+id = "intake"
+name = "Intake"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels", "jobs"]
+# BK-11: lilithd runs the intake.tick job (hold expiry + held reminder mail) each minute.
+# Booking rules (tz, hours, blocked dates, slot, lead time, max per day), read live.
+settings = "settings.schema.json"
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled. Owner holds "*".
+[[permissions]]
+id = "intake.manage"
+default_roles = ["admin"]
+
+# DS-12: read the request inbox and calendar without acting on it.
+[[permissions]]
+id = "intake.read"
+default_roles = ["admin", "support"]
+
+# The Booking panel (li-booking): requests, calendar, availability.
+[[nav]]
+id = "booking"
+label = "Booking"
+perm = "intake.read"
+tag = "li-booking"
+badge = "new"
+keywords = ["booking", "bookings", "requests", "inquiries", "calendar", "availability"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "POST /inquiry", "GET /slots", "GET /quote/{token}", "POST /quote/{token}/book", "GET /form/{kind}", "POST /request", "GET /availability", "POST /contact"]
+anansi = ["POST /inquiry", "POST /quote/{token}/book", "POST /request", "POST /contact"]

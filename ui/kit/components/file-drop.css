@@ -1,0 +1,20 @@
+:host { display: block; }
+:host([hidden]) { display: none; }
+.zone {
+  display: grid;
+  place-items: center;
+  min-block-size: 8rem;
+  padding: var(--li-space-6);
+  border: 2px dashed var(--li-border);
+  border-radius: var(--li-radius-md);
+  background: var(--li-surface);
+  color: var(--li-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--li-motion-fast) var(--li-ease-out);
+}
+.zone.over { border-color: var(--li-accent); color: var(--li-text); }
+.zone:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+:host([disabled]) .zone { opacity: 0.5; cursor: not-allowed; }
+.status { margin: var(--li-space-2) 0 0; color: var(--li-text); font-size: var(--li-text-sm); }
+.status:empty { display: none; }

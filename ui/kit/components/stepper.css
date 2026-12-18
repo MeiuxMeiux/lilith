@@ -1,0 +1,59 @@
+:host { display: block; color: var(--li-text); --li-tap: var(--li-target, 2.75rem); }
+:host([hidden]) { display: none; }
+.steps {
+  display: flex;
+  gap: var(--li-space-2);
+  margin: 0 0 var(--li-space-4);
+  padding: 0 0 var(--li-space-1);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track);
+}
+.steps::-webkit-scrollbar { height: 0.375rem; }
+.steps::-webkit-scrollbar-track { background: var(--li-scrollbar-track); }
+.steps::-webkit-scrollbar-thumb { border-radius: var(--li-radius-pill); background: var(--li-scrollbar-thumb); }
+.steps li { flex: 1 0 auto; }
+.dot {
+  display: flex;
+  align-items: center;
+  gap: var(--li-space-2);
+  inline-size: 100%;
+  min-block-size: var(--li-tap);
+  padding: var(--li-space-1) var(--li-space-2);
+  border: 0;
+  border-block-end: 2px solid var(--li-border);
+  background: none;
+  color: var(--li-muted);
+  font: inherit;
+  font-size: var(--li-text-sm);
+  cursor: pointer;
+}
+.n {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: 1px solid currentColor;
+  border-radius: var(--li-radius-pill);
+}
+.done .dot { color: var(--li-text); border-block-end-color: var(--li-accent); }
+.now .dot { color: var(--li-accent-text); border-block-end-color: var(--li-accent); font-weight: 600; }
+.now .n { background: var(--li-accent); border-color: var(--li-accent); color: var(--li-on-accent); }
+.dot:disabled { opacity: 0.5; cursor: not-allowed; }
+.foot { display: flex; justify-content: space-between; gap: var(--li-space-3); margin-block-start: var(--li-space-4); }
+.btn {
+  min-inline-size: 6rem;
+  min-block-size: var(--li-tap);
+  padding: var(--li-space-2) var(--li-space-4);
+  border: 1px solid var(--li-border);
+  border-radius: var(--li-radius-sm);
+  background: var(--li-surface);
+  color: var(--li-text);
+  font: inherit;
+  cursor: pointer;
+}
+.btn.primary { background: var(--li-accent); border-color: var(--li-accent); color: var(--li-on-accent); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dot:focus-visible, .btn:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

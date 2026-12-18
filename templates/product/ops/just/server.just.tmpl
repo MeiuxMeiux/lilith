@@ -1,0 +1,25 @@
+# server organ: run the server locally on a dev data dir
+dev:
+    lilith dev
+
+# sign in locally: boot with passkeys + setup link on http://localhost:<port> (loopback only;
+# the server refuses --dev on any other bind). Open the printed link at localhost, not 127.0.0.1.
+local port="8787":
+    cargo build -p {{name}}-server
+    env -i PATH="$PATH" HOME="$HOME" target/debug/{{name}}-server --dev --listen 127.0.0.1:{{port}}
+
+# admin UI into ui-dist (else /admin is a blank shell): builds li-admin-shell offline in the
+# lilith checkout apps/server links, then copies its entry + chunks/ (`just ui no`: copy only)
+ui build="yes":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rel="$(sed -n 's|^lilithd = { path = "\(.*\)/apps/lilithd".*|\1|p' apps/server/Cargo.toml)"
+    [ -n "$rel" ] || { echo "ui: no lilithd path dep in apps/server/Cargo.toml" >&2; exit 1; }
+    lp="$(cd apps/server && cd "$rel" && pwd)"
+    if [ "{{build}}" = "yes" ]; then (cd "$lp" && npm_config_offline=true just ui-admin-build); fi
+    dist="$lp/ui/admin/shell/dist"
+    [ -f "$dist/li-admin-shell.js" ] || { echo "ui: no admin bundle in $dist; run \`just ui\`" >&2; exit 1; }
+    mkdir -p ui-dist/chunks
+    find "$dist" -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' \) -exec cp {} ui-dist/ \;
+    find "$dist/chunks" -maxdepth 1 -type f -name '*.js' -exec cp {} ui-dist/chunks/ \;
+    echo "ui: admin UI from $dist -> ui-dist/ ($(find ui-dist -type f | wc -l) files)"

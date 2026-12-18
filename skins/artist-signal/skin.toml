@@ -1,0 +1,24 @@
+# Artist kit flavor (DS-57). A broadcast desk: mono captions, aqua meters on graphite, fast cuts.
+# Data only: fonts from ui/kit/fonts/fonts.toml, motion from the li-textfx registry, no assets.
+name = "Signal"
+id = "artist-signal"
+default_variant = "dark"
+motion = "lively"
+background = "particle-field"
+
+[fonts]
+display = "JetBrains Mono"
+body = "Albert Sans"
+mono = "JetBrains Mono"
+
+[layout]
+header = "sticky"
+hero = "full-bleed"
+rhythm = "tight"
+
+[motion_preset]
+heading = "scramble"
+subheading = "scramble"
+reveal = "fade"
+stagger_ms = 60
+transition = 200

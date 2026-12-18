@@ -1,0 +1,60 @@
+/* Skin "obsidian-gold": black stone with a gold sheen. Data only. Raw colors live only here; values are #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --li-font-body: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-motion-fast: 120ms;
+  --li-motion-base: 220ms;
+  --li-motion-slow: 420ms;
+  --li-bg: #0d0d0f;
+  --li-on-bg: #f1ead8;
+  --li-surface: #17171a;
+  --li-on-surface: #f1ead8;
+  --li-text: #f1ead8;
+  --li-muted: #b3a98c;
+  --li-on-muted: #0d0d0f;
+  --li-accent: #d4af37;
+  --li-on-accent: #0d0d0f;
+  --li-accent-text: #e0bf55;
+  --li-danger: #ff7a6b;
+  --li-on-danger: #0d0d0f;
+  --li-ok: #6fd39a;
+  --li-on-ok: #0d0d0f;
+  --li-border: #3a3526;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #060607;
+  --li-shadow-sm: 0 6px 20px #000000b3;
+  --li-glow: 0 0 24px #d4af3744;
+  --li-texture: linear-gradient(135deg, #d4af3714, transparent 40%);
+}
+[data-theme="light"] {
+  --li-bg: #faf6ea;
+  --li-on-bg: #1a1810;
+  --li-surface: #fffdf5;
+  --li-on-surface: #1a1810;
+  --li-text: #1a1810;
+  --li-muted: #655a3a;
+  --li-on-muted: #fffdf5;
+  --li-accent: #7a5c00;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #6d5200;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #1d6b3e;
+  --li-on-ok: #ffffff;
+  --li-border: #e3d9b8;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fefcf5;
+  --li-shadow-sm: 0 6px 20px #4a3c1426;
+  --li-glow: 0 0 24px #7a5c0022;
+  --li-texture: linear-gradient(135deg, #d4af3722, transparent 40%);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-theme="dark"], [data-theme="light"] {
+    --li-motion-fast: 0ms;
+    --li-motion-base: 0ms;
+    --li-motion-slow: 0ms;
+  }
+}

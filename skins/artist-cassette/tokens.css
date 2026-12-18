@@ -1,0 +1,136 @@
+/* Skin "artist-cassette" (artist kit, DS-57): A worn tape deck: chunky serif, olive and sand, typed-in headlines.
+   Neutral kit flavor: lilith fonts only, CSS gradients only, no art. Raw colors live only here; #rrggbb. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Fraunces", ui-serif, Georgia, serif;
+  --li-font-body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --li-font-mono: "Victor Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #13140d;
+  --li-on-bg: #eceadb;
+  --li-surface: #1e2016;
+  --li-on-surface: #eceadb;
+  --li-text: #eceadb;
+  --li-muted: #a6a38f;
+  --li-on-muted: #13140d;
+  --li-accent: #b9c77a;
+  --li-on-accent: #13140d;
+  --li-accent-text: #cad68f;
+  --li-danger: #ef7a6e;
+  --li-on-danger: #13140d;
+  --li-ok: #7fcf95;
+  --li-on-ok: #13140d;
+  --li-border: #33352a;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #040506;
+  --li-shadow-sm: 0 1px 2px #00000099;
+  --li-shadow-md: 0 8px 28px #000000b3;
+  --li-glow: 0 0 28px #b9c77a33;
+  --li-texture: linear-gradient(135deg, #262a1a88, transparent 60%);
+}
+[data-theme="light"] {
+  --li-bg: #f3eedf;
+  --li-on-bg: #22231a;
+  --li-surface: #fbf8ef;
+  --li-on-surface: #22231a;
+  --li-text: #22231a;
+  --li-muted: #5d5b4a;
+  --li-on-muted: #ffffff;
+  --li-accent: #55641c;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #4c5919;
+  --li-danger: #a8261b;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #ddd5bf;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fcfcfa;
+  --li-shadow-sm: 0 1px 2px #1018201f;
+  --li-shadow-md: 0 8px 28px #10182029;
+  --li-glow: 0 0 28px #55641c26;
+  --li-texture: linear-gradient(135deg, #e6dec488, transparent 60%);
+}
+
+/* DS-57b flavor (c) "split hero": a tape deck. Headline left, a CSS cassette (label stripes, two
+   reels, window) right; thick ruled bar, chunky offset-shadow CTA, "Side A/B" section labels,
+   dashed tape rules. Depth is CSS only (stripes, scanlines, conic grain, hard shadows); tokens only. */
+[data-skin="artist-cassette"] body {
+  counter-reset: li-side;
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--li-text) 3%, transparent) 0 1px, transparent 1px 4px),
+    repeating-conic-gradient(from 23deg at 37% 61%, color-mix(in srgb, var(--li-text) 2.5%, transparent) 0 0.0009turn, transparent 0 0.0023turn),
+    linear-gradient(180deg, color-mix(in srgb, var(--li-accent) 10%, var(--li-bg)), var(--li-bg) 40rem);
+}
+[data-skin="artist-cassette"] body .li-site-header { border-bottom: 4px solid var(--li-text); box-shadow: 0 5px 0 var(--li-bg), 0 7px 0 var(--li-accent); }
+[data-skin="artist-cassette"] .li-site-name { font-weight: 900; font-style: italic; font-size: 1.6rem; }
+html[data-skin="artist-cassette"] { --li-scrollbar-thumb: var(--li-text); --li-scrollbar-track: var(--li-accent); scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+html[data-skin="artist-cassette"]::-webkit-scrollbar { width: 0.75rem; background: var(--li-accent); }
+html[data-skin="artist-cassette"]::-webkit-scrollbar-thumb { background: var(--li-text); border: 3px solid var(--li-accent); border-radius: 0.25rem; }
+[data-skin="artist-cassette"] .li-site-header ul a { font-family: var(--li-font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; color: var(--li-text); }
+@media (min-width: 48rem) { /* mono tabs standing on the ruled bar */
+  [data-skin="artist-cassette"] body .li-site-header { align-items: flex-end; padding-bottom: 0; }
+  [data-skin="artist-cassette"] .li-site-name { margin-bottom: 0.5rem; }
+  [data-skin="artist-cassette"] .li-site-header ul { gap: 0.25rem; }
+  [data-skin="artist-cassette"] .li-site-header ul a { display: block; padding: 0.45rem 0.9rem; border: 2px solid var(--li-text); border-bottom: 0; border-radius: 0.4rem 0.4rem 0 0; background: var(--li-surface); }
+  [data-skin="artist-cassette"] .li-site-header ul a:hover, [data-skin="artist-cassette"] .li-site-header a[aria-current="page"] { color: var(--li-on-accent); background: var(--li-accent); }
+}
+[data-skin="artist-cassette"] main { max-width: 82rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+[data-skin="artist-cassette"] body .li-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 3rem; align-items: center; padding-block: clamp(2rem, 8vh, 5rem);
+}
+[data-skin="artist-cassette"] .li-hero > * { grid-column: 1; margin: 0; }
+[data-skin="artist-cassette"] .li-hero::after {
+  content: ""; grid-column: 1; aspect-ratio: 16 / 10; width: 100%; border: 3px solid var(--li-text); border-radius: 1rem;
+  box-shadow: 8px 8px 0 var(--li-text);
+  background: /* spools (hub, teeth ring, wound tape), tinted window with sheen, ruled label strip */
+    radial-gradient(circle at 30% 58%, var(--li-surface) 0 2%, var(--li-text) 2% 3.5%, color-mix(in srgb, var(--li-text) 55%, var(--li-accent)) 3.5% 9.5%, transparent 10%),
+    radial-gradient(circle at 70% 58%, var(--li-surface) 0 2%, var(--li-text) 2% 3.5%, color-mix(in srgb, var(--li-text) 55%, var(--li-accent)) 3.5% 6%, transparent 6.5%),
+    linear-gradient(115deg, transparent 0 30%, color-mix(in srgb, var(--li-surface) 30%, transparent) 30% 38%, transparent 38%) 50% 58% / 56% 32% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--li-bg) 55%, var(--li-accent)), color-mix(in srgb, var(--li-bg) 75%, var(--li-accent))) 50% 58% / 56% 32% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 0.85rem, color-mix(in srgb, var(--li-text) 30%, transparent) 0.85rem calc(0.85rem + 1px)) 50% 34% / 70% 10% no-repeat,
+    radial-gradient(circle, var(--li-text) 0 0.2rem, transparent 0.25rem) 50% 92% / 1.5rem 1.5rem no-repeat,
+    linear-gradient(180deg, transparent 0 12%, var(--li-accent) 12% 22%, var(--li-surface) 22% 26%, var(--li-muted) 26% 30%, transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--li-accent) 22%, var(--li-surface)), var(--li-surface));
+}
+@media (min-width: 56rem) {
+  [data-skin="artist-cassette"] body .li-hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: min(70vh, 40rem); }
+  [data-skin="artist-cassette"] .li-hero::after { grid-column: 2; grid-row: 1 / span 3; }
+}
+[data-skin="artist-cassette"] .li-hero h1 { font-size: clamp(3.5rem, 7vw + 1rem, 7.5rem); font-weight: 900; line-height: 0.92; letter-spacing: -0.02em; }
+[data-skin="artist-cassette"] .li-hero p { font-size: clamp(1.1rem, 1vw + 0.8rem, 1.45rem); max-width: 30ch; }
+[data-skin="artist-cassette"] .li-cta, [data-skin="artist-cassette"] .li-link {
+  justify-self: start; display: inline-block; padding: 0.9rem 1.5rem; border: 2px solid var(--li-text); border-radius: 0.375rem;
+  font-family: var(--li-font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none;
+  color: var(--li-on-accent); background: var(--li-accent); box-shadow: 5px 5px 0 var(--li-text);
+}
+[data-skin="artist-cassette"] .li-link:hover { color: var(--li-on-accent); border-color: var(--li-text); }
+[data-skin="artist-cassette"] main > h2, [data-skin="artist-cassette"] .li-mixes > h2 {
+  counter-increment: li-side; margin-top: 3.5rem; padding-top: 1rem; border-top: 2px dashed var(--li-text); font-size: clamp(1.6rem, 2vw + 1rem, 2.5rem); font-weight: 900;
+}
+[data-skin="artist-cassette"] main > h2::before, [data-skin="artist-cassette"] .li-mixes > h2::before {
+  content: "Side " counter(li-side, upper-alpha); display: inline-block; margin-right: 0.75rem; padding: 0.1rem 0.5rem; vertical-align: middle;
+  font-family: var(--li-font-mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--li-on-accent); background: var(--li-accent);
+}
+[data-skin="artist-cassette"] main > ul { padding: 0; list-style: none; counter-reset: li-track; font-family: var(--li-font-mono); }
+[data-skin="artist-cassette"] main > ul li { counter-increment: li-track; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1ch; padding: 0.6rem 0; border-bottom: 1px dotted var(--li-muted); white-space: pre-line; }
+[data-skin="artist-cassette"] main > ul li::before { content: counter(li-track, decimal-leading-zero) "  "; color: var(--li-accent-text); font-weight: 700; }
+[data-skin="artist-cassette"] .li-mix { border: 2px solid var(--li-text); border-radius: 0.5rem; box-shadow: 5px 5px 0 var(--li-text); }
+[data-skin="artist-cassette"] .li-mix-cover { aspect-ratio: 16 / 10; background: linear-gradient(180deg, transparent 0 14%, var(--li-accent) 14% 26%, transparent 26%), repeating-linear-gradient(180deg, transparent 0 9px, color-mix(in srgb, var(--li-text) 10%, transparent) 9px 10px), var(--li-surface); }
+[data-skin="artist-cassette"] .li-mix-mono { font-weight: 900; font-style: italic; }
+[data-skin="artist-cassette"] .li-columns { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.75rem; scroll-snap-type: x mandatory; }
+[data-skin="artist-cassette"] .li-col {
+  flex: 0 0 min(15rem, 75%); scroll-snap-align: start; display: flex; align-items: flex-end; aspect-ratio: 4 / 5; padding: 1rem;
+  border: 2px solid var(--li-text); border-radius: 0.5rem; font-family: var(--li-font-mono); font-size: 0.85rem;
+  background: linear-gradient(0deg, var(--li-surface) 0 30%, transparent 30%), repeating-linear-gradient(135deg, color-mix(in srgb, var(--li-accent) 30%, var(--li-surface)) 0 12px, var(--li-surface) 12px 24px);
+}
+[data-skin="artist-cassette"] .li-col p { margin: 0; }
+[data-skin="artist-cassette"] blockquote {
+  margin: 3.5rem 0; padding: 2rem clamp(1rem, 4vw, 3rem); border: 2px solid var(--li-text); border-radius: 0.5rem; background: var(--li-surface);
+  font-family: var(--li-font-display); font-style: italic; font-size: clamp(1.4rem, 1.8vw + 0.9rem, 2.4rem); line-height: 1.2; box-shadow: 8px 8px 0 var(--li-accent);
+}
+[data-skin="artist-cassette"] blockquote footer, [data-skin="artist-cassette"] blockquote cite { font-family: var(--li-font-mono); font-style: normal; font-size: 0.85rem; text-transform: uppercase; color: var(--li-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-skin="artist-cassette"] .li-cta, [data-skin="artist-cassette"] .li-link { transition: transform 0.24s, box-shadow 0.24s; }
+  [data-skin="artist-cassette"] .li-cta:hover, [data-skin="artist-cassette"] .li-link:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--li-text); }
+}

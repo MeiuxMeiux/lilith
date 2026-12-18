@@ -1,0 +1,43 @@
+[package]
+autotests = false
+name = "lilith-plugin-licensing"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[lib]
+name = "licensing"
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# Lease signatures. Exact pin; already in the lock (no new crates). Default features
+# = fast + zeroize (SigningKey wipes itself on drop).
+ed25519-dalek = "=3.0.0"
+getrandom = "0.3"
+# Row decoding (FromRow) for the admin list; the version lilith-store uses.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+zeroize = "1.8"
+
+[dev-dependencies]
+# The contract suite loads the plugin through the kernel registry; seal tests use a real
+# temp vault through the kernel's VaultSecrets port.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+lilith-vault = { path = "../../crates/lilith-vault" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

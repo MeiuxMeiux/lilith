@@ -1,0 +1,39 @@
+[package]
+autotests = false
+name = "genart"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+serde_json = "1"
+# G9-04 local path: decode/encode/caps reused from the upload pipeline; OG text through
+# echo's vendored-font renderer. Pure Rust, offline.
+image = { version = "0.25", default-features = false, features = ["png"] }
+lilith-echo = { path = "../../crates/lilith-echo" }
+lilith-media = { path = "../../crates/lilith-media" }
+# Prompts and outputs are logged as sha256 + size only (G9-01).
+sha2 = "0.10"
+thiserror = "2"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry;
+# provider tests wire the kernel's scoped egress over lilith-egress in replay mode.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+lilith-egress = { path = "../../crates/lilith-egress" }
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+lilith-vault = { path = "../../crates/lilith-vault" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

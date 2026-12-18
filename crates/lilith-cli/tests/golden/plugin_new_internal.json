@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "internal",
+    "message": "<tmp>/file: File exists (os error 17)"
+  },
+  "ok": false,
+  "schema": "lilith.cli/plugin-new@2"
+}

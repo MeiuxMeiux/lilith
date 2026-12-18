@@ -1,0 +1,5 @@
+status 500
+content-type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>InternalError</Code><Message>We encountered an internal error. Please try again.</Message></Error>

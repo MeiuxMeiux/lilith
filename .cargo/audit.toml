@@ -1,0 +1,6 @@
+# cargo-audit config (read by `just audit`). Keep in sync with deny.toml [advisories].
+# 2026-12-17 (REL-24b): age 0.13.0 + resvg 0.51.0 + webauthn-rs 0.6.3 cleared RUSTSEC-2023-0071
+# and RUSTSEC-2026-0620; unmaintained-only advisories stay warnings here, their dated reasons
+# live in deny.toml.
+[advisories]
+ignore = []

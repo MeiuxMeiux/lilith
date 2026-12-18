@@ -1,0 +1,18 @@
+# Manual only: no push or pull_request trigger. Linux only, 15 minute cap.
+name: ci
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: lint
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -j4 -- -D warnings
+      - name: test
+        run: cargo test --workspace -j4

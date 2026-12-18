@@ -1,0 +1,39 @@
+[package]
+name = "lilith-plugin-commerce"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-pay = { path = "../../crates/lilith-pay" }
+# W5-03b: the one rounding rule (bps, half to even) lives in lilith-pricing.
+lilith-pricing = { path = "../../crates/lilith-pricing" }
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# FromRow impls name rusqlite::Result; same version as lilith-store (no extra build).
+rusqlite = { version = "0.42", default-features = false }
+# Guest tokens and coupon codes are stored as SHA-256 hex (sha2 0.11 already locked).
+sha2 = "0.11"
+thiserror = "2"
+# W5-03c routes (/p/commerce): JSON in and out, mounted by the host's kernel gate.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

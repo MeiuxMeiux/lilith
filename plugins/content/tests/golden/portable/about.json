@@ -1,0 +1,53 @@
+{
+  "id": "01NOCABOUT",
+  "kind": "page",
+  "slug": "about",
+  "parent": "",
+  "title": "ABOUT",
+  "status": "draft",
+  "order": 1,
+  "publish_at": null,
+  "published_at": null,
+  "settings": {},
+  "media": [
+    "media/a.webp",
+    "media/b.webp"
+  ],
+  "body": [
+    {
+      "columns": [
+        [
+          {
+            "cite": null,
+            "kind": "quote",
+            "text": "Quiet hours."
+          }
+        ],
+        [
+          {
+            "items": [
+              "dusk",
+              "dawn"
+            ],
+            "kind": "list",
+            "ordered": false
+          }
+        ]
+      ],
+      "kind": "columns"
+    },
+    {
+      "images": [
+        {
+          "alt": "",
+          "src": "media/a.webp"
+        },
+        {
+          "alt": "B",
+          "src": "media/b.webp"
+        }
+      ],
+      "kind": "gallery"
+    }
+  ]
+}

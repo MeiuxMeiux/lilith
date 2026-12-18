@@ -1,0 +1,43 @@
+id = "nocturne-growth"
+name = "Nocturne growth"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_growth.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "nocturne_growth.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "growth"
+label = "Growth"
+order = 90
+
+[[nav]]
+id = "seo"
+label = "SEO"
+perm = "nocturne_growth.view"
+
+[[nav]]
+id = "funnels"
+label = "Funnels"
+perm = "nocturne_growth.view"
+
+[[nav]]
+id = "campaigns"
+label = "Campaigns"
+perm = "nocturne_growth.view"
+
+[[nav]]
+id = "experiments"
+label = "Experiments"
+perm = "nocturne_growth.manage"
+
+[[nav]]
+id = "links"
+label = "Links"
+perm = "nocturne_growth.view"

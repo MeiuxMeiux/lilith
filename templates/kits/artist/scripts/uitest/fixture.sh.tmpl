@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Boot a seeded throwaway instance, run a command against it, tear it down.
+#
+#   scripts/uitest/fixture.sh <command...>     # $UIT_BASE is exported to the command
+#
+# Never touches the repo's data/: the instance runs from its own temp dir holding a copy of
+# lilith.toml (paths.data = "data" resolves next to the config), with site/ and ui-dist/
+# symlinked in, on a free loopback port. `seed` imports site/pages before the boot.
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# The binary is <product.name>-server, named by lilith.toml (no product name in this file).
+NAME="$(sed -n 's/^name = "\(.*\)"$/\1/p' "$REPO/lilith.toml" | head -n 1)"
+BIN="$REPO/target/debug/$NAME-server"
+[ -n "$NAME" ] && [ -x "$BIN" ] || { echo "fixture: $BIN missing; run \`cargo build -p $NAME-server\` first" >&2; exit 2; }
+[ "$#" -gt 0 ] || { echo "usage: fixture.sh <command...>" >&2; exit 2; }
+
+WORK="$(mktemp -d /tmp/lilith-uitest.XXXXXX)"
+cleanup() {
+    [ -n "${PID:-}" ] && kill "$PID" 2>/dev/null && wait "$PID" 2>/dev/null || true
+    # Only ever our own mktemp dir (the pattern above), never a computed repo path.
+    case "$WORK" in /tmp/lilith-uitest.??????) rm -rf -- "$WORK" ;; esac
+}
+trap cleanup EXIT
+
+cp "$REPO/lilith.toml" "$WORK/"
+grep -q '^data = "data"$' "$WORK/lilith.toml" || { echo "fixture: paths.data is not \"data\"" >&2; exit 2; }
+for d in site ui-dist mail brand; do
+    [ -e "$REPO/$d" ] && ln -s "$REPO/$d" "$WORK/$d"
+done
+
+# A free loopback port, asked of the kernel (no fixed port to collide with a dev server).
+PORT="${UIT_PORT:-$(node -e 'const s=require("net").createServer().listen(0,"127.0.0.1",()=>{console.log(s.address().port);s.close()})')}"
+# exec: the server replaces the subshell, so $! is the server itself and cleanup really stops it.
+run() { (cd "$WORK" && exec env -i PATH="$PATH" HOME="$HOME" "$BIN" "$@" --config "$WORK/lilith.toml"); }
+
+run seed >"$WORK/seed.log" 2>&1 || { echo "fixture: seed failed:" >&2; cat "$WORK/seed.log" >&2; exit 2; }
+run --listen "127.0.0.1:$PORT" >"$WORK/server.log" 2>&1 &
+PID=$!
+
+BASE="http://127.0.0.1:$PORT"
+for _ in $(seq 1 80); do
+    curl -sf "$BASE/health" >/dev/null && break
+    kill -0 "$PID" 2>/dev/null || break
+    sleep 0.25
+done
+if ! curl -sf "$BASE/health" >/dev/null; then
+    echo "fixture: instance failed to start:" >&2
+    grep -v '/admin/setup#' "$WORK/server.log" >&2 || true
+    exit 2
+fi
+[ -d "$WORK/data/db" ] || { echo "fixture: data dir is not under $WORK" >&2; exit 2; }
+
+export UIT_BASE="$BASE" UIT_WORK="$WORK" # UIT_WORK: flows read server.log (owner setup link)
+cd "$REPO"
+"$@"

@@ -1,0 +1,38 @@
+/* Header nav sheet (nav.rs): wide screens keep the link row; narrow ones get one Menu control. */
+.li-nav-open, .li-nav-close {
+  display: none; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem;
+  font: inherit; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
+  color: var(--li-on-surface); background: var(--li-surface); border: 1px solid var(--li-border);
+}
+.li-nav-open::before {
+  content: ""; width: 1rem; height: 0.625rem; flex: none;
+  border-block: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.li-nav-close { align-self: flex-end; }
+@media (min-width: 48rem) { .li-nav-sheet { display: contents; } }
+@media (max-width: 47.99rem) {
+  /* the open sheet lives in the header: lift the header so page content (opacity, transforms) can't paint over it */
+  .li-site-header { flex-wrap: nowrap; position: relative; z-index: 55; }
+  .li-site-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .li-site-nav { flex: none; }
+  .li-nav-open, .li-nav-close { display: inline-flex; }
+  .li-nav-sheet {
+    display: none; position: fixed; inset: 0 0 0 auto; z-index: 50; box-sizing: border-box;
+    width: min(20rem, 85vw); flex-direction: column; gap: 1.5rem; padding: 1rem 1.25rem 2rem;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    color: var(--li-on-surface); background: var(--li-surface); border-left: 1px solid var(--li-border);
+    scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track);
+  }
+  .li-site-nav:target .li-nav-sheet, .li-site-nav[data-open] .li-nav-sheet { display: flex; }
+  .li-site-nav[data-open]::before {
+    content: ""; position: fixed; inset: 0; z-index: 49; background: var(--li-bg); opacity: 0.7;
+  }
+  .li-site-header .li-nav-sheet ul { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .li-nav-sheet li a { display: block; padding: 0.75rem 0; overflow-wrap: anywhere; }
+  .li-nav-sheet li + li { border-top: 1px solid var(--li-border); }
+  html[data-li-nav-open] { overflow: hidden; }
+}
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .li-site-nav[data-open] .li-nav-sheet { animation: li-nav-in 0.2s ease-out; }
+  @keyframes li-nav-in { from { transform: translateX(100%); } }
+}

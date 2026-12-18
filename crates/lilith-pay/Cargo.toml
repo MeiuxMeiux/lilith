@@ -1,0 +1,28 @@
+[package]
+name = "lilith-pay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+# W5-02a: pure crate, no network. Outbound drivers (later cards) go through
+# lilith-egress; this crate only routes and records. W5-02b: hmac/sha2 for the age
+# gate, same versions already in Cargo.lock (hmac 0.13 rides digest 0.11).
+[dependencies]
+hmac = "0.13"
+sha2 = "0.11"
+# DD-12: the Stripe driver reads provider JSON (webhook events, API replies).
+serde_json = "1"
+
+# DD-12: Stripe tests replay recorded egress fixtures (fixtures/egress/stripe/); no network.
+[dev-dependencies]
+lilith-egress = { path = "../lilith-egress" }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

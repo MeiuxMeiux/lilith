@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The one Lilith window. core_info: renderer/assets/main.js reads Core's address; open_external: the passkey sign-in page on the server opens in the system browser (https only); update_status: the update line. support_bundle: the redacted support report (granted only while SERVICES.support is on). save_diagnostics: the Save diagnostics button; it opens the native save dialog itself and writes only the chosen file, so no dialog, fs or shell grant. The titlebar grants are the drag region and window buttons. Grant a command only when a renderer path calls it; build.rs fails on a grant with no registered command.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "allow-core-info",
+    "allow-open-external",
+    "allow-update-status",
+    "allow-window-minimize",
+    "allow-window-toggle-maximize",
+    "allow-window-close",
+    "allow-support-bundle",
+    "allow-save-diagnostics"
+  ]
+}

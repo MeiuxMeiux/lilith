@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "instance": { "type": "string", "title": "Instance name (resource labels lilith:<instance>:<purpose>)", "default": "nocturne" },
+    "account": { "type": "string", "title": "Pinned provider account id", "default": "" },
+    "tz_offset_min": { "type": "integer", "title": "Local time offset from UTC (minutes)", "minimum": -720, "maximum": 840, "default": 0 },
+    "quiet_start_min": { "type": "integer", "title": "Quiet hours start (minute of local day)", "minimum": 0, "maximum": 1439, "default": 1260 },
+    "quiet_end_min": { "type": "integer", "title": "Quiet hours end (minute of local day)", "minimum": 0, "maximum": 1439, "default": 480 },
+    "day_cap": { "type": "integer", "title": "Messages per local day", "minimum": 0, "maximum": 100000, "default": 100 },
+    "hook_secret": { "type": "string", "x-lilith-plain": true, "title": "Vault secret that signs webhooks (sms/...)", "default": "sms/hook_token" },
+    "credentials": { "type": "string", "enum": ["off", "house", "byo"], "title": "Whose provider keys send texts: off, house (the box), byo (yours, in the vault)", "default": "off" },
+    "sender": { "type": "string", "title": "Send from: a Messaging Service (MG...) or one +E.164 number", "default": "" }
+  }
+}

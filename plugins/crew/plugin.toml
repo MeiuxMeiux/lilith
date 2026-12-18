@@ -1,0 +1,34 @@
+# Crew (DD-10): a roster of members (optional user link), two tiers whose names are
+# settings, certs with expiry, crew per run with a role, and the ratio rule (dependents
+# per adult, junior weight, minimum adults) that caps a run's seats. A cert that ends on
+# or before a run's day makes the member not assignable to it. Own tables (crew_),
+# additive, disabled = inert.
+id = "crew"
+name = "Crew"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# See the roster and who is on which run.
+[[permissions]]
+id = "crew.view"
+default_roles = ["admin", "support"]
+
+# Add members and certs, assign and unassign crew.
+[[permissions]]
+id = "crew.manage"
+default_roles = ["admin"]
+
+# The roster panel (ui/admin/crew defines li-admin-crew; without a tag the nav serves li-crew).
+[[nav]]
+id = "crew"
+label = "Crew"
+perm = "crew.view"
+tag = "li-admin-crew"
+keywords = ["crew", "staff", "roster", "certs", "ratio"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping"]

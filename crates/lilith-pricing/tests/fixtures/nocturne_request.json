@@ -1,0 +1,9 @@
+{
+  "lines": [
+    { "sku": "NOC-APP", "qty": 1, "knobs": ["seats5"] },
+    { "sku": "NOC-SETUP", "qty": 2, "knobs": ["weekend"] },
+    { "sku": "NOC-SYNC", "qty": 1 },
+    { "sku": "NOC-THEME", "qty": 1 }
+  ],
+  "coupons": ["LOYAL5", "NIGHT10"]
+}

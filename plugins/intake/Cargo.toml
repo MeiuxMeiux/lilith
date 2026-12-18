@@ -1,0 +1,42 @@
+[package]
+name = "lilith-plugin-intake"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# W5-01a: the quote itself; intake freezes its result as a snapshot.
+lilith-pricing = { path = "../../crates/lilith-pricing" }
+# Public-form verdict (Ham | Suspect | Spam | Tarpit); the layer is wired in W5-07b.
+lilith-anansi = { path = "../../crates/lilith-anansi" }
+# Owner time zone for booking rules: bundled tzdb, no filesystem or network reads.
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Booking presets (engine::preset): compiled-in TOML archetypes + a product override file.
+toml = "0.8"
+thiserror = "2"
+# W5-07b quote links: 128 random bits, stored only as SHA-256 hex (both already locked).
+getrandom = "0.3"
+sha2 = "0.10"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

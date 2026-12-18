@@ -1,0 +1,18 @@
+:host { display: inline-block; }
+:host([hidden]) { display: none; }
+.wrap { position: relative; display: inline-block; }
+.tip {
+  position: absolute;
+  inset-block-end: calc(100% + var(--li-space-2));
+  inset-inline-start: 50%;
+  z-index: 150;
+  transform: translateX(-50%);
+  padding: var(--li-space-1) var(--li-space-2);
+  border-radius: var(--li-radius-sm);
+  background: var(--li-text);
+  color: var(--li-bg);
+  font-size: var(--li-text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tip[hidden] { display: none; }

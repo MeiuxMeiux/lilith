@@ -1,0 +1,337 @@
+{
+  "type": "object",
+  "properties": {
+    "tz": {
+      "type": "string",
+      "title": "Owner time zone (IANA, e.g. Europe/Lisbon)",
+      "minLength": 1,
+      "maxLength": 64,
+      "default": "UTC"
+    },
+    "slot_minutes": {
+      "type": "integer",
+      "title": "Slot length (minutes)",
+      "minimum": 15,
+      "maximum": 480,
+      "default": 60
+    },
+    "lead_hours": {
+      "type": "integer",
+      "title": "Lead time (hours before a slot)",
+      "minimum": 0,
+      "maximum": 2160,
+      "default": 24
+    },
+    "max_per_day": {
+      "type": "integer",
+      "title": "Bookings per local day",
+      "minimum": 1,
+      "maximum": 48,
+      "default": 4
+    },
+    "blocked": {
+      "type": "string",
+      "title": "Blocked dates (YYYY-MM-DD, comma separated)",
+      "maxLength": 4000,
+      "default": ""
+    },
+    "hours": {
+      "type": "object",
+      "title": "Working hours (owner time zone)",
+      "properties": {
+        "mon_open": {
+          "type": "string",
+          "title": "Mon opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "09:00"
+        },
+        "mon_close": {
+          "type": "string",
+          "title": "Mon closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "17:00"
+        },
+        "tue_open": {
+          "type": "string",
+          "title": "Tue opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "09:00"
+        },
+        "tue_close": {
+          "type": "string",
+          "title": "Tue closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "17:00"
+        },
+        "wed_open": {
+          "type": "string",
+          "title": "Wed opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "09:00"
+        },
+        "wed_close": {
+          "type": "string",
+          "title": "Wed closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "17:00"
+        },
+        "thu_open": {
+          "type": "string",
+          "title": "Thu opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "09:00"
+        },
+        "thu_close": {
+          "type": "string",
+          "title": "Thu closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "17:00"
+        },
+        "fri_open": {
+          "type": "string",
+          "title": "Fri opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "09:00"
+        },
+        "fri_close": {
+          "type": "string",
+          "title": "Fri closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": "17:00"
+        },
+        "sat_open": {
+          "type": "string",
+          "title": "Sat opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": ""
+        },
+        "sat_close": {
+          "type": "string",
+          "title": "Sat closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": ""
+        },
+        "sun_open": {
+          "type": "string",
+          "title": "Sun opens (HH:MM, empty = closed)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": ""
+        },
+        "sun_close": {
+          "type": "string",
+          "title": "Sun closes (HH:MM)",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$|^$",
+          "default": ""
+        }
+      }
+    },
+    "requests": {
+      "type": "object",
+      "title": "Booking requests (request and confirm)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Take booking requests",
+          "default": false
+        },
+        "lead_hours": {
+          "type": "integer",
+          "title": "Lead time (hours before the start)",
+          "minimum": 0,
+          "maximum": 8760,
+          "default": 48
+        },
+        "horizon_months": {
+          "type": "integer",
+          "title": "Horizon (months ahead)",
+          "minimum": 1,
+          "maximum": 36,
+          "default": 12
+        },
+        "hold_days": {
+          "type": "integer",
+          "title": "Hold keeps the date for (days)",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 5
+        },
+        "max_open_per_email": {
+          "type": "integer",
+          "title": "Open requests per email",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 3
+        },
+        "per_email_hour": {
+          "type": "integer",
+          "title": "Requests per email per hour",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 3
+        },
+        "per_day": {
+          "type": "integer",
+          "title": "Bookings per day",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1
+        },
+        "buffer_minutes": {
+          "type": "integer",
+          "title": "Buffer before and after (minutes)",
+          "minimum": 0,
+          "maximum": 720,
+          "default": 0
+        },
+        "max_hours": {
+          "type": "integer",
+          "title": "Longest booking (hours)",
+          "minimum": 1,
+          "maximum": 24,
+          "default": 12
+        },
+        "days": {
+          "type": "string",
+          "title": "Days taken (mon,tue,... comma separated)",
+          "maxLength": 40,
+          "default": "mon,tue,wed,thu,fri,sat,sun"
+        },
+        "blackouts": {
+          "type": "string",
+          "title": "Blackouts (YYYY-MM-DD or YYYY-MM-DD..YYYY-MM-DD, comma separated)",
+          "maxLength": 4000,
+          "default": ""
+        },
+        "zones": {
+          "type": "string",
+          "title": "Venue time zones offered (IANA names, comma separated, e.g. America/Chicago,America/Denver)",
+          "maxLength": 2000,
+          "default": ""
+        },
+        "tour": {
+          "type": "string",
+          "title": "Tour stops (YYYY-MM-DD..YYYY-MM-DD=Zone, comma separated): the default venue zone on those dates",
+          "maxLength": 4000,
+          "default": ""
+        }
+      }
+    },
+    "booking": {
+      "type": "object",
+      "title": "Booking setup: where Booking > Setup starts before any switch",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "title": "Starting setup (empty = requests you confirm)",
+          "enum": [
+            "request-confirm",
+            "charter-hourly",
+            "appointment-slots",
+            "group-party",
+            "seat-runs",
+            "recurring-class",
+            "rental-days"
+          ]
+        },
+        "hold_minutes": {
+          "type": "integer",
+          "title": "Hold keeps the date for (minutes)",
+          "minimum": 1,
+          "maximum": 86400
+        },
+        "lead_hours": {
+          "type": "integer",
+          "title": "Lead time (hours before the start)",
+          "minimum": 0,
+          "maximum": 8760
+        },
+        "horizon_months": {
+          "type": "integer",
+          "title": "Horizon (months ahead)",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "max_per_day": {
+          "type": "integer",
+          "title": "Bookings per day",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "buffer_minutes": {
+          "type": "integer",
+          "title": "Buffer before and after (minutes)",
+          "minimum": 0,
+          "maximum": 720
+        }
+      }
+    },
+    "mail_words": {
+      "type": "object",
+      "title": "Mail words: what each booking action's mail starts from",
+      "properties": {
+        "accept_subject": {
+          "type": "string",
+          "title": "Accept mail subject (empty = the plain words)",
+          "maxLength": 300,
+          "default": ""
+        },
+        "accept_text": {
+          "type": "string",
+          "title": "Accept mail message; fill-ins {first} {date} {time} {zone} {hold_days} {venue}",
+          "maxLength": 4000,
+          "default": ""
+        },
+        "hold_subject": {
+          "type": "string",
+          "title": "Hold mail subject (empty = the plain words)",
+          "maxLength": 300,
+          "default": ""
+        },
+        "hold_text": {
+          "type": "string",
+          "title": "Hold mail message; fill-ins {first} {date} {time} {zone} {hold_days} {venue}",
+          "maxLength": 4000,
+          "default": ""
+        },
+        "decline_subject": {
+          "type": "string",
+          "title": "Decline mail subject (empty = the plain words)",
+          "maxLength": 300,
+          "default": ""
+        },
+        "decline_text": {
+          "type": "string",
+          "title": "Decline mail message; fill-ins {first} {date} {time} {zone} {hold_days} {venue}",
+          "maxLength": 4000,
+          "default": ""
+        },
+        "cancel_subject": {
+          "type": "string",
+          "title": "Cancel mail subject (empty = the plain words)",
+          "maxLength": 300,
+          "default": ""
+        },
+        "cancel_text": {
+          "type": "string",
+          "title": "Cancel mail message; fill-ins {first} {date} {time} {zone} {hold_days} {venue}",
+          "maxLength": 4000,
+          "default": ""
+        }
+      }
+    }
+  }
+}

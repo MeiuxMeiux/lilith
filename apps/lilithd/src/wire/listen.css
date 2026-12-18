@@ -1,0 +1,14 @@
+/* W6-06b Listen page: kit tokens only (no raw colours); the kit sheet brings the themed scrollbars. */
+html { background: var(--li-bg); }
+body { margin: 0; background: var(--li-bg); color: var(--li-text); font-family: var(--li-font-body); font-size: var(--li-text-sm); line-height: var(--li-leading-body); }
+.dl-top { background: var(--li-surface); border-bottom: 1px solid var(--li-border); padding: var(--li-space-3) var(--li-space-4); }
+.dl-top nav { display: flex; flex-wrap: wrap; gap: var(--li-space-4); max-width: 60rem; margin: 0 auto; }
+.dl-top a { color: var(--li-accent-text, var(--li-accent)); text-decoration: none; font-weight: 600; }
+.dl-top a[aria-current="page"] { color: var(--li-text); }
+.dl-top a:focus-visible { outline: 2px solid var(--li-accent); outline-offset: 2px; border-radius: var(--li-radius-sm); }
+.dl-main { box-sizing: border-box; max-width: 60rem; margin: 0 auto; padding: var(--li-space-4); }
+.dl-main h1 { font-family: var(--li-font-display); font-size: var(--li-text-xl); line-height: var(--li-leading-tight); margin: var(--li-space-2) 0; }
+.dl-note { color: var(--li-muted); margin: 0 0 var(--li-space-4); overflow-wrap: anywhere; }
+.dl-stage { aspect-ratio: 16 / 9; inline-size: 100%; border-radius: var(--li-radius-md); overflow: hidden; border: 1px solid var(--li-border); margin-bottom: var(--li-space-4); background: var(--li-surface); }
+.dl-stage li-viz { inline-size: 100%; block-size: 100%; }
+li-player { display: block; max-inline-size: 100%; }

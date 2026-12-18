@@ -1,0 +1,91 @@
+/* Member portal islands (DD-03 household, DD-05 waivers): li-hh-* and li-waiver-* only.
+   Every colour, radius and font comes from the active skin's --li-* custom properties;
+   scrollbars stay the global thin themed ones from site.css. Nothing native but text
+   inputs and the signature canvas; switches, chips and pickers are styled buttons. */
+.li-hh-section, .li-waiver-flow { display: grid; gap: 1rem; max-width: 44rem; margin: 2rem auto; min-width: 0; }
+.li-hh-section > h2, .li-hh-section > h3 { margin: 0; }
+.li-hh-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.li-hh-card { display: grid; gap: 0.75rem; align-content: start; min-width: 0; padding: 1rem; border: 1px solid var(--li-border); border-radius: 0.75rem; background: var(--li-surface); color: var(--li-on-surface); overflow-wrap: anywhere; }
+.li-hh-card h3 { margin: 0; }
+.li-hh-meta, .li-hh-help, .li-waiver-help, .li-waiver-note { margin: 0; font-size: 0.9rem; opacity: 0.85; }
+.li-hh-form, .li-hh-photo, .li-waiver-sign, .li-waiver-read, .li-waiver-attest { display: grid; gap: 0.75rem; min-width: 0; }
+.li-hh-field, .li-waiver-field { display: grid; gap: 0.25rem; min-width: 0; }
+.li-hh-label, .li-hh-field > label, .li-waiver-field > label { font-weight: 600; }
+.li-hh-input, .li-hh-notes, .li-waiver-field input, .li-waiver-initials {
+  box-sizing: border-box; width: 100%; min-width: 0; padding: 0.5rem 0.625rem; font: inherit; color: inherit;
+  background: var(--li-bg); border: 1px solid var(--li-border); border-radius: 0.5rem;
+}
+.li-waiver-initials { max-width: 6rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.li-hh-notes { resize: vertical; min-height: 5rem; max-height: 16rem; overflow: auto; }
+.li-hh-input[aria-invalid="true"], .li-waiver-field input[aria-invalid="true"] { border-color: var(--li-danger, var(--li-accent)); }
+.li-hh-why, .li-waiver-why { margin: 0; font-size: 0.9rem; color: var(--li-danger, var(--li-accent-text)); }
+.li-hh-status { margin: 0; min-height: 1.25rem; font-size: 0.9rem; }
+
+/* Buttons (all: unset keeps the skin in charge; focus ring always visible). */
+.li-hh-btn, .li-hh-chip, .li-hh-pick, .li-waiver-btn, .li-waiver-send {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: 0.375rem 0.875rem; border: 1px solid var(--li-border); border-radius: 999px; color: inherit; text-align: center;
+}
+.li-hh-btn, .li-waiver-send { justify-self: start; background: var(--li-accent); color: var(--li-on-accent, var(--li-bg)); border-color: transparent; font-weight: 600; }
+.li-hh-btn.li-hh-quiet { background: transparent; color: inherit; border-color: var(--li-border); font-weight: 400; }
+.li-waiver-send[disabled] { cursor: not-allowed; opacity: 0.5; }
+.li-hh-chip[aria-pressed="true"] { background: var(--li-accent); color: var(--li-on-accent, var(--li-bg)); border-color: transparent; }
+.li-hh-btn:focus-visible, .li-hh-chip:focus-visible, .li-hh-pick:focus-visible, .li-hh-switch:focus-visible, .li-hh-drop:focus-visible,
+.li-hh-input:focus-visible, .li-hh-notes:focus-visible, .li-hh-options:focus-visible, .li-hh-code:focus-visible,
+.li-waiver-btn:focus-visible, .li-waiver-send:focus-visible, .li-waiver-switch:focus-visible, .li-waiver-text:focus-visible,
+.li-waiver-field input:focus-visible, .li-waiver-sign:focus-visible, .li-waiver-fin:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.li-hh-chips, .li-waiver-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Flags and lists. */
+.li-hh-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.li-hh-tag { padding: 0.125rem 0.625rem; border-radius: 999px; font-size: 0.85rem; background: var(--li-bg); border: 1px solid var(--li-border); }
+.li-hh-tag.li-hh-alert { background: var(--li-danger, var(--li-accent)); color: var(--li-on-accent, var(--li-bg)); border-color: transparent; font-weight: 600; }
+.li-hh-list, .li-waiver-done { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.li-hh-list > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--li-border); border-radius: 0.5rem; min-width: 0; }
+.li-hh-who { flex: 1 1 10rem; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.li-hh-phone { font-variant-numeric: tabular-nums; }
+.li-waiver-done > li { padding: 0.5rem 0.75rem; border-radius: 0.5rem; background: var(--li-surface); color: var(--li-on-surface); }
+
+/* Switch (role=switch button). */
+.li-hh-switch-row, .li-waiver-switch-row { display: flex; align-items: center; gap: 0.625rem; }
+.li-hh-switch, .li-waiver-switch {
+  all: unset; box-sizing: border-box; cursor: pointer; flex: none; position: relative; width: 2.75rem; height: 1.5rem;
+  border-radius: 999px; background: var(--li-bg); border: 1px solid var(--li-border);
+}
+.li-hh-thumb, .li-waiver-thumb { position: absolute; top: 0.125rem; left: 0.125rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--li-text); transition: transform 0.15s ease; }
+.li-hh-switch[aria-checked="true"], .li-waiver-switch[aria-checked="true"] { background: var(--li-accent); border-color: transparent; }
+.li-hh-switch[aria-checked="true"] .li-hh-thumb, .li-waiver-switch[aria-checked="true"] .li-waiver-thumb { transform: translateX(1.25rem); background: var(--li-on-accent, var(--li-bg)); }
+@media (prefers-reduced-motion: reduce) { .li-hh-thumb, .li-waiver-thumb { transition: none; } }
+
+/* Birth-year listbox popup. */
+.li-hh-listbox { position: relative; }
+.li-hh-pick { justify-self: start; min-width: 8rem; justify-content: space-between; }
+.li-hh-pick::after { content: ""; margin-left: 0.5rem; border: 0.3rem solid transparent; border-top-color: currentColor; transform: translateY(0.15rem); }
+.li-hh-options {
+  position: absolute; z-index: 20; top: 100%; left: 0; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none;
+  min-width: 8rem; max-height: 14rem; overflow: auto; overscroll-behavior: contain;
+  background: var(--li-surface); color: var(--li-on-surface); border: 1px solid var(--li-border); border-radius: 0.5rem;
+}
+.li-hh-options > li { padding: 0.375rem 0.625rem; border-radius: 0.375rem; cursor: pointer; }
+.li-hh-options > li.li-hh-active { background: var(--li-bg); outline: 1px solid var(--li-accent); }
+.li-hh-options > li[aria-selected="true"] { font-weight: 600; }
+
+/* Photo drop zone and the once-shown pickup code. */
+.li-hh-drop { box-sizing: border-box; display: grid; place-items: center; min-height: 4.5rem; padding: 0.75rem; text-align: center; cursor: pointer; border: 2px dashed var(--li-border); border-radius: 0.75rem; overflow-wrap: anywhere; }
+.li-hh-drop.li-hh-over { border-color: var(--li-accent); background: var(--li-surface); }
+.li-hh-code { display: grid; gap: 0.5rem; padding: 1rem; border: 2px solid var(--li-accent); border-radius: 0.75rem; }
+.li-hh-code-value { margin: 0; font-family: var(--li-font-mono, monospace); font-size: 1.5rem; letter-spacing: 0.2em; overflow-wrap: anywhere; }
+
+/* Waiver: scroll-to-end reader, signature pad. */
+.li-waiver-text { box-sizing: border-box; max-height: 22rem; overflow: auto; overscroll-behavior: contain; padding: 1rem; border: 1px solid var(--li-border); border-radius: 0.75rem; background: var(--li-surface); color: var(--li-on-surface); overflow-wrap: anywhere; }
+.li-waiver-padbox { display: grid; gap: 0.5rem; min-width: 0; }
+.li-waiver-pad { box-sizing: border-box; display: block; width: 100%; max-width: 37.5rem; height: auto; aspect-ratio: 3 / 1; touch-action: none; background: var(--li-bg); border: 1px solid var(--li-border); border-radius: 0.5rem; cursor: crosshair; }
+.li-waiver-fin { margin: 0; padding: 1rem; border-radius: 0.75rem; background: var(--li-surface); color: var(--li-on-surface); font-weight: 600; }
+
+/* Portal home (REL-18): what this member can open, as link cards; long words wrap. */
+.li-portal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.li-portal-list > li { min-width: 0; }
+.li-portal-card { box-sizing: border-box; display: grid; gap: 0.25rem; height: 100%; padding: 1rem; border: 1px solid var(--li-border); border-radius: 0.75rem; background: var(--li-surface); color: var(--li-on-surface); text-decoration: none; overflow-wrap: anywhere; }
+.li-portal-card:hover, .li-portal-card:focus-visible { border-color: var(--li-accent); }
+.li-portal-label { font-weight: 600; }
+.li-portal-blurb, .li-portal-note { margin: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,18 @@
+# Sample manifest for the fictional product "Nocturne": a guestbook plugin.
+id = "nocturne-guestbook"
+name = "Nocturne Guestbook"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "jobs", "events", "mail:send"]
+secrets = ["mail.server_token"]
+settings = "settings.schema.json"
+budget = { unit = "usd", default_cap = 0 }
+
+[egress]
+"mail:send" = ["mail.nocturne.example"]
+
+[extra]
+accent = "moonlight"
+tags = ["guestbook", "community"]

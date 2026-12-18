@@ -1,0 +1,14 @@
+# Bael organ: the runtime guardian config for {{title}}. Heavy jobs run under Bael so an
+# unattended build cannot cook the machine. Read by `bael`; inert when Bael is absent.
+# Every cap below is required (lilith guardrails W8-04); raise one only on purpose.
+[guard]
+heavy = ["build", "test", "release"]
+nice = 10
+# worker cap and memory limit per heavy job (renders took a box down, 09-25/27)
+jobs = 4
+mem_limit_mb = 8192
+# scratch space one hive or job may hold before Bael refuses more
+scratch_budget_gb = 20
+# free space on the host disk (Windows C: under WSL): warn, then refuse new heavy jobs
+disk_warn_gb = 60
+disk_floor_gb = 45

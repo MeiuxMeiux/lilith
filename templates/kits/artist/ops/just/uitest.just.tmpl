@@ -1,0 +1,13 @@
+# UI test rig (every site): browser matrix + Lighthouse budgets on a seeded throwaway instance
+# (scripts/uitest/fixture.sh: a temp data dir on a free loopback port, never ./data).
+# Needs `cargo build -p {{name}}-server` and the cached Playwright browsers
+# (`npx playwright-core install chromium firefox webkit` in scripts/uitest, under prlimit --core=1).
+
+# engines x 390/1440 x light/dark x flavors x pages, probed (scripts/uitest/matrix.mjs; `--engine chromium`)
+ui-sweep *args:
+    test -d scripts/uitest/node_modules || npm ci --prefer-offline --no-audit --no-fund --prefix scripts/uitest
+    prlimit --core=1 scripts/uitest/fixture.sh node scripts/uitest/matrix.mjs {{args}}
+
+# mobile Lighthouse budgets on Home (+ Mixes, Book where present) (scripts/lighthouse/budget.json; `plant` must fail)
+lighthouse *args: # guarded by prlimit (the body)
+    prlimit --core=1 scripts/lighthouse/run.sh {{args}}

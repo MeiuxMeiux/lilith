@@ -1,0 +1,29 @@
+# Calendar: one CalendarProvider trait, ICS providers first. ics-out is a private,
+# tokened feed of booked entries any calendar app subscribes to; ics-in reads the owner's
+# secret ICS address (sealed by the host vault) into busy blocks: start and end only,
+# never titles or attendees. Own tables only (calendar_), additive, disabled = inert.
+id = "calendar"
+name = "Calendar"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+# The import URL is sealed (purpose `import`); the host syncs it on the minute tick
+# (job `calendar.sync`, due every 10 minutes) through lilith-egress `calendar:import`.
+capabilities = ["store:own", "http:routes", "seal:import", "jobs", "calendar:google"]
+# DS-16 google: secrets by vault name only (the host swaps them in at the wire); the
+# database keeps the refresh token's NAME. Scopes: calendar.freebusy + calendar.events.
+secrets = ["google_calendar_client_secret", "google_calendar_refresh_token", "google_calendar_access_token"]
+
+# Every google call goes through lilith-egress under this capability (fixtures in tests).
+[egress]
+"calendar:google" = ["oauth2.googleapis.com", "www.googleapis.com"]
+
+# Rotate the feed token and set the import address (admin routes follow; API now).
+[[permissions]]
+id = "calendar.manage"
+default_roles = ["admin"]
+
+# BETA-PL-05: the feed answers anonymously; the token in the file name is the key.
+[routes]
+public = ["GET /ping", "GET /feed/{file}"]

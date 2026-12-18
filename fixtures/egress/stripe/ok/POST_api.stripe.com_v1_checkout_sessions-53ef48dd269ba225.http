@@ -1,0 +1,14 @@
+status 200
+content-type: application/json
+request-id: req_nocturne_0001
+
+{
+  "id": "cs_test_nocturne_0001",
+  "object": "checkout.session",
+  "livemode": false,
+  "mode": "payment",
+  "amount_total": 4500,
+  "currency": "usd",
+  "payment_status": "unpaid",
+  "url": "https://checkout.stripe.com/c/pay/cs_test_nocturne_0001"
+}

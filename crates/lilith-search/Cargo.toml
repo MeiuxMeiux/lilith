@@ -1,0 +1,16 @@
+[package]
+name = "lilith-search"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# W4-10: kept light (store + serde) so plugins and lilithd can all depend on it.
+[dependencies]
+lilith-store = { path = "../lilith-store" }
+serde = { version = "1", features = ["derive"] }
+

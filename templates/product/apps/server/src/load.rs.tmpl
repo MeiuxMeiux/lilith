@@ -1,0 +1,109 @@
+//! `{{name}}-server seed [--update]`: enable lilith.toml's plugins; seed each other plugin from
+//! `site/settings/<id>/*.toml` when that folder exists; with content, seed its settings from
+//! every `site/settings/*.toml` (sorted; lilithd merges, schema-checks and saves a revision
+//! only when none is saved yet, or with `--update` over a seeded one: a panel edit is never
+//! overwritten), wear lilith.toml's `skin` as the Appearance default (once: never over a
+//! saved choice), then import `site/pages` (lilith_plugin_content::portable).
+
+use std::path::Path;
+
+use lilithd::settings::seed::{line, merge, seed as save, SEED_BY};
+use lilithd::skin::settings::{Base, SkinSettings, KEY};
+use serde_json::Value;
+
+fn now_ms() -> i64 {
+    let t = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    t.map_or(0, |d| d.as_millis() as i64)
+}
+/// Enable the plugins, seed settings and the skin; with content, import `site` through a NEW
+/// folder under data/tmp (kept): new pages added; changed ones are named conflicts, or with
+/// `update` a NEW revision (append-only) unless edited since import.
+pub fn run(b: &lilithd::Booted, site: &Path, update: bool) -> Result<String, String> {
+    let (plugins, cfg) = (&b.state.plugins, &b.loaded.config);
+    for id in &cfg.plugins {
+        if !plugins.is_enabled(id).map_err(|e| e.to_string())? {
+            let enable = plugins.enable(id);
+            enable.map_err(|e| format!("enable {id}: {e}"))?;
+        }
+    }
+    let mut set = String::new();
+    for id in cfg.plugins.iter().filter(|p| *p != "content") {
+        let dir = site.join("settings").join(id);
+        if dir.is_dir() {
+            set.push_str(&settings(b, id, &dir, update)?);
+            set.push('\n');
+        }
+    }
+    set.push_str(&skin(b)?);
+    if !cfg.plugins.iter().any(|p| p == "content") {
+        return Ok(format!(
+            "{set}\nplugins enabled; no content plugin, no site import"
+        ));
+    }
+    set.push('\n');
+    set.push_str(&settings(b, "content", &site.join("settings"), update)?);
+    let root = b.loaded.data.root();
+    let folder = root.join(format!("tmp/site-import-{}", now_ms()));
+    let clock: lilith_plugin_content::Clock = std::sync::Arc::new(now_ms);
+    let port = lilith_plugin_content::Portable::new(b.state.store.clone(), clock, <_>::default());
+    let pages = lilith_plugin_content::portable::seed_site(&port, site, &folder, update)?;
+    Ok(format!("{set}\n{pages}"))
+}
+/// Read the TOML parts in `dir` (none = nothing to seed) and seed plugin `id` from them.
+fn settings(b: &lilithd::Booted, id: &str, dir: &Path, update: bool) -> Result<String, String> {
+    let parts = parts(dir)?;
+    if parts.is_empty() {
+        return Ok(format!("settings {id}: no files in {}", dir.display()));
+    }
+    let input = merge(&parts)?;
+    save(&b.state, id, &input, update).map(|s| line(id, &s))
+}
+/// lilith.toml's `skin` as the admin Appearance default, as a NEW revision written only when
+/// none is saved yet (the owner's pick in the panel always wins). Product packs in site/skins/
+/// (an artist-* pack `lilith new` copied, DS-83) are installed first, so they count as known.
+fn skin(b: &lilithd::Booted) -> Result<String, String> {
+    let id = b.loaded.config.skin.clone();
+    lilithd::skin::boot(b.loaded.data.root(), &id)?;
+    if !lilithd::skin::known(&id) {
+        return Ok(format!(
+            "skin {id}: no such pack; Appearance keeps its default"
+        ));
+    }
+    let s = SkinSettings {
+        default: Base::Pack(id.clone()),
+        ..SkinSettings::default()
+    };
+    let json = serde_json::to_string(&s).map_err(|e| e.to_string())?;
+    let q = "INSERT INTO plugin_settings_revs (plugin, rev, json, saved_ms, saved_by)
+             VALUES (?1, 1, ?2, ?3, ?4)";
+    let last = "SELECT COALESCE(MAX(rev), 0) FROM plugin_settings_revs WHERE plugin = ?1";
+    let done = b
+        .state
+        .store
+        .write(|c| match c.one::<(i64,)>(last, [KEY])? {
+            (0,) => c.execute(q, (KEY, &json, now_ms(), SEED_BY)).map(|_| true),
+            _ => Ok(false),
+        });
+    match done.map_err(|e| format!("skin settings: {e}"))? {
+        true => Ok(format!("skin {id}: Appearance default saved")),
+        false => Ok(format!(
+            "skin {id}: Appearance already chosen; not overwritten"
+        )),
+    }
+}
+/// Every `*.toml` in `dir`, sorted by name, parsed into JSON objects.
+fn parts(dir: &Path) -> Result<Vec<Value>, String> {
+    let Ok(read) = std::fs::read_dir(dir) else {
+        return Ok(Vec::new());
+    };
+    let mut files: Vec<_> = read
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "toml"))
+        .collect();
+    files.sort();
+    let one = |p: &std::path::PathBuf| {
+        let text = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        toml::from_str::<Value>(&text).map_err(|e| format!("{}: {e}", p.display()))
+    };
+    files.iter().map(one).collect()
+}

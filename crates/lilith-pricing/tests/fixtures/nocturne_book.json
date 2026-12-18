@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "items": [
+    { "sku": "NOC-APP", "name": "Nocturne desktop licence", "unit_cents": 4900, "category": "software" },
+    { "sku": "NOC-SYNC", "name": "Nocturne sync add-on", "unit_cents": 1500, "category": "software" },
+    { "sku": "NOC-SETUP", "name": "Nocturne guided setup (hour)", "unit_cents": 8000, "min_qty": 1, "category": "labour" },
+    { "sku": "NOC-THEME", "name": "Nocturne theme pack", "unit_cents": 900, "category": "content" },
+    { "sku": "NOC-SEAT", "name": "Nocturne extra seat", "unit_cents": 1200, "min_qty": 3, "category": "software" }
+  ],
+  "knobs": {
+    "NOC-APP": [ { "id": "seats5", "delta_cents": 2000 }, { "id": "priority", "delta_cents": 1000 } ],
+    "NOC-SETUP": [ { "id": "weekend", "delta_cents": 2500 } ]
+  },
+  "combos": [
+    { "id": "bundle-core", "skus": ["NOC-APP", "NOC-SYNC"], "off_bps": 1500 },
+    { "id": "bundle-starter", "skus": ["NOC-APP", "NOC-SETUP"], "off_bps": 1000 },
+    { "id": "theme-sync", "skus": ["NOC-SYNC", "NOC-THEME"], "off_bps": 2000 }
+  ]
+}

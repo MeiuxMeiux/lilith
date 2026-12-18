@@ -1,0 +1,55 @@
+:host { display: block; min-block-size: 100vh; color: var(--li-text); background: var(--li-bg); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.shell {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'top top' 'side main';
+  min-block-size: 100vh;
+}
+.top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap; /* BETA-UI-02: narrow widths wrap header controls instead of widening the page */
+  align-items: center;
+  gap: var(--li-space-2);
+  padding: var(--li-space-2) var(--li-space-4);
+  border-block-end: 1px solid var(--li-border);
+  background: var(--li-art-header, none) center / cover no-repeat, var(--li-surface); /* DD-42: a pack's [art] header */
+}
+.product { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.side { grid-area: side; border-inline-end: 1px solid var(--li-border); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+.side[hidden] { display: none; }
+.main { grid-area: main; min-inline-size: 0; padding: var(--li-space-6); }
+.alert { margin: 0; color: var(--li-danger); }
+.alert:empty { display: none; }
+.alert:not(:empty) { margin-block-end: var(--li-space-4); }
+.state { background: var(--li-art-empty, none) right var(--li-space-4) bottom var(--li-space-4) / auto min(60%, 7rem) no-repeat; display: grid; justify-items: start; gap: var(--li-space-3); padding: var(--li-space-6); border: 1px dashed var(--li-border); border-radius: var(--li-radius-lg); }
+.state h1 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-xl); }
+.state p { margin: 0; color: var(--li-muted); }
+.shell[data-rail] { grid-template-columns: 4rem minmax(0, 1fr); }
+.side { transition: inline-size var(--li-motion-base) var(--li-ease-out); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: var(--li-space-1); margin: 0 0 var(--li-space-3); padding: 0; list-style: none; color: var(--li-muted); font-size: var(--li-text-sm); }
+.crumbs li + li::before { content: '/'; margin-inline-end: var(--li-space-1); }
+.crumbs li[aria-current='page'] { color: var(--li-text); }
+@media (prefers-reduced-motion: reduce) { .side { transition: none; } }
+kbd { font-family: var(--li-font-mono); font-size: var(--li-text-xs); color: var(--li-muted); }
+/* 360 px and up: one column, nav behind the Menu button (keep px in sync with NARROW). */
+@media (max-width: 640px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: 'top' 'side' 'main'; }
+  .side { border-inline-end: 0; border-block-end: 1px solid var(--li-border); }
+  .main { padding: var(--li-space-3); }
+  .top kbd { display: none; }
+  .top { flex-wrap: nowrap; gap: var(--li-space-1); padding-inline: var(--li-space-3); }
+  .product { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; font-size: var(--li-text-base); line-height: 1.2; }
+  .ico::part(button) { min-inline-size: 2.75rem; min-block-size: 2.75rem; padding-inline: var(--li-space-2); }
+  .ico .txt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* DD-42: header buttons carry a stroke glyph; at <= 640 px only the glyph shows and spaces + Feedback sit atop the drawer. */
+.glyph { flex: none; inline-size: 1.125rem; block-size: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.ico:hover .glyph { filter: drop-shadow(0 0 0.25rem var(--li-accent)); }
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--li-space-2); padding: var(--li-space-3); border-block-end: 1px solid var(--li-border); }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) { .ico:hover .glyph { filter: none; } }
+.side::-webkit-scrollbar { width: 0.5rem; height: 0.5rem; }
+.side::-webkit-scrollbar-track { background: var(--li-scrollbar-track); }
+.side::-webkit-scrollbar-thumb { border: 2px solid var(--li-scrollbar-track); border-radius: var(--li-radius-pill); background: var(--li-scrollbar-thumb); }

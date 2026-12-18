@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "product": "Lilith",
+  "title": "Lilith",
+  "colours": { "host_bg": "#222633" },
+  "icons": [
+    "icons/icon-32.png",
+    "icons/icon-128.png",
+    "icons/icon-256.png"
+  ],
+  "ico": "icon.ico",
+  "about": {
+    "short_description": "Lilith",
+    "category": "Utility"
+  },
+  "nsis": { "installer_icon": null, "header_image": null, "sidebar_image": null }
+}

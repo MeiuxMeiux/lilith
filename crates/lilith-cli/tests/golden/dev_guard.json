@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "guard",
+    "instruction": "pick another --dir; dev never runs on production data",
+    "message": "<tmp> holds .lilith-production: it is a production data dir"
+  },
+  "ok": false,
+  "schema": "lilith.cli/dev@1"
+}

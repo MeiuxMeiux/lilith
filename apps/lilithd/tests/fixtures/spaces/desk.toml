@@ -1,0 +1,45 @@
+id = "nocturne-desk"
+name = "Nocturne desk"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_desk.view"
+default_roles = ["editor", "admin"]
+
+[[permissions]]
+id = "nocturne_desk.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "desk"
+label = "Desk"
+order = 10
+landing = "drafts"
+home_for = ["editor"]
+
+[[nav]]
+id = "drafts"
+label = "Drafts"
+perm = "nocturne_desk.view"
+
+[[nav]]
+id = "posts"
+label = "My posts"
+perm = "nocturne_desk.view"
+
+[[nav]]
+id = "calendar"
+label = "Calendar"
+perm = "nocturne_desk.view"
+
+[[nav]]
+id = "assets"
+label = "Assets"
+perm = "nocturne_desk.view"
+
+[[nav]]
+id = "desk-prefs"
+label = "Desk prefs"
+perm = "nocturne_desk.manage"

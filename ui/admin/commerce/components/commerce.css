@@ -1,0 +1,29 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+h3 { margin: 0; font-size: var(--li-text-md); }
+p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.mono { font-family: var(--li-font-mono); }
+.rows { display: grid; gap: var(--li-space-3); margin: 0; padding: 0; list-style: none; }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+.head, .card .note { overflow-wrap: anywhere; }
+.head { display: flex; flex-wrap: wrap; gap: var(--li-space-2); align-items: baseline; }
+.state { padding-inline: var(--li-space-2); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); font-size: var(--li-text-sm); }
+.state[data-state='refund_pending'] { border-color: var(--li-danger); color: var(--li-danger); }
+.lines { display: grid; gap: var(--li-space-1); margin: 0; padding: 0; list-style: none; font-size: var(--li-text-sm); }
+.lines li, p.lines { display: flex; justify-content: space-between; gap: var(--li-space-3); overflow-wrap: anywhere; }
+.events { margin: 0; padding-inline-start: var(--li-space-4); }
+.tile { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.confirm { padding: var(--li-space-2); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); background: var(--li-bg); }
+.scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+.days { inline-size: 100%; border-collapse: collapse; font-size: var(--li-text-sm); font-variant-numeric: tabular-nums; }
+.days th, .days td { padding: var(--li-space-1) var(--li-space-2); border-block-end: 1px solid var(--li-border); text-align: end; }
+.days th:first-child { text-align: start; }
+@media (max-width: 30rem) {
+  .lines li, p.lines { flex-direction: column; gap: 0; }
+}

@@ -1,0 +1,11 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+name = "Ivory-serif"
+id = "ivory-serif"
+default_variant = "light"
+motion = "subtle"
+background = "soft-wash"
+
+[fonts]
+display = "Playfair Display"
+body = "Lora"
+mono = "JetBrains Mono"

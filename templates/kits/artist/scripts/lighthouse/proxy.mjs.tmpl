@@ -1,0 +1,32 @@
+// a loopback pass-through in front of the fixture that drops ONE header. Lighthouse 13.6
+// aborts the main document (FAILED_DOCUMENT_REQUEST, net::ERR_ABORTED) when the performance
+// category runs against ANY Referrer-Policy header (no-referrer, same-origin, even the default
+// strict-origin-when-cross-origin); without the header it scores; other categories and the
+// browser itself are fine (bisected under Lighthouse 13.6). The policy is not scored by
+// Lighthouse. Every other header and byte passes through untouched; each run prints the drop.
+// `skin(v)` also appends `li_skin=<v>.-` to request cookies (Lighthouse resets storage, so
+// a browser cookie would not survive); '-' or '' sends none (the configured default flavor).
+import http from 'node:http';
+
+export const DROP = 'referrer-policy';
+
+/** Listen on a free 127.0.0.1 port in front of `upstream`; resolves { base, close, skin }. */
+export async function front(upstream) {
+  const up = new URL(upstream);
+  let flavor = '';
+  const srv = http.createServer((q, s) => {
+    const headers = { ...q.headers };
+    if (flavor) headers.cookie = [headers.cookie, `li_skin=${flavor}.-`].filter(Boolean).join('; ');
+    const r = http.request({ host: up.hostname, port: up.port, path: q.url, method: q.method, headers },
+      (u) => {
+        const h = { ...u.headers };
+        delete h[DROP];
+        s.writeHead(u.statusCode, h); u.pipe(s);
+      });
+    r.on('error', () => { if (!s.headersSent) s.writeHead(502); s.end(); });
+    q.pipe(r);
+  }).listen(0, '127.0.0.1');
+  await new Promise((ok) => srv.on('listening', ok));
+  return { base: `http://127.0.0.1:${srv.address().port}`, close: () => srv.close(),
+    skin: (v) => { flavor = v === '-' ? '' : v; } };
+}

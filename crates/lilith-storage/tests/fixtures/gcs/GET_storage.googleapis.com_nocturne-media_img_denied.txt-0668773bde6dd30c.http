@@ -1,0 +1,5 @@
+status 403
+content-type: application/xml; charset=UTF-8
+
+<?xml version='1.0' encoding='UTF-8'?>
+<Error><Code>SignatureDoesNotMatch</Code><Message>The request signature we calculated does not match the signature you provided. Check your Google secret key and signing method.</Message></Error>

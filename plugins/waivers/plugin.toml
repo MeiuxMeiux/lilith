@@ -1,0 +1,26 @@
+# Waivers (DD-04): versioned documents (insert-only), an e-signature per (version,
+# dependent, signer), expiry by days or season end, attestations with staff verify, a
+# hash-chained evidence trail and a PDF of each signed copy (stored once). Dependent ids
+# are opaque strings. Own tables (waivers_), additive, disabled = inert, never deletes.
+id = "waivers"
+name = "Waivers"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# Publish documents and versions, read the chain, open any signed copy.
+[[permissions]]
+id = "waivers.manage"
+default_roles = ["admin"]
+
+# Staff: verify a member's attestation (e.g. a membership id seen at check-in).
+[[permissions]]
+id = "waivers.verify"
+default_roles = ["admin", "support"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+# The current text of a document is public (read before sign-in).
+[routes]
+public = ["GET /ping", "GET /api/docs/{slug}"]

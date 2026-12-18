@@ -1,0 +1,12 @@
+# Channels: chat platforms behind one adapter contract. Replies degrade to what a platform
+# can show (buttons -> numbered list, pictures -> links, markup stripped, long text split).
+# Every message goes out through the outbox; nothing else may call an adapter's transmit.
+id = "channels"
+name = "Channels"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+# Recipient and body are sealed by the host vault (purpose `outbox`); the host drains the
+# outbox on the minute tick (job `channels.send`).
+capabilities = ["store:own", "seal:outbox", "jobs"]

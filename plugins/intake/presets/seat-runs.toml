@@ -1,0 +1,18 @@
+# Fixed trips or sessions with a seat count; full runs take a waitlist.
+id = "seat-runs"
+mode = "seats"
+title = "Seats on scheduled runs"
+sentence = "You publish runs of {capacity} seats; people book a seat and join a waitlist when it is full."
+alternatives = [
+  { preset = "charter-hourly", why = "Rent out the whole thing by the hour instead of by the seat" },
+  { preset = "group-party", why = "Take one booking for a whole party" },
+  { preset = "request-confirm", why = "Take requests and confirm each one yourself" },
+]
+[rules]
+capacity = 10
+waitlist = true
+hold_minutes = 15
+lead_hours = 48
+horizon_months = 6
+undo_minutes = 10
+remind_hours = [24, 2]

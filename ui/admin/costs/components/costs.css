@@ -1,0 +1,43 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.lede, .big, .note, .err, .label, .meter-h { margin: 0; }
+.lede { font-size: var(--li-text-md); }
+.meter-h { font-size: var(--li-text-sm); font-weight: 600; color: var(--li-on-surface); }
+.big { font-family: var(--li-font-mono); font-size: var(--li-text-xl); line-height: var(--li-leading-tight); }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty { display: none; }
+.label { font-size: var(--li-text-sm); font-weight: 600; }
+.link { color: var(--li-accent-text); }
+.link:focus-visible, .paste:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.meters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--li-space-3); margin: 0; padding: 0; list-style: none; }
+.meter { display: grid; gap: var(--li-space-1); align-content: start; padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.badge { justify-self: start; padding: 0 var(--li-space-2); border: 1px solid transparent; border-radius: var(--li-radius-pill); font-size: var(--li-text-xs); font-weight: 600; }
+.badge.ok { background: var(--li-ok); color: var(--li-on-ok); }
+.badge.notice { background: var(--li-accent); color: var(--li-on-accent); }
+.badge.warn { background: var(--li-surface); color: var(--li-danger); border-color: var(--li-danger); }
+.badge.over { background: var(--li-danger); color: var(--li-on-danger); }
+.paste { inline-size: 100%; box-sizing: border-box; padding: var(--li-space-2); font-family: var(--li-font-mono); font-size: var(--li-text-sm); color: var(--li-text); background: var(--li-bg); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); resize: vertical; }
+.paste[aria-invalid='true'] { border-color: var(--li-danger); }
+.chart { position: relative; display: grid; gap: var(--li-space-2); min-inline-size: 0; margin: 0; }
+.cap { font-size: var(--li-text-sm); color: var(--li-muted); }
+.bars { display: grid; gap: var(--li-space-2); }
+.bar-row { display: grid; grid-template-columns: minmax(0, 10rem) minmax(4rem, 1fr) auto; gap: var(--li-space-2); align-items: center; font-size: var(--li-text-xs); }
+.bar-label { overflow-wrap: anywhere; }
+.bar-text { font-family: var(--li-font-mono); }
+.bar { inline-size: 100%; block-size: var(--li-space-4); overflow: visible; }
+.track { fill: var(--li-border); }
+.fill.ok { fill: var(--li-ok); }
+.fill.notice { fill: var(--li-accent); }
+.fill.warn, .fill.over { fill: var(--li-danger); }
+.ahead { stroke: var(--li-text); stroke-width: 2; }
+.today { stroke: var(--li-muted); stroke-width: 1; stroke-dasharray: 2 2; }
+@media (max-width: 30rem) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+/* A table grows to its min-content whatever its size, so the clip lives on a wrapping block (UI-02-F1). */
+.sr { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; max-inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

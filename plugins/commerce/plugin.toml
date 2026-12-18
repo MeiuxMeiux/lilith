@@ -1,0 +1,80 @@
+# Commerce (W5-03a): catalog with variants (revision rows), stock ledger (receive,
+# reserve, commit, release, adjust) and the order state machine with sale snapshots.
+# W5-03c: routes under /p/commerce (shop, cart, checkout, own orders, staff writes).
+# Own tables only (commerce_*),
+# migrations additive, disabled means inert, disabling never deletes.
+id = "commerce"
+name = "Commerce"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+# Currency, flat shipping and line cap, read live by the host on every request.
+settings = "settings.schema.json"
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled. Owner holds "*".
+# Every staff write is audited in its own transaction; finance also needs step-up.
+[[permissions]]
+id = "commerce.catalog"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "commerce.fulfil"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "commerce.finance"
+default_roles = ["admin"]
+
+# Admin spaces (W5-04a): panels li-commerce-* (ui/admin/commerce); the server filters
+# the nav live per permission, the UI never re-filters.
+[[space]]
+id = "counter"
+label = "Counter"
+order = 40
+landing = "counter"
+
+[[space]]
+id = "fulfilment"
+label = "Fulfilment"
+order = 50
+
+[[space]]
+id = "finance"
+label = "Finance"
+order = 60
+
+[[nav]]
+id = "counter"
+label = "Orders"
+perm = "commerce.fulfil"
+space = "counter"
+keywords = ["orders", "today"]
+
+[[nav]]
+id = "catalog"
+label = "Catalog and stock"
+perm = "commerce.catalog"
+space = "counter"
+keywords = ["products", "variants", "stock"]
+
+[[nav]]
+id = "fulfilment"
+label = "Fulfilment queue"
+perm = "commerce.fulfil"
+space = "fulfilment"
+keywords = ["pick", "pack", "ship"]
+
+[[nav]]
+id = "finance"
+label = "Payments and refunds"
+perm = "commerce.finance"
+space = "finance"
+keywords = ["refund", "payments", "totals"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /catalog", "GET /cart", "POST /cart", "POST /cart/coupon", "GET /checkout/form", "POST /checkout"]
+anansi = ["POST /checkout", "POST /cart", "POST /cart/coupon"]

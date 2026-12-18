@@ -1,0 +1,9 @@
+# Nocturne Notes: scaffolded by `lilith plugin new nocturne-notes`. Hooks imply capabilities:
+# migrations need "store:own", routes need "http:routes". Secrets are vault names only.
+id = "nocturne-notes"
+name = "Nocturne Notes"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]

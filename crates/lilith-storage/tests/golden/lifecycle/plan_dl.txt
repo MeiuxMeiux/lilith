@@ -1,0 +1,5 @@
+lifecycle plan: nocturne-dl (dl)
++ add     multipart-abort: abort incomplete multipart uploads anywhere in the bucket after 1 day
++ add     tmp-expire: expire objects under tmp/ after 1 day
+! needs_human  installers-keep: keep the last 5 versions per channel plus every tagged stable is not an age rule; no rule is set and nothing is deleted until a keeper decides how pruning runs
+summary: 2 add, 0 change, 0 remove, 0 keep, 1 needs_human

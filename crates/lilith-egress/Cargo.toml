@@ -1,0 +1,38 @@
+[package]
+autotests = false
+name = "lilith-egress"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# rustls + ring + OS roots; no native-tls, no system proxy, no cookies, no http2.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots"] }
+tokio = { version = "1", features = ["net"] }
+thiserror = "2"
+url = "2"
+# same version lilith-vault uses (V2-07c secret headers).
+zeroize = "1.8"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+
+tempfile = "3"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+# Own binaries: each fills the process-wide in-flight cap, which would refuse the other tests.
+[[test]]
+name = "inflight_cap"
+path = "tests/inflight_cap.rs"
+
+[[test]]
+name = "deadline_cap"
+path = "tests/deadline_cap.rs"

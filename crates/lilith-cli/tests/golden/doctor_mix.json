@@ -1,0 +1,102 @@
+{
+  "data": {
+    "checks": [
+      {
+        "detail": "/nocturne/lilith.toml parsed",
+        "fix": null,
+        "id": "config",
+        "status": "pass"
+      },
+      {
+        "detail": "pinned 1.91.1, found \"rustc 1.90.0 (old 2025-09-01)\"",
+        "fix": "rustup toolchain install 1.91.1",
+        "id": "toolchain",
+        "status": "fail"
+      },
+      {
+        "detail": "cargo 1.0.0",
+        "fix": null,
+        "id": "tool.cargo",
+        "status": "pass"
+      },
+      {
+        "detail": "just not found on PATH",
+        "fix": "cargo install just --locked",
+        "id": "tool.just",
+        "status": "fail"
+      },
+      {
+        "detail": "pnpm 1.0.0",
+        "fix": null,
+        "id": "tool.pnpm",
+        "status": "pass"
+      },
+      {
+        "detail": "webkit2gtk-4.1 webkit2gtk-4.1-fake",
+        "fix": null,
+        "id": "libs.webkit2gtk",
+        "status": "pass"
+      },
+      {
+        "detail": "libsoup-3.0 not found by pkg-config",
+        "fix": "sudo apt install libsoup-3.0-dev (or your distro's equivalent)",
+        "id": "libs.libsoup",
+        "status": "fail"
+      },
+      {
+        "detail": "missing rustup targets: wasm32-unknown-unknown",
+        "fix": "rustup target add wasm32-unknown-unknown",
+        "id": "targets",
+        "status": "fail"
+      },
+      {
+        "detail": "5 GB free at /nocturne/data (< 10 GB)",
+        "fix": "free disk space (cargo clean in old trees, prune old backups by hand)",
+        "id": "disk.data",
+        "status": "warn"
+      },
+      {
+        "detail": "50 GB free at /nocturne/target",
+        "fix": null,
+        "id": "disk.target",
+        "status": "pass"
+      },
+      {
+        "detail": "40 GB free on Windows C: (warn < 60, refuse < 45)",
+        "fix": "start no builds; free space on C: (crash dumps, old targets); after big deletes the owner runs `sudo fstrim -v /` (sparse WSL disk)",
+        "id": "disk.host_c",
+        "status": "fail"
+      },
+      {
+        "detail": "caps read-only: art $0 (info: paid calls refused), mail $2.5, ci $0 (info: paid calls refused), bucket $0 (info: paid calls refused); only the owner raises caps in the GUI",
+        "fix": null,
+        "id": "budgets",
+        "status": "pass"
+      },
+      {
+        "detail": "/nocturne/data is 755, want 700",
+        "fix": "chmod 700 /nocturne/data",
+        "id": "perms.data_dir",
+        "status": "fail"
+      },
+      {
+        "detail": "vault.master is 600",
+        "fix": null,
+        "id": "perms.vault_master",
+        "status": "pass"
+      }
+    ],
+    "summary": {
+      "fail": 6,
+      "pass": 7,
+      "warn": 1
+    }
+  },
+  "error": {
+    "code": "guard",
+    "instruction": "run each fail's fix line, then lilith doctor again",
+    "message": "6 check(s) failed"
+  },
+  "ok": false,
+  "schema": "lilith.cli/doctor@3"
+}

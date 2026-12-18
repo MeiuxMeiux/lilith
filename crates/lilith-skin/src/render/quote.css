@@ -1,0 +1,19 @@
+/* quote_card (price card + hour slider): li-quote-* only, every colour, radius and font from the
+   active skin's --li-* properties. The slider is a div[role=slider] and two buttons: nothing native. */
+.li-quote { display: grid; gap: 0.75rem; box-sizing: border-box; max-width: 36rem; min-width: 0; margin: 2rem auto; padding: 1.25rem; border: 1px solid var(--li-border); border-radius: 0.75rem; background: var(--li-surface); color: var(--li-on-surface); overflow-wrap: anywhere; }
+.li-quote > * { margin: 0; min-width: 0; }
+.li-quote-rate { font-family: var(--li-font-display); font-size: 1.25rem; }
+.li-quote-rate strong { font-size: 2rem; color: var(--li-accent-text); }
+.li-quote-terms { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0; list-style: none; color: var(--li-muted); font-size: 0.9rem; }
+.li-quote-line { font-weight: 600; }
+.li-quote-note { color: var(--li-muted); font-size: 0.875rem; }
+.li-quote-slider { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; align-items: center; gap: 0.5rem; }
+.li-quote-step { box-sizing: border-box; width: 2.75rem; height: 2.75rem; padding: 0; font: inherit; font-size: 1.25rem; color: var(--li-on-accent); background: var(--li-accent); border: 1px solid var(--li-accent); border-radius: 999px; cursor: pointer; }
+.li-quote-step:disabled { opacity: 0.4; cursor: default; }
+.li-quote-track { position: relative; height: 2.75rem; margin: 0 1.375rem; touch-action: none; cursor: pointer; }
+.li-quote-track::before { content: ""; position: absolute; left: -1.375rem; right: -1.375rem; top: calc(50% - 0.25rem); height: 0.5rem; border-radius: 999px; background: var(--li-border); }
+.li-quote-fill { position: absolute; left: -1.375rem; top: calc(50% - 0.25rem); height: 0.5rem; width: calc(1.375rem + (100% * var(--li-quote-pos, 0))); border-radius: 999px; background: var(--li-accent); }
+.li-quote-thumb { position: absolute; top: 0; left: calc(100% * var(--li-quote-pos, 0) - 1.375rem); box-sizing: border-box; width: 2.75rem; height: 2.75rem; border: 3px solid var(--li-surface); border-radius: 999px; background: var(--li-accent); box-shadow: 0 0 0 1px var(--li-accent); }
+.li-quote-thumb:focus-visible, .li-quote-step:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .li-quote-thumb, .li-quote-fill { transition: left 0.12s ease-out, width 0.12s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .li-quote-thumb, .li-quote-fill { transition: none; } }

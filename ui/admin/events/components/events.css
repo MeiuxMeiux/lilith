@@ -1,0 +1,28 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; align-content: start; }
+.stack.tight { gap: var(--li-space-1); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); min-inline-size: 0; }
+.grow { flex: 1 1 12rem; min-inline-size: 0; }
+h2, h3 { margin: 0; font-family: var(--li-font-display); }
+h2 { font-size: var(--li-text-lg); }
+h3 { font-size: var(--li-text-md); }
+.note, .err, p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.chip { padding: 0 var(--li-space-2); font-size: var(--li-text-sm); color: var(--li-muted); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); }
+[data-chip="announced"] { color: var(--li-accent-text); border-color: var(--li-accent-text); }
+[data-chip="draft"] { border-style: dashed; }
+[data-chip="cancelled"] { text-decoration: line-through; }
+@media (prefers-reduced-motion: reduce) { * { transition: none; animation: none; } }
+.poster-img { display: block; inline-size: 100%; max-inline-size: 20rem; block-size: auto; border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); background: var(--li-surface); }
+.titles { margin: 0; padding-inline-start: var(--li-space-4); display: grid; gap: var(--li-space-1); max-block-size: 12rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); overflow-wrap: anywhere; }
+[data-skip] { color: var(--li-muted); }
+.dl { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--li-accent); font-size: var(--li-text-sm); text-underline-offset: 0.2em; }
+.dl:focus-visible { outline: 2px solid var(--li-focus, var(--li-accent)); outline-offset: 2px; border-radius: var(--li-radius-sm); }
+[data-taken] { color: var(--li-danger); }

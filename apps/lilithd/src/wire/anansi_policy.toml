@@ -1,0 +1,95 @@
+trusted_proxies = []
+[routes."/p/mail/lists/subscribe"]
+max_bytes = 4096
+honeypot = "website"
+pad_ms = 400
+rate.ip = { burst = 5, per_sec = 0.05 }
+rate.subnet = { burst = 20, per_sec = 0.2 }
+rate.global = { burst = 200, per_sec = 2.0 }
+[routes."/admin/api/auth/sign-up/begin"]
+max_bytes = 4096
+honeypot = "website"
+pad_ms = 400
+rate.ip = { burst = 5, per_sec = 0.05 }
+rate.subnet = { burst = 20, per_sec = 0.2 }
+rate.global = { burst = 200, per_sec = 2.0 }
+[routes."/admin/api/auth/sign-up/finish"]
+kind = "auth"
+max_bytes = 65536
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+[routes."/admin/api/auth/passphrase"]
+kind = "auth"
+max_bytes = 8192
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+rate.subnet = { burst = 120, per_sec = 0.5 }
+rate.global = { burst = 1200, per_sec = 10.0 }
+[routes."/admin/api/auth/recovery/begin"]
+kind = "auth"
+max_bytes = 4096
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+[routes."/admin/api/auth/recovery/finish"]
+kind = "auth"
+max_bytes = 65536
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+[routes."/admin/api/auth/link/begin"]
+kind = "auth"
+max_bytes = 4096
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+[routes."/admin/api/auth/link/finish"]
+kind = "auth"
+max_bytes = 65536
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.1 }
+# BETA-PL-06: the public plugin JSON POSTs no browser form posts (no time token, so no
+# PoW): size cap + rate only (`kind = "auth"`: an honest 413/429, never a fake success).
+# max_bytes = the handler's own cap, so a valid client is never refused here; rate.ip
+# sits above the plugin's kernel limiter (it answers a single client first), while the
+# subnet and global caps stop a spread-out burst the per-IP bucket never sees.
+[routes."/p/pricing/quote"]
+kind = "auth"
+max_bytes = 16384
+pad_ms = 0
+rate.ip = { burst = 30, per_sec = 0.5 }
+rate.subnet = { burst = 60, per_sec = 1.0 }
+rate.global = { burst = 600, per_sec = 10.0 }
+[routes."/p/commerce/cart"]
+kind = "auth"
+max_bytes = 8192
+pad_ms = 0
+rate.ip = { burst = 40, per_sec = 1.0 }
+rate.subnet = { burst = 80, per_sec = 2.0 }
+rate.global = { burst = 800, per_sec = 20.0 }
+[routes."/p/commerce/cart/coupon"]
+kind = "auth"
+max_bytes = 8192
+pad_ms = 0
+rate.ip = { burst = 40, per_sec = 1.0 }
+rate.subnet = { burst = 80, per_sec = 2.0 }
+rate.global = { burst = 800, per_sec = 20.0 }
+[routes."/p/telemetry/ingest"]
+kind = "auth"
+max_bytes = 32768
+pad_ms = 0
+rate.ip = { burst = 10, per_sec = 0.05 }
+rate.subnet = { burst = 40, per_sec = 0.5 }
+rate.global = { burst = 400, per_sec = 5.0 }
+[routes."/p/telemetry/forget"]
+kind = "auth"
+max_bytes = 1024
+pad_ms = 0
+rate.ip = { burst = 5, per_sec = 0.02 }
+rate.subnet = { burst = 20, per_sec = 0.2 }
+rate.global = { burst = 200, per_sec = 2.0 }
+# L1-05: an app trades a typed license key for a lease (about once a month per device).
+[routes."/p/licensing/lease"]
+kind = "auth"
+max_bytes = 1024
+pad_ms = 0
+rate.ip = { burst = 10, per_sec = 0.05 }
+rate.subnet = { burst = 40, per_sec = 0.5 }
+rate.global = { burst = 400, per_sec = 5.0 }

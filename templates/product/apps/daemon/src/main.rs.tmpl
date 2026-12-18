@@ -1,0 +1,32 @@
+//! {{title}} daemon: a long-running worker (systemd unit in ops/). No HTTP listener;
+//! add the server organ (`lilith add server`) when the product needs one.
+
+use std::time::Duration;
+
+/// One unit of work; returns how long to sleep before the next tick.
+fn tick(n: u64) -> Duration {
+    let _ = n;
+    Duration::from_secs(60)
+}
+
+fn main() {
+    let once = std::env::args().any(|a| a == "--once");
+    let mut n = 0u64;
+    loop {
+        let wait = tick(n);
+        n += 1;
+        if once {
+            println!("{{name}}-daemon: {n} tick(s)");
+            return;
+        }
+        std::thread::sleep(wait);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn tick_waits() {
+        assert!(super::tick(0).as_secs() > 0);
+    }
+}

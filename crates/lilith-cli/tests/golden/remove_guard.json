@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "guard",
+    "instruction": "fix the file by hand (or commit it); nothing was written",
+    "message": "lilith.toml is not valid toml: invalid table header\nexpected `.`, `]`"
+  },
+  "ok": false,
+  "schema": "lilith.cli/remove@1"
+}

@@ -1,0 +1,21 @@
+*, *::before, *::after { box-sizing: border-box; }
+:host { display: block; min-block-size: 100vh; color: var(--li-text); background: var(--li-bg); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.auth { background: var(--li-art-hero, none) center / cover no-repeat, var(--li-bg); display: grid; place-items: center; min-block-size: 100vh; padding: var(--li-space-4); } /* DD-42: a pack's [art] hero behind the sign-in / setup / invite card */
+.card { display: grid; gap: var(--li-space-3); inline-size: min(100%, 32rem); padding: var(--li-space-6); border: 1px solid var(--li-border); border-radius: var(--li-radius-lg); background: var(--li-surface); color: var(--li-on-surface); }
+h1 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-xl); }
+h1:focus { outline: none; }
+.note { margin: 0; color: var(--li-muted); font-size: var(--li-text-sm); }
+.note:empty { display: none; }
+.err { margin: 0; color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-end; gap: var(--li-space-2); }
+.row > li-input { flex: 1 1 12rem; min-inline-size: 0; }
+.secret { display: grid; gap: var(--li-space-2); padding: var(--li-space-3); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); background: var(--li-bg); }
+.codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--li-space-2); }
+.codes code { font-family: var(--li-font-mono); overflow-wrap: anywhere; }
+.grid { display: grid; gap: var(--li-space-3); }
+:host, .card, .codes { scrollbar-width: thin; scrollbar-color: var(--li-scrollbar-thumb) var(--li-scrollbar-track); }
+:host::-webkit-scrollbar, .card::-webkit-scrollbar, .codes::-webkit-scrollbar { width: 0.5rem; height: 0.5rem; }
+:host::-webkit-scrollbar-track, .card::-webkit-scrollbar-track, .codes::-webkit-scrollbar-track { background: var(--li-scrollbar-track); }
+:host::-webkit-scrollbar-thumb, .card::-webkit-scrollbar-thumb, .codes::-webkit-scrollbar-thumb { border: 2px solid var(--li-scrollbar-track); border-radius: var(--li-radius-pill); background: var(--li-scrollbar-thumb); }

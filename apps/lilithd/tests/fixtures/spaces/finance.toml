@@ -1,0 +1,44 @@
+id = "nocturne-finance"
+name = "Nocturne finance"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_finance.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "nocturne_finance.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "finance"
+label = "Finance"
+order = 60
+home_for = ["clerk"]
+
+[[nav]]
+id = "ledger"
+label = "Ledger"
+perm = "nocturne_finance.view"
+
+[[nav]]
+id = "invoices"
+label = "Invoices"
+perm = "nocturne_finance.view"
+
+[[nav]]
+id = "payouts"
+label = "Payouts"
+perm = "nocturne_finance.manage"
+
+[[nav]]
+id = "tax"
+label = "Tax"
+perm = "nocturne_finance.view"
+
+[[nav]]
+id = "reports"
+label = "Reports"
+perm = "nocturne_finance.view"

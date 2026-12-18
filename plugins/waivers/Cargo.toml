@@ -1,0 +1,37 @@
+[package]
+autotests = false
+name = "lilith-plugin-waivers"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+# Signed copies go to the host's object store, content-addressed, written once.
+lilith-storage = { path = "../../crates/lilith-storage" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Same versions already in Cargo.lock (visits uses them): hashes + the ip/ua salt.
+sha2 = "0.11"
+getrandom = "0.3"
+
+[dev-dependencies]
+# The contract suite (tests/contract.rs) loads the plugin through the kernel registry.
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+# Same version as lilith-store: the tamper test edits the file under the store.
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

@@ -1,0 +1,141 @@
+# Vendored fonts. Every entry is OFL-1.1; licence text in licenses/. Size cap: 1.5 MB total.
+
+[[font]]
+family = "Inter"
+file = "files/inter-normal.woff2"
+weight = "100 900"
+style = "normal"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/inter-OFL.txt"
+source = "npm:@fontsource-variable/inter@5.3.0"
+
+[[font]]
+family = "Inter"
+file = "files/inter-italic.woff2"
+weight = "100 900"
+style = "italic"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/inter-OFL.txt"
+source = "npm:@fontsource-variable/inter@5.3.0"
+
+[[font]]
+family = "Outfit"
+file = "files/outfit-normal.woff2"
+weight = "100 900"
+style = "normal"
+role = "display"
+licence = "OFL-1.1"
+licence_file = "licenses/outfit-OFL.txt"
+source = "npm:@fontsource-variable/outfit@5.3.0"
+
+[[font]]
+family = "Playfair Display"
+file = "files/playfair-display-normal.woff2"
+weight = "400 900"
+style = "normal"
+role = "display"
+licence = "OFL-1.1"
+licence_file = "licenses/playfair-display-OFL.txt"
+source = "npm:@fontsource-variable/playfair-display@5.3.0"
+
+[[font]]
+family = "Playfair Display"
+file = "files/playfair-display-italic.woff2"
+weight = "400 900"
+style = "italic"
+role = "display"
+licence = "OFL-1.1"
+licence_file = "licenses/playfair-display-OFL.txt"
+source = "npm:@fontsource-variable/playfair-display@5.3.0"
+
+[[font]]
+family = "Lora"
+file = "files/lora-normal.woff2"
+weight = "400 700"
+style = "normal"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/lora-OFL.txt"
+source = "npm:@fontsource-variable/lora@5.3.0"
+
+[[font]]
+family = "Lora"
+file = "files/lora-italic.woff2"
+weight = "400 700"
+style = "italic"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/lora-OFL.txt"
+source = "npm:@fontsource-variable/lora@5.3.0"
+
+[[font]]
+family = "Atkinson Hyperlegible"
+file = "files/atkinson-hyperlegible-400.woff2"
+weight = "400"
+style = "normal"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/atkinson-hyperlegible-OFL.txt"
+source = "npm:@fontsource/atkinson-hyperlegible@5.3.0"
+
+[[font]]
+family = "Atkinson Hyperlegible"
+file = "files/atkinson-hyperlegible-700.woff2"
+weight = "700"
+style = "normal"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/atkinson-hyperlegible-OFL.txt"
+source = "npm:@fontsource/atkinson-hyperlegible@5.3.0"
+
+[[font]]
+family = "JetBrains Mono"
+file = "files/jetbrains-mono-normal.woff2"
+weight = "100 800"
+style = "normal"
+role = "mono"
+licence = "OFL-1.1"
+licence_file = "licenses/jetbrains-mono-OFL.txt"
+source = "npm:@fontsource-variable/jetbrains-mono@5.3.0"
+
+[[font]]
+family = "Fraunces"
+file = "files/fraunces-normal.woff2"
+weight = "100 900"
+style = "normal"
+role = "display"
+licence = "OFL-1.1"
+licence_file = "licenses/fraunces-OFL.txt"
+source = "google-fonts latin subset (Vesper, 2026-11-20)"
+
+[[font]]
+family = "Fraunces"
+file = "files/fraunces-italic.woff2"
+weight = "100 900"
+style = "italic"
+role = "display"
+licence = "OFL-1.1"
+licence_file = "licenses/fraunces-OFL.txt"
+source = "google-fonts latin subset (Vesper, 2026-11-20)"
+
+[[font]]
+family = "Albert Sans"
+file = "files/albert-sans-normal.woff2"
+weight = "300 800"
+style = "normal"
+role = "body"
+licence = "OFL-1.1"
+licence_file = "licenses/albert-sans-OFL.txt"
+source = "google-fonts latin subset (Vesper, 2026-11-20)"
+
+[[font]]
+family = "Victor Mono"
+file = "files/victor-mono-normal.woff2"
+weight = "400 600"
+style = "normal"
+role = "mono"
+licence = "OFL-1.1"
+licence_file = "licenses/victor-mono-OFL.txt"
+source = "google-fonts latin subset (Vesper, 2026-11-20)"

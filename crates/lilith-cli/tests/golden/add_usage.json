@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "usage",
+    "instruction": "lilith add <plugin|organ> [--dir <product>] [--json]",
+    "message": "unknown plugin or organ \"nocturne-games\"; plugins: content, community, desk, mail, media, pricing, intake, credits, commerce, tickets, sms, channels, releases, dantalion, genart, telemetry, licensing, roadmap, backups, curtain, events, calendar, changelog, coin, runs, crew, household, waivers, visits, funnels, feedback, explorer; organs: cli, daemon, server, site, brand, ops, desktop, hermes, noah, tiamat, bael, thoth, leviathan, jiva, argus"
+  },
+  "ok": false,
+  "schema": "lilith.cli/add@1"
+}

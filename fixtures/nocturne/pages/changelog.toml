@@ -1,0 +1,11 @@
+slug = "changelog"
+title = "Changelog"
+summary = "Recent releases."
+[[blocks]]
+kind = "entry"
+heading = "1.1.0"
+body = "Added gentle reminders."
+[[blocks]]
+kind = "entry"
+heading = "1.0.0"
+body = "First release."

@@ -1,0 +1,12 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+# Vesper: Lilith's default skin.
+name = "Vesper"
+id = "vesper"
+default_variant = "dark"
+motion = "subtle"
+background = "corner-glow"
+
+[fonts]
+display = "Fraunces"
+body = "Albert Sans"
+mono = "Victor Mono"

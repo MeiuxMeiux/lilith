@@ -1,0 +1,2 @@
+# No dependency may run install scripts (postinstall etc.).
+onlyBuiltDependencies: []

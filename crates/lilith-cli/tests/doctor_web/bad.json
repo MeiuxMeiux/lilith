@@ -1,0 +1,138 @@
+{
+  "data": {
+    "checks": [
+      {
+        "detail": "https://bad.nocturne.example/ 200, 198 bytes",
+        "fix": null,
+        "id": "fetch",
+        "status": "pass"
+      },
+      {
+        "detail": "no <title>",
+        "fix": "add a <title> to the page head",
+        "id": "meta.title",
+        "status": "fail"
+      },
+      {
+        "detail": "no meta description",
+        "fix": "add <meta name=\"description\" content=\"..\">",
+        "id": "meta.description",
+        "status": "warn"
+      },
+      {
+        "detail": "canonical \"/\" is not absolute",
+        "fix": "use an absolute https:// canonical href",
+        "id": "meta.canonical",
+        "status": "warn"
+      },
+      {
+        "detail": "og:url \"/\" is not absolute",
+        "fix": "og:url must be an absolute https:// URL",
+        "id": "meta.og",
+        "status": "fail"
+      },
+      {
+        "detail": "no og:image",
+        "fix": "add <meta property=\"og:image\" content=\"https://..\">",
+        "id": "meta.og_image",
+        "status": "fail"
+      },
+      {
+        "detail": "no twitter:card",
+        "fix": "add <meta name=\"twitter:card\" content=\"summary_large_image\">",
+        "id": "meta.twitter",
+        "status": "warn"
+      },
+      {
+        "detail": "no <h1>",
+        "fix": "give the page exactly one <h1>",
+        "id": "headings",
+        "status": "fail"
+      },
+      {
+        "detail": "1 <img> without alt: /img/page.png",
+        "fix": "add alt text (alt=\"\" only for decorative images)",
+        "id": "images.alt",
+        "status": "fail"
+      },
+      {
+        "detail": "2 broken: https://bad.nocturne.example/img/gone.png (404 text/html), https://bad.nocturne.example/img/page.png (200 text/html)",
+        "fix": "serve each image with 200 and an image/* content-type, or fix its src",
+        "id": "images",
+        "status": "fail"
+      },
+      {
+        "detail": "no Content-Security-Policy",
+        "fix": "send a strict Content-Security-Policy header",
+        "id": "headers.csp",
+        "status": "warn"
+      },
+      {
+        "detail": "no X-Content-Type-Options: nosniff",
+        "fix": "send X-Content-Type-Options: nosniff",
+        "id": "headers.nosniff",
+        "status": "warn"
+      },
+      {
+        "detail": "neither CSP frame-ancestors nor X-Frame-Options",
+        "fix": "add frame-ancestors 'none' (or 'self') to the CSP",
+        "id": "headers.framing",
+        "status": "warn"
+      },
+      {
+        "detail": "no Strict-Transport-Security with max-age > 0",
+        "fix": "send Strict-Transport-Security: max-age=31536000",
+        "id": "headers.hsts",
+        "status": "warn"
+      },
+      {
+        "detail": "/.env is served (200)",
+        "fix": "block /.env at the web server and rotate anything it exposed",
+        "id": "dotfiles.env",
+        "status": "fail"
+      },
+      {
+        "detail": "/.git/HEAD answers 200 with an HTML page",
+        "fix": "return 404 for /.git/HEAD instead of a fallback page",
+        "id": "dotfiles.git",
+        "status": "warn"
+      },
+      {
+        "detail": "https://bad.nocturne.example/sitemap.xml: no recorded fixture for GET https://bad.nocturne.example/sitemap.xml",
+        "fix": "serve /sitemap.xml (a <urlset> of absolute URLs) and name it in robots.txt",
+        "id": "sitemap",
+        "status": "warn"
+      },
+      {
+        "detail": "below AA 4.5:1: default text/bg 1.26:1",
+        "fix": "raise the contrast of these token pairs in the skin",
+        "id": "contrast",
+        "status": "fail"
+      },
+      {
+        "detail": "over budget: page_bytes 198 > 10, images 2 > 1",
+        "fix": "trim the page or raise the budget file on purpose",
+        "id": "budgets",
+        "status": "fail"
+      },
+      {
+        "detail": "regressed: page_bytes 198 > 1, images 2 > 0",
+        "fix": "shrink the page, or accept it with --ratchet-write",
+        "id": "ratchet",
+        "status": "fail"
+      }
+    ],
+    "summary": {
+      "fail": 10,
+      "pass": 1,
+      "warn": 9
+    }
+  },
+  "error": {
+    "code": "guard",
+    "instruction": "run each fail's fix line, then lilith doctor again",
+    "message": "10 check(s) failed"
+  },
+  "ok": false,
+  "schema": "lilith.cli/doctor@3"
+}

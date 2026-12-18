@@ -1,0 +1,39 @@
+# Coin: a physical coin or key (two faces, a short link) shown on the site, and the
+# place it points repointed through its provider's API. The provider is a base URL, the
+# key's id and slug, and a vault token name; the plugin never sees the token (the host
+# swaps `Bearer lilith-secret-ref:<name>`). No token = show-only. Own tables (coin_*),
+# additive, disabled = inert.
+id = "coin"
+name = "Coin"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "coin:repoint", "admin:panels"]
+secrets = ["coin_token"]
+
+# A product lists its provider's host here; nothing else is reachable.
+[egress]
+"coin:repoint" = []
+
+# Add or change a coin (provider, token name, faces). Owner only; needs step-up.
+[[permissions]]
+id = "coin.manage"
+default_roles = []
+
+# Repoint a coin. Needs step-up; audited with the old and new destination.
+[[permissions]]
+id = "coin.repoint"
+default_roles = ["admin"]
+
+# DS-95: the Coin panel (li-admin-coin, ui/admin/coin): show/hide and destination.
+[[nav]]
+id = "coin"
+label = "Coin"
+perm = "coin.manage"
+tag = "li-admin-coin"
+keywords = ["coin", "key", "short link", "qr", "destination", "repoint"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET).
+[routes]
+public = ["GET /ping", "GET /show/{slug}"]

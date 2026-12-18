@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "events": {
+    "app.opened": {
+      "props": {
+        "platform": { "enum": ["linux", "macos", "windows", "web"] },
+        "channel": { "enum": ["stable", "beta"] }
+      }
+    },
+    "project.exported": {
+      "props": {
+        "format": { "enum": ["png", "pdf", "svg"] },
+        "pages": { "min": 1, "max": 500 }
+      }
+    },
+    "settings.theme": {
+      "props": {
+        "theme": { "enum": ["light", "dark", "system"] }
+      }
+    }
+  }
+}

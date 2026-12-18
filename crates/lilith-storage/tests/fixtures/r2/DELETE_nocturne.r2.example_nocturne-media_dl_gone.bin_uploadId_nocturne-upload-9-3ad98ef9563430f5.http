@@ -1,0 +1,5 @@
+status 404
+content-type: application/xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchUpload</Code><Message>The specified multipart upload does not exist.</Message></Error>

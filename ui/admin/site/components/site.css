@@ -1,0 +1,17 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+h3 { margin: 0; font-size: var(--li-text-md); }
+p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; max-inline-size: 40rem; }
+.mono { font-family: var(--li-font-mono); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
+.confirm { padding: var(--li-space-2); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); background: var(--li-bg); }
+@media (max-width: 30rem) {
+  .card { padding: var(--li-space-2); }
+  .row li-button { flex: 1 1 auto; }
+}

@@ -1,0 +1,13 @@
+<h1>Installing an unsigned app</h1>
+<p>Beta builds are not code-signed yet, so your system will warn before it opens them. That warning is expected for this beta. Check the file first, then allow it.</p>
+<h2>Check the download</h2>
+<p>Compare the sha256 on the downloads page with the file you saved. On Linux run <code>sha256sum FILE</code>; on Windows run <code>certutil -hashfile FILE SHA256</code>. If the two differ, delete the file and do not run it.</p>
+<h2>Linux AppImage</h2>
+<p>Mark the file as runnable with <code>chmod +x FILE.AppImage</code>, then open it.</p>
+<h2>Linux deb</h2>
+<p>Install it with <code>sudo apt install ./FILE.deb</code>. Remove it later with <code>sudo apt remove</code> and the package name.</p>
+<h2>Windows installer</h2>
+<p>SmartScreen shows "Windows protected your PC". Choose More info, check that the file name matches, then choose Run anyway.</p>
+<h2>macOS</h2>
+<p>No macOS build is offered in this beta.</p>
+<p><a href="/p/releases/">Back to downloads</a></p>

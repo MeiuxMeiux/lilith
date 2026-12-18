@@ -1,0 +1,19 @@
+{
+  "product": "Nocturne",
+  "user": "u-editor",
+  "perms": ["nocturne_desk.view"],
+  "landing": "desk",
+  "rail": true,
+  "spaces": [
+    { "id": "home", "label": "Home", "icon": null, "landing": "nocturne-tools-overview" },
+    { "id": "desk", "label": "Desk", "icon": null, "landing": "nocturne-desk-drafts" },
+    { "id": "newsroom", "label": "Newsroom", "icon": null, "landing": "nocturne-news-queue" }
+  ],
+  "panels": [
+    { "id": "nocturne-tools-overview", "label": "Overview", "tag": "li-nocturne-tools-overview", "group": "Plugins", "plugin": "nocturne-tools", "enabled": true, "space": "home", "perm": "nocturne_tools.view" },
+    { "id": "nocturne-desk-drafts", "label": "Drafts", "tag": "li-nocturne-desk-drafts", "group": "Plugins", "plugin": "nocturne-desk", "enabled": true, "space": "desk", "perm": "nocturne_desk.view" },
+    { "id": "nocturne-desk-posts", "label": "Posts", "tag": "li-nocturne-desk-posts", "group": "Plugins", "plugin": "nocturne-desk", "enabled": true, "space": "desk", "perm": "nocturne_desk.view" },
+    { "id": "nocturne-news-queue", "label": "Queue", "tag": "li-nocturne-news-queue", "group": "Plugins", "plugin": "nocturne-news", "enabled": true, "space": "newsroom", "perm": "nocturne_news.view" },
+    { "id": "account", "label": "Account", "tag": "li-nocturne-account", "group": "Settings", "plugin": "", "enabled": true, "space": "", "personal": true }
+  ]
+}

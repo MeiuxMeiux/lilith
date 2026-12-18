@@ -1,0 +1,115 @@
+# Nocturne offer price book: a FICTIONAL fixture for tests and examples (REL-03).
+# Same shape as a real book (lilith_pricing::Offer): integer cents, basis points (10000 = 1.00),
+# cents = hours * rates.hourly_cents. Every row is proposed; tests approve rows in memory.
+# A product points lilithd at its own book with `[offer] book = "<path>"` in lilith.toml.
+
+[meta]
+status = "proposed"
+approved = false
+currency = "USD"
+as_of = "2026-01-01"
+card = "NOCTURNE-OFFER"
+
+[rates]
+status = "proposed"
+hourly_cents = 5000
+house_factor_bp = 10000
+specialist_factor_bp = 13000
+preset_discount_bp = 1000
+custom_work_discount_bp = 0
+hosting_tier = "lowest"
+
+[[edition]]
+id = "core"
+name = "Nocturne Core"
+profile = "server"
+includes = ["core"]
+base = { hours = 4, cents = 20000, status = "proposed" }
+
+[[edition]]
+id = "site"
+name = "Nocturne Site"
+profile = "site"
+includes = ["core", "site"]
+base = { hours = 6, cents = 30000, status = "proposed" }
+
+[[edition]]
+id = "studio"
+name = "Nocturne Studio"
+profile = "site+desktop"
+includes = ["core", "site", "studio"]
+base = { hours = 8, cents = 40000, status = "proposed" }
+
+[[edition]]
+id = "full"
+name = "Nocturne Full"
+profile = "full"
+includes = ["core", "site", "studio", "addon"]
+base = { hours = 10, cents = 50000, status = "proposed" }
+
+[[module]]
+id = "sign-in"
+name = "Passkey sign-in"
+edition = "core"
+ready = true
+evidence = "fixture"
+build = { hours = 20, cents = 100000, status = "proposed" }
+lilith = { hours = 2, cents = 10000, status = "proposed" }
+
+[[module]]
+id = "audit-log"
+name = "Audit log"
+edition = "core"
+ready = true
+evidence = "fixture"
+build = { hours = 10, cents = 50000, status = "proposed" }
+lilith = { hours = 1, cents = 5000, status = "proposed" }
+
+[[module]]
+id = "pages"
+name = "Public pages"
+edition = "site"
+ready = true
+evidence = "fixture"
+build = { hours = 30, cents = 150000, status = "proposed" }
+lilith = { hours = 3, cents = 15000, status = "proposed" }
+
+[[module]]
+id = "desktop-app"
+name = "Desktop app"
+edition = "studio"
+ready = false
+evidence = "fixture"
+build = { hours = 40, cents = 200000, status = "proposed" }
+lilith = { hours = 4, cents = 20000, status = "proposed" }
+
+[[module]]
+id = "credits"
+name = "Member credits"
+edition = "addon"
+ready = true
+evidence = "fixture"
+build = { hours = 16, cents = 80000, status = "proposed" }
+lilith = { hours = 2, cents = 10000, status = "proposed" }
+
+[[module]]
+id = "live-editor"
+name = "Live page editor"
+edition = "addon"
+ready = false
+evidence = "fixture"
+build = { hours = 24, cents = 120000, status = "proposed" }
+lilith = { hours = 3, cents = 15000, status = "proposed" }
+
+[copy]
+status = "proposed"
+public_name = "Nocturne edition"
+one_line = "A fictional offer for tests: every number here is made up."
+custom_label = "custom build"
+building_label = "building"
+
+[copy.edition]
+core = "Sign-in and an audit log."
+site = "Everything in Core plus public pages."
+studio = "Everything in Site plus a desktop app."
+full = "Everything in Studio plus the add-ons you switch on."

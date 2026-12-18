@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS guestbook_entries (id INTEGER PRIMARY KEY, body TEXT);

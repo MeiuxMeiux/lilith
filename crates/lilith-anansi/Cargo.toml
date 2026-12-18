@@ -1,0 +1,33 @@
+[package]
+autotests = false
+name = "lilith-anansi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# W3-06 bot protection for public forms (strangers only). No outbound HTTP, no paid calls.
+# Reuses lilith-kernel::limits (Salt, Buckets, FormGuard, Pow); nothing there is copied.
+[dependencies]
+lilith-kernel = { path = "../lilith-kernel" }
+lilith-store = { path = "../lilith-store" }
+rusqlite = { version = "0.42", features = ["bundled", "backup"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+form_urlencoded = "1"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+toml = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros", "time"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

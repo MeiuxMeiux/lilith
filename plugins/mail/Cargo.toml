@@ -1,0 +1,39 @@
+[package]
+name = "mail"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# Webhook routes (M8-02); sha2 hashes the hook path secret, getrandom generates it.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+getrandom = "0.3"
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-skin = { path = "../../crates/lilith-skin" }
+serde_json = "1"
+sha2 = "0.10"
+# Opened addresses live in Zeroizing memory only (M8-04c).
+zeroize = "1.8"
+
+[dev-dependencies]
+# Lists tests seal with an in-memory XChaCha20-Poly1305 Sealer (same version as the vault).
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }
+# Send tests wire the real kernel ports (vault handles, lilith-egress in replay mode) around an
+# in-memory store; the hook tests drive the routes through tower.
+lilith-egress = { path = "../../crates/lilith-egress" }
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+lilith-store = { path = "../../crates/lilith-store" }
+lilith-vault = { path = "../../crates/lilith-vault" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

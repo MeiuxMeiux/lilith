@@ -1,0 +1,31 @@
+//! {{title}} desktop shell (Tauri 2). One instance only: a second launch or a
+//! `{{name}}://` deep link focuses the existing window. No shell, no fs plugin.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use tauri::{AppHandle, Manager};
+use tauri_plugin_deep_link::DeepLinkExt;
+
+fn focus(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+}
+
+fn main() {
+    tauri::Builder::default()
+        // single-instance goes first so a second process exits before doing anything
+        .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
+            focus(app)
+        }))
+        .plugin(tauri_plugin_deep_link::init())
+        .setup(|app| {
+            #[cfg(any(target_os = "linux", windows))]
+            app.deep_link().register_all()?;
+            let handle = app.handle().clone();
+            app.deep_link().on_open_url(move |_event| focus(&handle));
+            Ok(())
+        })
+        .run(tauri::generate_context!())
+        .expect("run the {{name}} desktop app");
+}

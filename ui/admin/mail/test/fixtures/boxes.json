@@ -1,0 +1,17 @@
+{
+  "addresses": {
+    "domain": "nocturne.test",
+    "test_mode": true,
+    "items": [
+      { "id": 1, "local_part": "booking", "display_name": "Nocturne Booking", "mode": "both", "signature": "Nocturne", "catch_all": false, "unread": 2, "forwards": [{ "id": 5, "target": "desk@nocturne.test", "verified": true }] },
+      { "id": 2, "local_part": "hello", "display_name": "", "mode": "inbox", "signature": "", "catch_all": true, "unread": 0, "forwards": [] }
+    ]
+  },
+  "thread": {
+    "id": 101, "address_id": 1, "subject": "Rooftop set on the 14th", "counterpart": "p***@v***", "state": "open",
+    "messages": [
+      { "id": 900, "direction": "in", "from": "p***@v***", "to": "booking@nocturne.test", "subject": "Rooftop set on the 14th", "text": "Are you free?", "html": "<p>Are you <b>free</b>?</p><img src=\"https://track.example/p.gif\" alt=\"\">", "at_ms": 1764900000000, "attachments": [{ "id": 3, "name": "rider.pdf", "content_type": "application/pdf", "size": 20480, "refused": null }] },
+      { "id": 901, "direction": "out", "from": "booking@nocturne.test", "to": "p***@v***", "subject": "Re: Rooftop set on the 14th", "text": "Yes, holding the date.", "html": "", "at_ms": 1764903600000, "status": "held", "reason": "not on the test allowlist", "attachments": [] }
+    ]
+  }
+}

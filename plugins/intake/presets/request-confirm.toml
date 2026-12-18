@@ -1,0 +1,17 @@
+# A person asks for a date; you hold, accept or decline. Fits performers and speakers.
+id = "request-confirm"
+mode = "request"
+title = "Requests you confirm"
+sentence = "People ask for a date and you say yes, no, or hold it for them."
+alternatives = [
+  { preset = "charter-hourly", why = "Quote by the hour with a minimum instead of case by case" },
+  { preset = "appointment-slots", why = "Let people pick a free time and book it straight away" },
+  { preset = "group-party", why = "Take one booking for a whole party" },
+]
+[rules]
+hold_minutes = 7200
+lead_hours = 48
+horizon_months = 12
+max_per_day = 1
+undo_minutes = 10
+remind_hours = [24, 2]

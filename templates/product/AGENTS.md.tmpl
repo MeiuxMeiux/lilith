@@ -1,0 +1,49 @@
+# AGENTS.md: rules for every agent in {{title}}
+{{title}} ({{domain}}) is a product built on lilith. Plugins: {{plugins_list}}.
+Skin: {{skin}}. Targets: {{targets_list}}.
+Profile: {{profile}}. Organs: {{organs_list}}. `lilith.toml` is the single source for names,
+paths and targets.
+
+## Start here
+1. `just --list`; read `lilith.toml`.
+2. Before reporting done: `just lint`, `just check`, `just test`.
+
+## Recipes
+| Recipe | What |
+|---|---|
+| `just dev` | server on a dev data dir (server organ) |
+| `just build` / `just test` / `just lint` | cargo, warnings are errors |
+| `just check` | structural guards (scripts/check.sh) |
+| `just release` / `just backup` | hermes / noah organs: thin wrappers on `lilith` |
+| `just ci` | everything CI runs |
+
+## Scope guard
+- Work only on what the ask or your card names; touch only the card's `Paths:` (docs/plans/).
+- Claim before edit (`jiva claim <paths>` in a hive); a path outside your card: ask its owner.
+- Ask the keeper before: deploys, DNS, servers, keys and credentials, money, repo creation
+  or visibility.
+
+## Handoff protocol
+- docs/HANDOFF.md, newest entry on top, <=40 lines: date, card, done, state, next, blockers.
+- Commit claimed work by pathspec first (never `git add -A`), then the handoff, then stop.
+- One durable fact learned goes to `notes/<area>.md` as one line (notes <=30 lines).
+
+## Hard rules
+- No wipes: nothing drops, truncates or replaces the database, logs or data dirs.
+  Migrations are additive; a restore writes a new file.
+- No secrets in the repo: no .env, no key files, no token fields. Keys enter through
+  the admin panel after passkey sign-in, into the vault.
+- All outbound HTTP goes through lilith egress; paid things start at a $0 cap.
+- CI is manual or `[ci]`-tagged, Linux only; never add a push trigger.
+- Code files <=150 lines. Commit by pathspec; never force-push.
+
+## Where things live
+| Path | What |
+|---|---|
+| lilith.toml | name, domain, plugins, skin, targets, organs, budgets |
+| apps/cli, apps/daemon | std-only binaries (cli / daemon organs) |
+| apps/server | thin main.rs; plugins are cargo features |
+| apps/desktop | Tauri 2 app (when targets include desktop) |
+| site/, mail/, brand/ | content as data, templates, style guide |
+| ops/ | deploy kit + organ configs; ops/just/ holds organ recipes |
+| scripts/check.sh | guards run by `just check` |

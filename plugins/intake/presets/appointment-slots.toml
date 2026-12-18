@@ -1,0 +1,18 @@
+# Timed appointments from a weekly pattern, with a buffer between them.
+id = "appointment-slots"
+mode = "slots"
+title = "Appointment times"
+sentence = "People pick a free {slot_minutes}-minute time and it is booked, with {buffer_minutes} minutes between appointments."
+alternatives = [
+  { preset = "request-confirm", why = "Confirm each booking yourself first" },
+  { preset = "recurring-class", why = "Run the same time every week as a series" },
+  { preset = "group-party", why = "Let one booking bring several people" },
+]
+[rules]
+slot_minutes = 30
+buffer_minutes = 10
+lead_hours = 2
+horizon_months = 3
+hold_minutes = 15
+undo_minutes = 10
+remind_hours = [24, 2]

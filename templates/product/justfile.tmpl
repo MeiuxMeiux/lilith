@@ -1,0 +1,99 @@
+# {{title}}: run `just` to list recipes. Thin wrappers; product commands call `lilith`.
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+# organ recipes: each organ drops its own file in ops/just/ (`lilith add <organ>`)
+import? 'ops/just/server.just'
+import? 'ops/just/uitest.just'
+import? 'ops/just/noah.just'
+import? 'ops/just/hermes.just'
+import? 'ops/just/tiamat.just'
+import? 'ops/just/bael.just'
+import? 'ops/just/thoth.just'
+import? 'ops/just/argus.just'
+import? 'ops/just/jiva.just'
+
+default:
+    @just --list
+
+# build the workspace (debug)
+build:
+    cargo build --workspace
+
+# run tests
+test:
+    cargo test --workspace
+
+# format check + clippy, warnings are errors
+lint:
+    cargo fmt --all -- --check
+    cargo clippy --workspace --all-targets -- -D warnings
+
+# structural guards: required files, no secret files, no wipes, line budgets, CI gate
+check:
+    scripts/check.sh
+
+# everything CI runs; run before every push
+ci: lint check test build
+
+# --- faces: the same entry names as lilith's monorepo map. A face this product does not
+# carry prints SKIP with the reason and exits 0; an unknown action exits 2.
+
+# splash / site face: dev (server organ), build (workspace), check (argus web doctor on the local server)
+[group('splash')]
+splash action='check' port='8080':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    has() { just --show "$1" >/dev/null 2>&1; }
+    case "{{action}}" in
+      dev) if has dev; then just dev; else echo "SKIP splash dev: no server organ (lilith add server)"; fi ;;
+      build) cargo build --workspace ;;
+      check)
+        if ! has web-doctor; then echo "SKIP splash check: no argus organ (lilith add argus)"
+        elif ! (exec 3<>/dev/tcp/127.0.0.1/{{port}}) 2>/dev/null; then echo "SKIP splash check: nothing on 127.0.0.1:{{port}} (just splash dev first)"
+        else just web-doctor "http://127.0.0.1:{{port}}/"; fi ;;
+      *) echo "usage: just splash dev|build|check" >&2; exit 2 ;;
+    esac
+
+# client portal face: lives in lilith (lilithd /account and /p/<plugin> member pages)
+[group('portal')]
+portal action='check':
+    @case "{{action}}" in test|check) echo "SKIP portal {{action}}: the portal ships in lilith, nothing local";; *) echo "usage: just portal test|check" >&2; exit 2;; esac
+
+# admin portal face: build (admin UI into ui-dist, server organ), test (panels are tested in lilith)
+[group('admin')]
+admin action='test':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "{{action}}" in
+      build) if just --show ui >/dev/null 2>&1; then just ui; else echo "SKIP admin build: no server organ (lilith add server)"; fi ;;
+      test) echo "SKIP admin test: the admin panels ship and are tested in lilith" ;;
+      *) echo "usage: just admin build|test" >&2; exit 2 ;;
+    esac
+
+# installers / binaries face: build <target> (desktop organ, cargo tauri build), smoke, manifest
+[group('installer')]
+installer action='build' target='host':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "{{action}}" in
+      build)
+        [ -d apps/desktop/src-tauri ] || { echo "SKIP installer build: no desktop organ (lilith add desktop)"; exit 0; }
+        t=(); [ "{{target}}" = host ] || t=(--target "{{target}}")
+        cd apps/desktop/src-tauri && cargo tauri build "${t[@]}" ;;
+      smoke) echo "SKIP installer smoke: no product smoke yet (lilith runs its own client smoke)" ;;
+      manifest) echo "SKIP installer manifest: \`just release\` (hermes organ) writes and signs it; keeper step" ;;
+      *) echo "usage: just installer build <target>|smoke|manifest" >&2; exit 2 ;;
+    esac
+
+# docs face: check (thoth guide lint)
+[group('docs')]
+docs action='check':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ "{{action}}" = check ] || { echo "usage: just docs check" >&2; exit 2; }
+    if just --show guide-lint >/dev/null 2>&1; then just guide-lint; else echo "SKIP docs check: no thoth organ (lilith add thoth)"; fi
+
+# shared design kit face: the li-* kit ships in lilith (skins live in skins/)
+[group('kit')]
+kit action='test':
+    @case "{{action}}" in build|test) echo "SKIP kit {{action}}: the li-* kit ships in lilith, nothing local";; *) echo "usage: just kit build|test" >&2; exit 2;; esac

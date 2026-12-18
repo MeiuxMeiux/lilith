@@ -1,0 +1,29 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-2); min-inline-size: 0; }
+section.stack { gap: var(--li-space-3); }
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--li-space-2); min-inline-size: 0; }
+.row:empty { display: none; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); min-inline-size: 0; }
+.grow { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+h3 { margin: 0; font-size: var(--li-text-md); }
+p { margin: 0; overflow-wrap: anywhere; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+.scroll { overflow-x: auto; min-inline-size: 0; scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+.dl { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--li-accent); font-size: var(--li-text-sm); text-underline-offset: 0.2em; }
+.dl:focus-visible { outline: 2px solid var(--li-focus, var(--li-accent)); outline-offset: 2px; border-radius: var(--li-radius-sm); }
+ul.tiles, ul.trips { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--li-space-2); min-inline-size: 0; }
+ul.tiles { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+ul.tiles .card { padding: 0; }
+ul.tiles li-button { display: block; inline-size: 100%; }
+.big { font-family: var(--li-font-display); font-size: var(--li-text-lg); font-weight: 600; }
+ul.trips li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); padding-block: var(--li-space-1); border-bottom: 1px solid var(--li-border); }
+ul.trips li.full [data-full] { font-weight: 600; }
+@media (max-width: 30rem) {
+  ul.tiles { grid-template-columns: 1fr 1fr; }
+  .card { padding: var(--li-space-2); }
+  .row > li-segmented, .row > li-input { flex: 1 1 100%; }
+}

@@ -1,0 +1,26 @@
+# Contact (artist kit): the contact form into the info mailbox; no phone or address by default.
+slug = "contact"
+title = "Contact"
+summary = "Get in touch with {{title}}."
+
+[[blocks]]
+kind = "text"
+heading = "Say hello"
+body = "Questions, shout-outs, collabs: drop a line. For dates, use the booking page."
+
+[[blocks]]
+kind = "contact_form"
+title = "Send a message"
+mailbox = "info"
+button = "Send"
+sent = "Got it. We'll get back to you soon."
+
+[[blocks]]
+kind = "links"
+heading = "Contact"
+[[blocks.links]]
+label = "info@{{domain}}"
+href = "mailto:info@{{domain}}"
+[[blocks.links]]
+label = "Booking requests"
+href = "/book"

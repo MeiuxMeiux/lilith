@@ -1,0 +1,23 @@
+{
+  "data": {
+    "action": "remove",
+    "backups": [
+      "lilith.toml.bak",
+      "apps/server/Cargo.toml.bak",
+      "apps/server/src/main.rs.bak"
+    ],
+    "changed": [
+      "lilith.toml",
+      "apps/server/Cargo.toml",
+      "apps/server/src/main.rs"
+    ],
+    "dir": "<tmp>/n",
+    "enabled": [],
+    "kept": "data, tables and migration files are never deleted by remove",
+    "notes": [],
+    "plugin": "mail",
+    "stays": []
+  },
+  "ok": true,
+  "schema": "lilith.cli/remove@1"
+}

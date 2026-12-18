@@ -1,0 +1,39 @@
+# seeds #FF7A3D #2a2320 #5fd39a #f06677 mode Dark level Aa
+  --li-bg: #16100d;
+  --li-on-bg: #f6ece8;
+  --li-surface: #221b18;
+  --li-on-surface: #f6ece8;
+  --li-text: #efe6e1;
+  --li-muted: #aba29e;
+  --li-on-muted: #16100d;
+  --li-accent: #ff7a3d;
+  --li-on-accent: #150a07;
+  --li-accent-text: #ff7a3d;
+  --li-danger: #f06677;
+  --li-on-danger: #150a0a;
+  --li-ok: #5fd39a;
+  --li-on-ok: #06100a;
+  --li-border: #48403d;
+  --li-scrim: #090503;
+# nudges 0
+# seeds #FF7A3D #2a2320 #5fd39a #f06677 mode Dark level Aaa
+  --li-bg: #16100d;
+  --li-on-bg: #f6ece8;
+  --li-surface: #221b18;
+  --li-on-surface: #f6ece8;
+  --li-text: #efe6e1;
+  --li-muted: #afa5a2;
+  --li-on-muted: #16100d;
+  --li-accent: #ff7a3d;
+  --li-on-accent: #150a07;
+  --li-accent-text: #ff8651;
+  --li-danger: #fe7383;
+  --li-on-danger: #150a0a;
+  --li-ok: #5fd39a;
+  --li-on-ok: #06100a;
+  --li-border: #48403d;
+  --li-scrim: #090503;
+# nudges 3
+token muted lightened L 0.72->0.73 to reach 7:1 against surface
+token accent-text lightened L 0.73->0.75 to reach 7:1 against surface
+token danger lightened L 0.69->0.73 to reach 7:1 against bg

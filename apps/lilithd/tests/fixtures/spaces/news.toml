@@ -1,0 +1,43 @@
+id = "nocturne-news"
+name = "Nocturne news"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_news.view"
+default_roles = ["editor", "admin"]
+
+[[permissions]]
+id = "nocturne_news.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "newsroom"
+label = "Newsroom"
+order = 20
+
+[[nav]]
+id = "queue"
+label = "Edit queue"
+perm = "nocturne_news.view"
+
+[[nav]]
+id = "schedule"
+label = "Schedule"
+perm = "nocturne_news.view"
+
+[[nav]]
+id = "sections"
+label = "Sections"
+perm = "nocturne_news.manage"
+
+[[nav]]
+id = "wire"
+label = "Wire"
+perm = "nocturne_news.view"
+
+[[nav]]
+id = "corrections"
+label = "Corrections"
+perm = "nocturne_news.view"

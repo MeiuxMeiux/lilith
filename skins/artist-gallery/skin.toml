@@ -1,0 +1,24 @@
+# Artist kit flavor (DS-57). A white-wall gallery: one sans, cobalt labels, nothing in the way.
+# Data only: fonts from ui/kit/fonts/fonts.toml, motion from the li-textfx registry, no assets.
+name = "Gallery"
+id = "artist-gallery"
+default_variant = "light"
+motion = "subtle"
+background = "flat"
+
+[fonts]
+display = "Inter"
+body = "Inter"
+mono = "JetBrains Mono"
+
+[layout]
+header = "centered"
+hero = "standard"
+rhythm = "even"
+
+[motion_preset]
+heading = "wipe"
+subheading = "wipe"
+reveal = "rise"
+stagger_ms = 70
+transition = 220

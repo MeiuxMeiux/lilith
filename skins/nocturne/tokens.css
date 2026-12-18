@@ -1,0 +1,55 @@
+/* Skin "nocturne": deep plum with ember accents, soft glow. Dark is the default;
+   light is the variant. Raw color values live only in token files like this one.
+   --li-accent-text is the accent as readable text/focus color on --li-bg.
+   --li-scrollbar-* point at roles (muted on surface, AA-checked) so DIY re-derivation keeps them. */
+:root, [data-theme="dark"] {
+  --li-font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --li-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --li-bg: #1a1020;
+  --li-on-bg: #f3e9f5;
+  --li-surface: #26172e;
+  --li-on-surface: #f3e9f5;
+  --li-text: #f3e9f5;
+  --li-muted: #b9a6c2;
+  --li-on-muted: #1a1020;
+  --li-accent: #ff7a3d;
+  --li-on-accent: #1a1020;
+  --li-accent-text: #ff9a63;
+  --li-danger: #ff6b7a;
+  --li-on-danger: #1a1020;
+  --li-ok: #5fd39a;
+  --li-on-ok: #11221a;
+  --li-border: #4a3556;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #120a17;
+  --li-shadow-sm: 0 1px 2px #0006;
+  --li-shadow-md: 0 6px 20px #0008;
+  --li-glow: 0 0 24px #ff7a3d55;
+  --li-texture: radial-gradient(ellipse at 20% 0%, #3a1f4a55, transparent 60%);
+}
+[data-theme="light"] {
+  --li-bg: #fbf6fa;
+  --li-on-bg: #2a1532;
+  --li-surface: #ffffff;
+  --li-on-surface: #2a1532;
+  --li-text: #2a1532;
+  --li-muted: #6b5575;
+  --li-on-muted: #ffffff;
+  --li-accent: #b8400a;
+  --li-on-accent: #ffffff;
+  --li-accent-text: #a63a08;
+  --li-danger: #b3182f;
+  --li-on-danger: #ffffff;
+  --li-ok: #17704a;
+  --li-on-ok: #ffffff;
+  --li-border: #e0d0e6;
+  --li-scrollbar-thumb: var(--li-muted);
+  --li-scrollbar-track: var(--li-surface);
+  --li-scrim: #fffbfe;
+  --li-shadow-sm: 0 1px 2px #2a15321f;
+  --li-shadow-md: 0 6px 20px #2a153229;
+  --li-glow: 0 0 24px #b8400a33;
+  --li-texture: radial-gradient(ellipse at 20% 0%, #f0d9ee88, transparent 60%);
+}

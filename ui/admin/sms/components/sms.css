@@ -1,0 +1,33 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.stack { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); }
+h2 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-lg); }
+.note, .err, p { margin: 0; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.note:focus-visible, .err:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; }
+.item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--li-space-2); }
+.card { padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.name { font-weight: 600; }
+.code { font-family: var(--li-font-mono); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
+.chip { padding: 0 var(--li-space-2); font-size: var(--li-text-sm); color: var(--li-muted); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); }
+.chip[data-state='approved'] { color: var(--li-accent-text); border-color: var(--li-accent-text); }
+.chip[data-state='applied'] { color: var(--li-on-surface); border-color: var(--li-on-surface); }
+.chip[data-state='failed'] { color: var(--li-danger); border-color: var(--li-danger); }
+.acts { flex-basis: 100%; margin: 0; padding-inline-start: var(--li-space-4); color: var(--li-muted); font-size: var(--li-text-sm); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: var(--li-space-1) var(--li-space-3); margin: 0; font-size: var(--li-text-sm); }
+.facts dd { margin: 0; font-family: var(--li-font-mono); }
+.warn { padding: var(--li-space-2); color: var(--li-danger); border: 1px solid var(--li-danger); border-radius: var(--li-radius-sm); }
+/* MSG-04 registration help */
+h3 { margin: 0; font-size: var(--li-text-md); }
+.who { font-size: var(--li-text-sm); }
+.check { align-items: flex-end; }
+.check > li-input { flex: 1 1 14rem; min-inline-size: 0; }
+.guide { display: grid; gap: var(--li-space-1); }
+.guide[data-match] { border-color: var(--li-accent-text); box-shadow: var(--li-glow, none); }
+/* L1-06 key status card */
+.keys { color: var(--li-accent-text); font-size: var(--li-text-sm); }
+.keys:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }

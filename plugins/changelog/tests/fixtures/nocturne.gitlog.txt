@@ -1,0 +1,59 @@
+commit 9f1e2d3c4b5a69788796a5b4c3d2e1f00a1b2c3d
+Refs: HEAD -> main
+Date: 1772668800
+
+    feat(sync): offline queue for <draft> notes
+
+    Card: NOC-21
+
+commit 8e0d1c2b3a49586776859a4b3c2d1e0ff9a0b1c2
+Refs: 
+Date: 1772582400
+
+    chore: bump fixtures
+
+commit 7d9c0b1a2938475665748f3a2b1c0dfee8f9a0b1
+Refs: tag: v0.2.0
+Date: 1772409600
+
+    feat(NOC-12)!: night theme replaces the dark toggle
+
+    BREAKING CHANGE: the old dark setting is ignored.
+
+commit 6c8b9a0f1827364554637e2f1a0b9cedd7e8f9a0
+Refs: 
+Date: 1772323200
+
+    fix(editor): keep the cursor after *undo*
+
+    Card: NOC-14, NOC-15
+
+commit 5b7a8f9e0716253443526d1e0f9a8bdcc6d7e8f9
+Refs: 
+Date: 1772236800
+
+    perf: faster moon phase render
+
+commit 4a6f7e8d9605142332415c0d9e8f7acbb5c6d7e8
+Refs: 
+Date: 1772150400
+
+    docs: explain sync
+
+commit 3f5e6d7c8594031221304b9c8d7e6fbaa4b5c6d7
+Refs: tag: v0.1.0
+Date: 1771977600
+
+    feat(NOC-3): star chart widget
+
+commit 2e4d5c6b7483920110293a8b7c6d5eaf93a4b5c6
+Refs: 
+Date: 1771891200
+
+    fix: crash on empty sky
+
+commit 1d3c4b5a6372819009182f7a6b5c4d9e82f3a4b5
+Refs: 
+Date: 1771804800
+
+    Initial commit of Nocturne

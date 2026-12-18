@@ -1,0 +1,88 @@
+// `just lighthouse`: mobile Lighthouse (390 px, the default mobile preset) on Home, Mixes and
+// Book of the seeded throwaway instance ($UIT_BASE from scripts/uitest/fixture.sh), judged against
+// budget.json (budget.mjs). Chromium is the Playwright-cached build (scripts/uitest/lib.mjs);
+// Lighthouse drives it over CDP, through proxy.mjs (one header dropped, see there). A page that
+// is not 200 is a miss, never skipped. LH_PLANT=1 runs Home against an LCP cap of 1 ms and must
+// fail (a real metric reaches the gate). Loopback only; reports go to target/lighthouse/.
+// Every page runs in each flavor (site/skins/*; LH_FLAVORS=a,b or '-' narrows it), the
+// li_skin cookie added by proxy.mjs; labels read <flavor>/<page>.
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { ENGINES, coreGuard } from '../uitest/lib.mjs';
+import { CATS, judge, line } from './budget.mjs';
+import { DROP, front } from './proxy.mjs';
+
+coreGuard();
+const fixture = process.env.UIT_BASE || '';
+const u = URL.canParse(fixture) ? new URL(fixture) : null;
+if (!u || u.hostname !== '127.0.0.1' || u.protocol !== 'http:') {
+  console.error('lighthouse: refusing: only the local fixture on 127.0.0.1 (run `just lighthouse`)'); process.exit(2);
+}
+const root = join(process.env.LH_NODE_PATH || '', 'lighthouse');
+const lh = await import(pathToFileURL(join(root, 'core/index.js')));
+const { chromium } = createRequire(new URL('../uitest/package.json', import.meta.url))('playwright-core');
+const puppeteer = createRequire(join(root, 'package.json'))('puppeteer-core');
+const budget = JSON.parse(readFileSync(new URL('./budget.json', import.meta.url), 'utf8'));
+const PLANT = process.env.LH_PLANT === '1';
+if (PLANT) budget.lcp_ms = 1;
+const OUT = new URL('../../target/lighthouse/', import.meta.url).pathname;
+const TMP = new URL('../../target/lighthouse-profile/', import.meta.url).pathname;
+mkdirSync(OUT, { recursive: true }); mkdirSync(TMP, { recursive: true });
+
+// A page still holding a brief fill marker is held (404) until filled: skipped and named, as in
+// scripts/uitest/matrix.mjs (the marker is built so `lilith kit check` does not list this file).
+const MARK = '{' + '{fill:', PG = new URL('../../site/pages/', import.meta.url).pathname;
+const held = (pg) => existsSync(join(PG, `${pg}.toml`)) && readFileSync(join(PG, `${pg}.toml`), 'utf8').includes(MARK);
+// Home always; Mixes and Book only where the site has them (a site without the artist kit).
+const ALL = (PLANT ? [['home', '/']] : [['home', '/'], ['mixes', '/mixes'], ['book', '/book']])
+  .filter(([pg]) => pg === 'home' || existsSync(join(PG, `${pg}.toml`)));
+const PAGES = ALL.filter(([pg]) => !held(pg)), HELD = ALL.filter(([pg]) => held(pg)).map(([pg]) => pg);
+if (HELD.length) console.log(`lighthouse: held unfilled, skipped: ${HELD.join(', ')}`);
+if (!PAGES.length) { console.error('lighthouse: every budget page is held unfilled; fill the brief first'); process.exit(2); }
+const SKINS = new URL('../../site/skins/', import.meta.url).pathname;
+const FLAVORS = PLANT ? ['-'] : (process.env.LH_FLAVORS || (existsSync(SKINS) ? readdirSync(SKINS) : [])
+  .filter((d) => existsSync(join(SKINS, d, 'skin.toml'))).sort().join(',') || '-').split(',');
+const flags = { formFactor: 'mobile', onlyCategories: CATS, logLevel: 'error',
+  screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 3, disabled: false } };
+
+const proxy = await front(fixture), base = proxy.base;
+console.log(`lighthouse: via proxy.mjs, ${DROP} dropped (Lighthouse 13 perf aborts under any ${DROP})`);
+const exe = process.env.UIT_CHROME || ENGINES.chromium.exe();
+if (!exe) { console.error('lighthouse: no cached Chromium (see scripts/uitest/lib.mjs)'); process.exit(2); }
+const profile = mkdtempSync(join(TMP, 'p-'));
+const ctx = await chromium.launchPersistentContext(profile, { executablePath: exe, headless: true,
+  args: ['--remote-debugging-port=0'] });
+const fails = [];
+try {
+  const dport = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+  const browser = await puppeteer.connect({ browserURL: `http://127.0.0.1:${dport}`, defaultViewport: null });
+  const page = await browser.newPage();
+  for (const fl of FLAVORS) for (const [pg, path] of PAGES) {
+    proxy.skin(fl);
+    const name = fl === '-' ? pg : `${fl}/${pg}`;
+    const status = (await fetch(base + path).catch(() => null))?.status;
+    if (status !== 200) { fails.push(`${name}: page ${path} answered ${status ?? 'nothing'}, not 200`); continue; }
+    let r;
+    try { r = await lh.navigation(page, base + path, { flags }); }
+    catch (e) { fails.push(`${name}: lighthouse crashed: ${String(e?.message || e).split('\n')[0]}`); continue; }
+    if (!r?.lhr) { fails.push(`${name}: no report`); continue; }
+    if (r.lhr.runtimeError) fails.push(`${name}: ${r.lhr.runtimeError.code}`);
+    // the skins' local() metric fallbacks ("<Family> Fallback") cost no bytes; not counted.
+    const families = await page.evaluate(() => new Set([...document.fonts]
+      .filter((f) => f.status === 'loaded' && !/ Fallback["']?$/.test(f.family)).map((f) => f.family.replace(/["']/g, ''))).size).catch(() => undefined);
+    const j = judge(r.lhr, budget, name, families);
+    console.log(line(j.row));
+    fails.push(...j.fails);
+    writeFileSync(join(OUT, `${name.replace('/', '-')}.json`), JSON.stringify(r.lhr));
+  }
+  await browser.disconnect();
+} finally { await ctx.close(); proxy.close(); }
+
+if (PLANT) {
+  if (!fails.length) { console.error('lighthouse: plant passed: the budget cannot fail'); process.exit(1); }
+  console.log(`lighthouse: plant failed as it should (${fails[0]})`); process.exit(0);
+}
+if (fails.length) { console.error(fails.join('\n')); console.error(`lighthouse: ${fails.length} miss(es); reports in target/lighthouse/`); process.exit(1); }
+console.log(`lighthouse: ok (${PAGES.length} pages x ${FLAVORS.length} flavors, mobile 390, within budget.json)`);

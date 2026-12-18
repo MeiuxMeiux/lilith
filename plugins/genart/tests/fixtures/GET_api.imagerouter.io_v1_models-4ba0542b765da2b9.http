@@ -1,0 +1,4 @@
+status 200
+content-type: application/json
+
+{"nocturne/lantern-xl":{"pricing":{"type":"fixed","value":0.04}},"nocturne/ember-range":{"pricing":{"type":"calculated","range":{"min":0.01,"average":0.02,"max":0.05}}},"nocturne/unpriced":{}}

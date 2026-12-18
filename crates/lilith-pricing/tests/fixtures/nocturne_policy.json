@@ -1,0 +1,12 @@
+{
+  "coupons": [
+    { "code": "NIGHT10", "kind": "pct_bps", "value": 1000, "group": "promo" },
+    { "code": "NIGHT25", "kind": "pct_bps", "value": 2500, "group": "promo" },
+    { "code": "LOYAL5", "kind": "fixed_cents", "value": 500, "group": "loyalty" },
+    { "code": "BIG", "kind": "fixed_cents", "value": 1000000, "group": "loyalty" },
+    { "code": "STAFF", "kind": "pct_bps", "value": 5000, "group": "staff" }
+  ],
+  "group_order": ["promo", "loyalty", "staff"],
+  "cap_bps": 3000,
+  "labour_floor_bps": 8500
+}

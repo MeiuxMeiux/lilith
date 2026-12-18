@@ -1,0 +1,31 @@
+# Media: a library of uploaded images, audio and files. Images are typed by content,
+# re-encoded (no EXIF), cut into width variants; SVG is sanitized; the portrait rule
+# (generated + has_person) is refused. Public bytes only for items a published page uses.
+id = "media"
+name = "Media"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "admin:panels"]
+
+# RBAC permissions: registered on enable, inert while disabled. Owner holds "*".
+[[permissions]]
+id = "media.upload"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "media.manage"
+default_roles = ["admin"]
+
+# The Media panel (li-admin-media): the library of uploads.
+[[nav]]
+id = "media"
+label = "Media"
+perm = "media.upload"
+tag = "li-admin-media"
+keywords = ["media", "images", "photos", "uploads", "audio", "files", "library"]
+
+# Plugin routes are deny by default (session, and CSRF on non-GET); these answer anonymously.
+[routes]
+public = ["GET /ping", "GET /{id}/{variant}"]

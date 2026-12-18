@@ -1,0 +1,21 @@
+# Funnel starter (F8-08): a launch day announcement.
+title = "Nocturne launch"
+
+[[steps]]
+kind = "landing"
+headline = "Nocturne launches soon"
+text = "Be there on day one. We will send one note when the doors open."
+button = "Tell me on launch day"
+
+[[steps]]
+kind = "capture"
+headline = "One note on launch day"
+text = "That is the only email this sign-up sends."
+button = "Notify me"
+consent = "I agree to get email about the Nocturne launch. I can unsubscribe at any time."
+
+[[steps]]
+kind = "thank_you"
+headline = "See you on launch day"
+text = "Check your mail and press Confirm to finish. Then the launch note can reach you."
+button = ""

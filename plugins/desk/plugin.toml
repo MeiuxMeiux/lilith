@@ -1,0 +1,45 @@
+# Desk: the editorial workflow on content (W4-09). Stories move pitch -> accepted ->
+# draft -> pending -> published | rejected; every transition names a desk.* permission
+# checked live. Rows are never deleted (rejected is a state). Publish writes through
+# content's API, so the host enables content too. Hooks imply capabilities.
+id = "desk"
+name = "Desk"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes"]
+
+# RBAC permissions (A2-10): registered on enable, inert while disabled.
+[[permissions]]
+id = "desk.view"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "desk.pitch"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "desk.accept"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "desk.write"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "desk.review"
+default_roles = ["admin", "editor"]
+
+[[permissions]]
+id = "desk.publish"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "desk.reject"
+default_roles = ["admin", "editor"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "GET /draft/{token}"]

@@ -1,0 +1,5 @@
+status 200
+content-type: application/xml; charset=UTF-8
+
+<?xml version='1.0' encoding='UTF-8'?>
+<CompleteMultipartUploadResult xmlns='http://s3.amazonaws.com/doc/2006-03-01/'><Location>http://storage.googleapis.com/nocturne-media/dl/big.bin</Location><Bucket>nocturne-media</Bucket><Key>dl/big.bin</Key><ETag>"big-2"</ETag></CompleteMultipartUploadResult>

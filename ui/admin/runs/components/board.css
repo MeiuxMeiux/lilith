@@ -1,0 +1,30 @@
+:host { display: block; }
+.board { display: grid; gap: var(--li-space-3); max-width: 72rem; min-inline-size: 0; overflow-wrap: anywhere; }
+h2, h3 { margin: 0; }
+.bar, .acts, .who, .paid, .checks, .sub { display: flex; flex-wrap: wrap; gap: var(--li-space-2); align-items: center; min-inline-size: 0; }
+.acts { margin-inline-start: auto; }
+.sub { flex-basis: 100%; padding: var(--li-space-2); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); }
+.muted { color: var(--li-muted); }
+.err { color: var(--li-danger); margin: 0; }
+.ok { color: var(--li-text); }
+.k { font-weight: 600; }
+.tag { padding: 0 var(--li-space-2); border: 1px solid var(--li-border); border-radius: var(--li-radius-pill); }
+.paid[data-paid='paid'] .tag, .tag[data-state='confirmed'] { border-color: var(--li-accent); }
+.paid[data-paid='unpaid'] .tag, .paid[data-paid='partial'] .tag { border-color: var(--li-danger); }
+.grid, .next, .edit { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--li-space-1); min-inline-size: 0; }
+.grid { max-block-size: 40rem; overflow: auto; }
+.grid > li { display: grid; grid-template-columns: minmax(12rem, 1.2fr) minmax(10rem, 1fr) minmax(0, 2fr); gap: var(--li-space-2); align-items: center; padding: var(--li-space-2); border-bottom: 1px solid var(--li-border); min-inline-size: 0; }
+.grid > li > p, .grid > li > .sub { grid-column: 1 / -1; margin: 0; }
+.grid > li.need { border-inline-start: 3px solid var(--li-danger); }
+li-button::part(button), li-toggle { min-block-size: 44px; }
+li-check { min-block-size: 44px; display: inline-flex; align-items: center; }
+.by { font-size: var(--li-text-sm, 0.875rem); }
+.sheet, .form { display: grid; gap: var(--li-space-3); min-inline-size: 0; }
+.edit { max-block-size: 20rem; overflow: auto; }
+.edit li { display: flex; flex-wrap: wrap; gap: var(--li-space-2); align-items: end; }
+.next { max-block-size: 12rem; overflow: auto; }
+li-modal::part(dialog) { box-sizing: border-box; padding: var(--li-space-4); }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--li-border) transparent; }
+.scroll::-webkit-scrollbar { inline-size: 6px; block-size: 6px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--li-border); border-radius: var(--li-radius-pill); }
+@media (max-width: 48rem) { .grid > li { grid-template-columns: minmax(0, 1fr); } .acts { margin-inline-start: 0; } }

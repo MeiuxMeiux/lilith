@@ -1,0 +1,48 @@
+# SMS (W5-11a, library half): provider states, account pin, signed inbound webhooks,
+# STOP/START/HELP before any business hook, insert-only opt-outs, outbox with quiet
+# hours + day cap + ledger reserve. Provider-neutral (trait SmsProvider). Routes (W5-11b):
+# signed webhooks /hook/inbound|status, admin routes behind sms.manage.
+# Numbers at rest: vault-sealed + keyed index (seal:numbers, W5-11c).
+# Own tables only (sms_*), migrations additive, disabled = inert, never deletes.
+id = "sms"
+name = "SMS"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+requires = []
+capabilities = ["store:own", "http:routes", "seal:numbers", "admin:panels", "sms:send"]
+settings = "settings.schema.json"
+# MSG-02 byo: the Twilio Basic credential by vault name only (the host swaps the ref in at
+# the wire; the plugin never reads it). The sms/ prefix is the vault's grant for this plugin.
+secrets = ["sms/twilio_basic"]
+
+# Every Twilio call goes through lilith-egress under this capability (fixtures in tests).
+[egress]
+"sms:send" = ["api.twilio.com"]
+
+# Paid per message: the ledger's $0 default cap refuses every send.
+[budget]
+unit = "usd"
+default_cap = 0
+
+[[permissions]]
+id = "sms.send"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "sms.manage"
+default_roles = ["admin"]
+
+# Admin panel (W6-07e): li-sms-setup (ui/admin/sms), shown only while enabled and only
+# to users holding sms.manage (the server filters the nav live).
+[[nav]]
+id = "setup"
+label = "SMS setup"
+perm = "sms.manage"
+keywords = ["sms", "text", "setup", "provider"]
+
+# BETA-PL-05: plugin routes are deny by default (session, and CSRF on non-GET); these
+# answer anonymously. A public non-GET names its guard (anansi | signed); load refuses one with neither.
+[routes]
+public = ["GET /ping", "POST /hook/inbound", "POST /hook/status", "POST /hook/twilio"]
+signed = ["POST /hook/inbound", "POST /hook/status", "POST /hook/twilio"]

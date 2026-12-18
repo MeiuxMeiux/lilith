@@ -1,0 +1,43 @@
+id = "nocturne-fleet"
+name = "Nocturne fleet"
+version = "0.1.0"
+api = "1.0"
+kind = "feature"
+
+[[permissions]]
+id = "nocturne_fleet.view"
+default_roles = ["admin"]
+
+[[permissions]]
+id = "nocturne_fleet.manage"
+default_roles = ["admin"]
+
+[[space]]
+id = "fleet"
+label = "Fleet"
+order = 110
+
+[[nav]]
+id = "hosts"
+label = "Hosts"
+perm = "nocturne_fleet.view"
+
+[[nav]]
+id = "heartbeats"
+label = "Heartbeats"
+perm = "nocturne_fleet.view"
+
+[[nav]]
+id = "alerts"
+label = "Alerts"
+perm = "nocturne_fleet.view"
+
+[[nav]]
+id = "drills"
+label = "Drills"
+perm = "nocturne_fleet.manage"
+
+[[nav]]
+id = "regions"
+label = "Regions"
+perm = "nocturne_fleet.view"

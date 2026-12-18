@@ -1,0 +1,10 @@
+[cta]
+primary = "Start free"
+secondary = "See features"
+
+[footer]
+blurb = "Nocturne is a fictional sample product."
+legal = "Sample content for fixtures only."
+
+[nav]
+items = ["Features", "Pricing", "Changelog", "About", "Contact"]

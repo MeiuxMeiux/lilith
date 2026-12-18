@@ -1,0 +1,15 @@
+# {{title}}: plans
+
+One file per plan (`YYYY-MM-DD-<topic>.md`); each card in it has this shape:
+
+```
+#### ID Title [size S|M|L, kind]
+Why: one or two lines.
+Files: the paths the card claims (its `Paths:`); a worker edits only these.
+Steps: numbered, small.
+Proof: the exact `just` lines that show it works.
+Done-when: one checkable sentence.
+```
+
+Cards in one wave share no file. A card is done when a commit subject starts with its ID.
+Deploys, DNS, keys, money and repo visibility are keeper steps: write them as a list, not cards.

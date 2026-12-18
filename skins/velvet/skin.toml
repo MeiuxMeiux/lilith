@@ -1,0 +1,11 @@
+# Data-only skin manifest. Fonts come from ui/kit/fonts/fonts.toml only.
+name = "Velvet"
+id = "velvet"
+default_variant = "dark"
+motion = "lively"
+background = "corner-glow"
+
+[fonts]
+display = "Playfair Display"
+body = "Inter"
+mono = "JetBrains Mono"

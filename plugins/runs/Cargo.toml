@@ -1,0 +1,35 @@
+[package]
+name = "lilith-plugin-runs"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lilith-sdk = { path = "../../crates/lilith-sdk" }
+lilith-store = { path = "../../crates/lilith-store" }
+lilith-pay = { path = "../../crates/lilith-pay" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json", "query"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Civil dates and zones for templates (same version as intake).
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# FromRow impls name rusqlite::Result; same version as lilith-store (no extra build).
+rusqlite = { version = "0.42", default-features = false }
+sha2 = "0.11"
+
+[dev-dependencies]
+lilith-kernel = { path = "../../crates/lilith-kernel" }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"

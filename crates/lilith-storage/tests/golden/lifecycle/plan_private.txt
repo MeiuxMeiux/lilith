@@ -1,0 +1,5 @@
+lifecycle plan: nocturne-private (private)
++ add     multipart-abort: abort incomplete multipart uploads anywhere in the bucket after 1 day
++ add     rejected-expire: expire objects under rejected/ after 30 days
++ add     tmp-expire: expire objects under tmp/ after 1 day
+summary: 3 add, 0 change, 0 remove, 0 keep, 0 needs_human

@@ -1,0 +1,64 @@
+{
+ "FromName": "Night Fan",
+ "MessageStream": "inbound",
+ "From": "Night Fan <fan@listener.example>",
+ "FromFull": {
+  "Email": "fan@listener.example",
+  "Name": "Night Fan",
+  "MailboxHash": ""
+ },
+ "To": "bookings+gig@nocturne.example",
+ "ToFull": [
+  {
+   "Email": "bookings+gig@nocturne.example",
+   "Name": "",
+   "MailboxHash": ""
+  }
+ ],
+ "Cc": "",
+ "CcFull": [],
+ "Bcc": "",
+ "BccFull": [],
+ "OriginalRecipient": "bookings+gig@nocturne.example",
+ "Subject": "Booking for March",
+ "MessageID": "pm-nocturne-0001",
+ "ReplyTo": "",
+ "MailboxHash": "",
+ "Date": "Sat, 5 Dec 2026 10:00:00 +0000",
+ "TextBody": "Hello Nocturne,\nbody of pm-nocturne-0001\n",
+ "HtmlBody": "<p>Hello <b>Nocturne</b></p>",
+ "StrippedTextReply": "",
+ "Tag": "",
+ "Headers": [
+  {
+   "Name": "Message-ID",
+   "Value": "<a1@listener.example>"
+  }
+ ],
+ "Attachments": [
+  {
+   "Name": "../../rider.pdf",
+   "Content": "JVBERi0xLjQKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK",
+   "ContentType": "application/pdf",
+   "ContentLength": 45
+  },
+  {
+   "Name": "photo.png",
+   "Content": "PGh0bWw+PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0PjwvaHRtbD4=",
+   "ContentType": "image/png",
+   "ContentLength": 40
+  },
+  {
+   "Name": "setup.exe",
+   "Content": "TVqQAGJpbmFyeQ==",
+   "ContentType": "application/octet-stream",
+   "ContentLength": 10
+  },
+  {
+   "Name": "notes.txt",
+   "Content": "c2V0IGxpc3Q6IG9uZSwgdHdvCg==",
+   "ContentType": "application/pdf",
+   "ContentLength": 19
+  }
+ ]
+}
