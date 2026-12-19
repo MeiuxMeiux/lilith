@@ -4,11 +4,13 @@
 // turn it. Data attributes only: data-faces="/box/front.avif /box/back.avif /box/left.avif
 // /box/right.avif /box/top.avif /box/bottom.avif" (same-origin; a missing face is a gradient)
 // and data-label (the name on a placeholder front). Full or calm: a slow idle turn until the
-// first touch; off (reduced motion): a still three-quarter view, turning by hand still works.
+// first touch. No data-faces: GET /box/box.json ({"faces":[six paths in SIDES order],
+// "label","size":[w,h,d]}, the owned box art faces) fills the faces and the proportions. Off (reduced motion): a still three-quarter view, turning by hand still works.
 import { watchLevel } from '../kit/motion/level.js';
 import { adopt } from '../kit/motion/sheet.js';
 
 export const SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
+export const MANIFEST = '/box/box.json';
 export const CSS = '.pb-on{display:grid;gap:1rem;justify-items:center}' +
   '.pb-stage{--pb-w:min(12rem,60vw);--pb-h:calc(var(--pb-w)*1.33);--pb-d:calc(var(--pb-w)*.33);' +
   'perspective:60rem;inline-size:calc(var(--pb-w)*1.6);block-size:calc(var(--pb-h)*1.3);display:grid;place-items:center;' +
@@ -44,16 +46,32 @@ export const faces = (attr) => {
 export const turn = ([rx, ry], dx, dy) => [Math.max(-60, Math.min(60, rx - dy * 0.5)), (ry + dx * 0.5) % 360];
 export const KEYS = { ArrowLeft: [-30, 0], ArrowRight: [30, 0], ArrowUp: [0, -30], ArrowDown: [0, 30] };
 
+/** Put the face images in (alt '' : the stage carries the label). */
+export function fill(box, list) {
+  [...box.children].forEach((f, i) => {
+    if (!list[i]) return;
+    const img = f.querySelector('img') || Object.assign(document.createElement('img'), { alt: '', decoding: 'async' });
+    img.src = list[i];
+    f.replaceChildren(img);
+  });
+}
+
+/** Height and depth as multiples of the width, from size [w,h,d]; null when not sane. */
+export const ratio = (size) => {
+  const [w, h, d] = Array.isArray(size) ? size.map(Number) : [];
+  return w > 0 && h / w > 0.2 && h / w < 4 && d / w > 0.02 && d / w < 2 ? [h / w, d / w] : null;
+};
+
 export function cuboid(list, label) {
   const box = document.createElement('div');
   box.className = 'pb-box';
   SIDES.forEach((side, i) => {
     const f = document.createElement('figure');
     f.className = `pb-face pb-${side}`;
-    if (list[i]) f.append(Object.assign(document.createElement('img'), { src: list[i], alt: '', loading: 'lazy', decoding: 'async' }));
-    else if (side === 'front' || side === 'left') f.textContent = label;
+    if (side === 'front' || side === 'left') f.textContent = label;
     box.append(f);
   });
+  fill(box, list);
   return box;
 }
 
@@ -73,6 +91,17 @@ export default function productBox(el) {
   stage.append(spin);
   el.classList.add('pb-on');
   el.prepend(stage);
+  if (!el.dataset.faces) {
+    fetch(MANIFEST, { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).then((m) => {
+        if (!m) return;
+        fill(box, faces((Array.isArray(m.faces) ? m.faces : []).join(' ')));
+        const r = ratio(m.size);
+        if (r) stage.style.setProperty('--pb-h', `calc(var(--pb-w)*${r[0].toFixed(3)})`);
+        if (r) stage.style.setProperty('--pb-d', `calc(var(--pb-w)*${r[1].toFixed(3)})`);
+        el.dataset.art = 'box';
+      }).catch(() => {}); // gradients stay
+  }
   let at = [-12, -32];
   let from = null;
   const set = (a) => {

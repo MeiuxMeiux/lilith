@@ -1,0 +1,14 @@
+# HEARTH-04 starter: blank. Only pages (so the address answers) and one home page;
+# every other plugin stays off until the person switches it on. Fictional product "Nocturne" only.
+name = "Blank"
+note = "Only pages; pick other plugins yourself."
+plugins = ["content"]
+
+[[pages]]
+slug = "home"
+title = "Nocturne"
+summary = "A blank start."
+[[pages.blocks]]
+kind = "hero"
+heading = "A blank start"
+body = "Nothing else is switched on yet. Open the admin to add pages and plugins."

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "externalBin": ["bin/lilithd"],
+    "resources": {
+      "../../../ui/admin/shell/dist/": "ui/admin/shell/dist/",
+      "../../../ui/kit/dist/": "ui/kit/dist/"
+    },
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/lib/systemd/user/lilithd.service": "../linux/lilithd.service"
+        }
+      }
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser" }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

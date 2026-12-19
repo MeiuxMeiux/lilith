@@ -1,0 +1,30 @@
+# HEARTH-04 starter: a small shop. Fictional product "Nocturne" only.
+name = "Shop"
+note = "Products, a cart and orders."
+plugins = ["content", "commerce"]
+skin = "obsidian-gold"
+
+[[pages]]
+slug = "home"
+title = "Nocturne Goods"
+summary = "Small-batch goods from the Nocturne studio."
+[[pages.blocks]]
+kind = "hero"
+heading = "Nocturne Goods"
+body = "Add your first product in the admin under Shop. It shows here once it is live."
+[[pages.blocks]]
+kind = "links"
+heading = "Before you order"
+[[pages.blocks.links]]
+label = "Shipping and returns"
+href = "/shipping"
+note = "When orders leave and how returns work."
+
+[[pages]]
+slug = "shipping"
+title = "Shipping and returns"
+summary = "When orders leave and how returns work."
+[[pages.blocks]]
+kind = "list"
+heading = "The short version"
+items = ["Orders leave within three working days", "Returns are free within thirty days", "Write to us from the contact page with any question"]

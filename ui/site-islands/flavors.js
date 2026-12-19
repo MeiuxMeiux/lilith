@@ -1,12 +1,13 @@
 // Flavor gallery (DS-24). The server sends the picks row and the strip (live same-origin
-// thumbnails of /?skin=<id>, inert). This island adds the dock: previous / next, light or
-// dark, shortlist, "this one", a 1-5 rating and a comment; plus a phone-width compare of
-// two flavors. Choosing a flavor PUTs /skin/choice (the visitor cookie, so the whole site
-// keeps it) and swaps the stylesheet in place: the sheet href comes from a ?skin= preview
-// of this page. Feedback is a full snapshot per flavor, POSTed to /skin/feedback (admin
-// to-dos). Custom controls only (buttons with aria-pressed, a textarea); toolbar arrows
-// move focus; no motion is added. There is no generate button.
-const SHEET = /<link[^>]+href="(\/(?:assets|skin)\/[^"]+\.css)"/;
+// thumbnails of /?skin=<id>, inert). Two modes (REL2-B): `showcase` (flavors-show.js, an easy
+// try-on, nothing stored) for signed-out visitors, so a public page never shows review tools;
+// `review` (a client design round: signed in) adds this dock: previous / next, light or dark,
+// shortlist, "this one", a 1-5 rating and a comment, plus a phone-width compare. data-mode on
+// the section forces either. Choosing a flavor in review PUTs /skin/choice (the visitor cookie)
+// and swaps the sheet in place; feedback is POSTed to /skin/feedback (admin to-dos). Toolbar
+// arrows move focus; no motion is added. There is no generate button.
+import showcase, { swap } from './flavors-show.js';
+
 const KEY = 'li-flavor-fb';
 let token = null; // signed in: the session's CSRF token from GET /skin/feedback ('' signed out)
 const csrf = async () => (token ??= await fetch('/skin/feedback', { credentials: 'same-origin' })
@@ -41,16 +42,12 @@ function btn(label, cls, onPress) {
 
 /** Wear `id` + `mode` now and keep it (the visitor choice). */
 export async function wear(id, mode) {
-  const html = document.documentElement;
   const r = await fetch('/skin/choice', await json('PUT', { skin: id, mode }));
-  if (!r.ok) return false;
-  const page = await fetch(`${location.pathname}?skin=${id}&mode=${mode}`, { credentials: 'same-origin' });
-  const href = (await page.text()).match(SHEET)?.[1];
-  const link = document.querySelector('link[rel="stylesheet"][href^="/assets/skin-"], link[rel="stylesheet"][href^="/skin/"]');
-  if (href && link) link.href = href;
-  Object.assign(html.dataset, { skin: id, theme: mode });
-  return true;
+  return r.ok && swap(id, mode);
 }
+
+/** `showcase` or `review`: data-mode when set, else review only for a signed-in session. */
+export const modeOf = async (root) => root.dataset.mode || ((await csrf()) ? 'review' : 'showcase');
 
 function frame(id, name) {
   const f = el('iframe');
@@ -85,11 +82,13 @@ function roving(bar) {
   });
 }
 
-export default function flavors(root) {
+export default async function flavors(root) {
   const cards = [...root.querySelectorAll('.li-flavor')];
   const ids = cards.map((c) => c.dataset.skin);
   const names = cards.map((c) => c.querySelector('.li-flavor-name')?.textContent || c.dataset.skin);
-  if (!ids.length) return;
+  if (!ids.length || root.dataset.shown) return;
+  root.dataset.shown = await modeOf(root);
+  if (root.dataset.shown === 'showcase') return showcase(root, ids, names), (root.dataset.hydrated = '');
   const html = document.documentElement;
   const st = { at: Math.max(0, ids.indexOf(html.dataset.skin)), dark: dark(html.dataset.theme), fb: notes() };
   const dock = el('div', 'li-flavor-dock');

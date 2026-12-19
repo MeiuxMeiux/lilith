@@ -4,11 +4,12 @@
   // Save posts the whole Meta (media.manage); a generated image of a person is refused by
   // the server, so the switch and consent stay honest rather than hidden. Next to fix opens
   // the next item in the list that still has a to-do (unsaved edits here are dropped).
+  // Retire hides it from the library (refused, with the pages named, while a page shows it).
   import { untrack } from 'svelte';
   import { CONSENTS } from '../src/api.js';
   import { CONSENT, RATIOS, TODO, position, todo } from '../src/library.js';
 
-  let { d, src = '', busy = false, onsave, onclose, onnext = null } = $props();
+  let { d, src = '', busy = false, onsave, onclose, onnext = null, onretire = null } = $props();
   let m = $state(untrack(() => ({ ...d.item.meta }))); // a copy per opened item ({#key} remounts)
   const v = (e) => e.currentTarget.value ?? '';
   const left = $derived(todo({ ...d.item, meta: m }));
@@ -32,7 +33,8 @@
       <div class="crops" data-crops>
         {#each RATIOS as r}
           <figure class="crop" data-crop={r.key}>
-            <img class={`ratio-${r.key}`} {src} alt="" use:at={position(m.focal_x, m.focal_y)} />
+            <img class={`ratio-${r.key}`} {src} alt="" loading="lazy" decoding="async" use:at={position(m.focal_x, m.focal_y)}
+              onerror={(e) => (e.currentTarget.hidden = true)} />
             <figcaption class="note">{r.label}</figcaption>
           </figure>
         {/each}
@@ -53,6 +55,7 @@
   <div class="row">
     <li-button data-act="save" disabled={busy} onclick={() => onsave($state.snapshot(m))}>Save details</li-button>
     {#if onnext}<li-button variant="secondary" data-act="next" disabled={busy} onclick={onnext}>Next to fix</li-button>{/if}
+    {#if onretire}<li-button class="end" variant="secondary" data-act="retire" disabled={busy} onclick={onretire}>Retire</li-button>{/if}
   </div>
   <h3>Where it is used</h3>
   {#if d.uses.length}

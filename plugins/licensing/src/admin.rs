@@ -69,6 +69,11 @@ impl Keys {
         Self { store, now }
     }
 
+    /// The clients registry over the same store and clock (Y16-01).
+    pub fn clients(&self) -> crate::Clients {
+        crate::Clients::new(self.store.clone(), self.now.clone())
+    }
+
     /// Every key, newest first, with the seats in use right now.
     pub fn list(&self) -> Result<Vec<KeyRow>, Error> {
         let now = (self.now)();

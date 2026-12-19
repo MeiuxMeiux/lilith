@@ -2,7 +2,8 @@
 // where art is pending), drag and arrow keys turn it, the idle turn stops at the first touch
 // and never runs under reduced motion.
 import { beforeEach, describe, expect, it } from 'vitest';
-import productBox, { faces, turn } from '../product-box.js';
+import productBox, { faces, ratio, turn } from '../product-box.js';
+const tick = () => new Promise((r) => setTimeout(r, 0));
 import { limits } from './limits.js';
 
 let reduce;
@@ -11,6 +12,7 @@ const serve = (attr = '') => {
   return document.querySelector('[data-island]');
 };
 beforeEach(() => {
+  globalThis.fetch = async () => ({ ok: false }); // REL2-B: islands ask for their manifests
   reduce = false;
   localStorage.clear();
   document.adoptedStyleSheets = [];
@@ -59,6 +61,23 @@ describe('product box', () => {
     const still = serve();
     productBox(still);
     expect(still.classList.contains('pb-spin')).toBe(false);
+  });
+
+  it('REL2-B: no data-faces reads /box/box.json (faces + proportions)', async () => {
+    const six = ['front', 'back', 'left', 'right', 'top', 'bottom'].map((s) => `/box/${s}.webp`);
+    const real = globalThis.fetch;
+    globalThis.fetch = async (u) => ({ ok: u === '/box/box.json', json: async () => ({ faces: six, size: [1, 1.42, 0.22] }) });
+    try {
+      const el = serve();
+      productBox(el);
+      await tick();
+      expect([...el.querySelectorAll('.pb-face img')].map((i) => i.getAttribute('src'))).toEqual(six);
+      expect(el.querySelector('.pb-stage').style.getPropertyValue('--pb-h')).toBe('calc(var(--pb-w)*1.420)');
+      expect(el.dataset.art).toBe('box');
+      expect(ratio([1, 99, 1])).toBeNull();
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 
   it('meets the hard limits', () => limits('product-box.js'));

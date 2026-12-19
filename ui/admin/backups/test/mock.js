@@ -9,20 +9,25 @@ export const LIVE = '/srv/nocturne/data/db/lilith.sqlite';
 export const NEW = '/srv/nocturne/data/backups/drills/01D/restored';
 
 export function server({ approve = true } = {}) {
-  const s = { calls: [], stepUps: 0, steppedUp: false, key: null, runs: [], drills: [] };
+  const s = { calls: [], stepUps: 0, steppedUp: false, key: null, target: { kind: 'bucket', path: '' }, runs: [], drills: [] };
   const gate = () => (!s.steppedUp ? json({ error: 'step_up' }, 403) : null);
   s.fetch = async (url, init = {}) => {
     const u = String(url);
     const method = init.method ?? 'GET';
     const body = typeof init.body === 'string' && init.body ? JSON.parse(init.body) : null;
     s.calls.push({ url: u, method, body });
-    if (method === 'GET' && u === `${B}/status`) return json({ key: s.key, live: LIVE, runs: s.runs, drills: s.drills });
+    if (method === 'GET' && u === `${B}/status`) return json({ key: s.key, live: LIVE, target: s.target, runs: s.runs, drills: s.drills });
     const g = method === 'POST' ? gate() : null;
     if (g) return g;
     if (u === `${B}/key`) {
       if (!String(body?.identity).startsWith('AGE-SECRET-KEY-1')) return json({ error: 'not_an_age_identity' }, 400);
       s.key = { recipient: 'age1nocturne', last4: body.identity.slice(-4) };
       return json(s.key);
+    }
+    if (u === `${B}/target`) {
+      if (body?.folder === null) return json((s.target = { kind: 'bucket', path: '' }));
+      if (!String(body?.folder).startsWith('/')) return json({ error: 'bad_folder', detail: 'folder must be an absolute path' }, 400);
+      return json((s.target = { kind: 'folder', path: `${body.folder}/lilith-backups` }));
     }
     if (u === `${B}/run`) {
       if (!s.key) return json({ error: 'no_key' }, 409);

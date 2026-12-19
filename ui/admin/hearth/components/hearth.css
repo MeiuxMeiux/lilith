@@ -1,0 +1,23 @@
+:host { display: block; min-inline-size: 0; color: var(--li-text); font-family: var(--li-font-body); }
+:host([hidden]) { display: none; }
+.wiz { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--li-space-4); max-inline-size: 48rem; margin: 0 auto; padding: var(--li-space-4); min-inline-size: 0; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--li-space-3); min-inline-size: 0; }
+.row { display: flex; flex-wrap: wrap; gap: var(--li-space-2); align-items: center; }
+.row > li-input { flex: 1 1 12rem; min-inline-size: 0; }
+h1 { margin: 0; font-family: var(--li-font-display); font-size: var(--li-text-xl); overflow-wrap: anywhere; }
+h1:focus-visible { outline: 2px solid var(--li-accent-text); outline-offset: 2px; }
+p { margin: 0; overflow-wrap: anywhere; }
+.note { color: var(--li-muted); font-size: var(--li-text-sm); }
+.err { color: var(--li-danger); font-size: var(--li-text-sm); }
+.err:empty, .note:empty { display: none; }
+.steps { display: flex; flex-wrap: wrap; gap: var(--li-space-1) var(--li-space-3); margin: 0; padding: 0; list-style: none; font-size: var(--li-text-sm); color: var(--li-muted); }
+.steps [aria-current] { color: var(--li-text); font-weight: 600; }
+.rows { display: grid; gap: var(--li-space-2); margin: 0; padding: 0; list-style: none; }
+.card { display: grid; gap: var(--li-space-1); padding: var(--li-space-3); background: var(--li-surface); border: 1px solid var(--li-border); border-radius: var(--li-radius-md); min-inline-size: 0; }
+.word { font-weight: 600; }
+.fail .word { color: var(--li-danger); }
+.codes { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--li-space-1); margin: 0; padding: 0; list-style: none; }
+code { font-family: var(--li-font-mono); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
+.addr { font-family: var(--li-font-mono); overflow-wrap: anywhere; }
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--li-space-2); }
+.embed { min-inline-size: 0; }

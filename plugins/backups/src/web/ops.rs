@@ -34,7 +34,7 @@ impl BackupsWeb {
         };
         let cfg = cfg.work_dir(&self.paths.work);
         let p = &self.paths;
-        let runner = Runner::new(self.store.clone(), p.objects.clone(), cfg, p.alert.clone());
+        let runner = Runner::new(self.store.clone(), self.objects(), cfg, p.alert.clone());
         match runner.run("manual") {
             Ok(r) => {
                 let out = json!({ "id": r.id, "object_key": r.object_key, "size": r.size, "sha256": r.sha256 });
@@ -62,7 +62,7 @@ impl BackupsWeb {
         let id: Arc<dyn age::Identity + Send + Sync> = Arc::new(identity);
         let drill = Drill::new(
             self.store.clone(),
-            p.objects.clone(),
+            self.objects(),
             &p.drills,
             id,
             p.alert.clone(),

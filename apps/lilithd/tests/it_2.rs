@@ -17,6 +17,8 @@ mod fonts_slug;
 mod genart_mount;
 #[path = "genart_spend.rs"]
 mod genart_spend;
+#[path = "hearth_doctor.rs"]
+mod hearth_doctor;
 #[path = "heavy_budget.rs"]
 mod heavy_budget;
 #[path = "hecate.rs"]
@@ -81,6 +83,8 @@ mod nav_tags;
 mod onboarding;
 #[path = "onboarding_facts.rs"]
 mod onboarding_facts;
+#[path = "origins.rs"]
+mod origins;
 #[path = "packs_audit.rs"]
 mod packs_audit;
 #[path = "packs_install.rs"]

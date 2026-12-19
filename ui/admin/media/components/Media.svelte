@@ -5,14 +5,17 @@
   // files upload one by one, raw body + metadata query), a search box, and a grid of items
   // with to-do badges (missing alt text or licence). Opening an item shows Detail: focal
   // point, crop previews at phone and desktop ratios, alt/credit/licence/source/consent,
-  // where it is used. 403 on load = No access. Thumbnails are this session's local previews
-  // (the public route serves only items a published page uses), else the item's colour.
-  // Filters (type, to-do, person) and sorts narrow the grid; ticked items get BulkMeta.
+  // where it is used. 403 on load = No access. Thumbnails are this session's local previews,
+  // else the staff preview (smallest cut, lazy) over the item's colour; crops use a larger cut.
+  // Filters (type, to-do, person) and sorts narrow the grid; ticked items get BulkMeta and
+  // BulkRetire. Show > Retired swaps the grid for Retired (Restore); Detail has Retire.
   import { kit } from '../../../kit/src/host.js';
-  import { detail, items, setMeta, upload } from '../src/api.js';
-  import { TODO, preview, remember, shown, size, todo, why } from '../src/library.js';
+  import { detail, items, retire, setMeta, upload } from '../src/api.js';
+  import { TODO, crop, remember, shown, size, tile, todo, why } from '../src/library.js';
   import { NEEDS, SORTS, TYPES, narrow, next, total } from '../src/filters.js';
   import BulkMeta from './BulkMeta.svelte';
+  import BulkRetire from './BulkRetire.svelte';
+  import Retired from './Retired.svelte';
   import Detail from './Detail.svelte';
   import Thumb from './Thumb.svelte';
   import css from './media.css?inline';
@@ -79,6 +82,19 @@
       done = 'Saved.';
     });
   }
+  async function onretire() {
+    const id = open.item.id;
+    busy = true;
+    err = done = '';
+    try {
+      await retire(api, id);
+      [open, all, done] = [null, await items(api), 'Retired. Restore it from Show > Retired.'];
+    } catch (e) {
+      err = why(e); // a 403 here is one action refused, not the whole library
+    } finally {
+      busy = false;
+    }
+  }
 </script>
 
 <section class="stack" aria-labelledby="media-h">
@@ -103,14 +119,16 @@
             </li-select>
           {/each}
         </div>
+        {#if f.needs === 'retired'}<Retired {api} onrestored={load} />{:else}
         {#if loaded}<p class="note" data-total>{list.length === all.length ? `${all.length} items` : `${list.length} of ${all.length} items`} · {size(total(all))} in the library</p>{/if}
         <BulkMeta {api} {picked} onend={() => ((ticked = []), load())} ondenied={() => (denied = true)} />
+        <BulkRetire {api} {picked} onend={() => ((ticked = []), load())} />
         {#if loaded && !all.length}<p class="note" data-empty>Nothing here yet. Drop a file above to start.</p>{/if}
         <ul class="grid" data-grid aria-busy={busy}>
           {#each list as i (i.id)}
             <li class="card tile" data-item={i.id} data-open={open?.item.id === i.id || undefined}>
               <li-check label="Select" data-pick checked={ticked.includes(i.id)} onchange={(e) => tick(i.id, e.detail.checked)}></li-check>
-              <Thumb {i} src={preview(i.id)} />
+              <Thumb {i} src={tile(i)} />
               <span class="note">{i.width && i.height ? `${i.width}×${i.height} · ` : ''}{size(i.bytes)}</span>
               {#each todo(i) as t}<span class="chip todo" data-todo={t}>{TODO[t]}</span>{/each}
               <li-button variant="secondary" data-act="open" onclick={() => pick(i.id)}>
@@ -119,9 +137,10 @@
             </li>
           {/each}
         </ul>
+        {/if}
       </div>
       {#if open}
-        {#key open.item.id}<Detail d={open} src={preview(open.item.id)} {busy} {onsave} onclose={() => (open = null)} onnext={after ? () => pick(after.id) : null} />{/key}
+        {#key open.item.id}<Detail d={open} src={crop(open.item)} {busy} {onsave} onclose={() => (open = null)} onnext={after ? () => pick(after.id) : null} {onretire} />{/key}
       {/if}
     </div>
   {/if}

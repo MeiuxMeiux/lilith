@@ -107,6 +107,21 @@ test('backups: run a backup, drill a restore into a NEW file, old file kept', as
       expect(s.drills[0].status).toBe('drill_ok');
       expect(s.drills[0].path).toBeTruthy();
     });
+
+    await test.step('HEARTH-08: the panel saves a backup folder; the next run lands in it', async () => {
+      const folder = fs.mkdtempSync(path.join(o.dir, 'usb-'));
+      await page.goto(`${base}/admin/#/p/backups`);
+      await page.reload();
+      const bk = page.locator('li-backups');
+      await expect(bk.getByRole('button', { name: 'Save folder' })).toBeVisible();
+      await bk.getByLabel('Backup folder').fill(folder);
+      await bk.getByRole('button', { name: 'Save folder' }).click();
+      const into = path.join(folder, 'lilith-backups');
+      await expect(bk.getByRole('status')).toHaveText(`Backups now go to ${into}.`);
+      await expect(bk.locator('[data-target]')).toHaveText(into);
+      await bk.getByRole('button', { name: 'Run backup' }).click();
+      await expect.poll(() => fs.existsSync(into) && fs.readdirSync(into, { recursive: true }).length).toBeGreaterThan(0);
+    });
     expect(o.errors, 'no uncaught page errors').toEqual([]);
   } finally {
     await o.close();

@@ -43,7 +43,9 @@ export const loaders = {
   notify: () => import('../../notify/src/index.js'), // DD-11: my notifications
   reports: () => import('../../reports/src/index.js'), // DD-13: run reports
   licences: () => import('../../licences/src/index.js'), // L1-05: license keys, issue once, revoke
+  clients: () => import('../../clients/src/index.js'), // Y16-01: private clients registry, revisions + timeline
   funnels: () => import('../../funnels/src/index.js'), // L1-10: funnels, step map, leads, go live
+  hearth: () => import('../../hearth/src/index.js'), // HEARTH-03: first-run wizard (/admin/hearth)
   feedback: () => import('./Feedback.svelte'),
 };
 

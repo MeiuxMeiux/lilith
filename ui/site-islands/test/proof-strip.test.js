@@ -23,11 +23,12 @@ describe('proof-strip', () => {
     await strip(el());
     expect(fetch).toHaveBeenCalledWith(API, expect.objectContaining({ credentials: 'same-origin' }));
     const rows = [...el().querySelectorAll('.ps-row li')].map((li) => li.textContent);
-    expect(rows).toEqual(['13skins', '30plugins, 16 on by default', '86 / 132cards done',
+    expect(rows).toEqual(['13skins', '30plugins, 16 on by default',
       '82.0 MBlilith.AppImage', '5.4 MBlilith.deb']);
     expect(el().querySelector('.ps-when').textContent).toBe('Measured on 2026-12-18.');
     expect(el().dataset.state).toBe('measured');
     expect(el().textContent).not.toContain('tests'); // null is hidden, never guessed
+    expect(el().textContent).not.toContain('cards'); // internal progress is never public
     expect(await strip(el())).toBeNull(); // once
   });
 

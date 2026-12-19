@@ -44,6 +44,23 @@ impl Host for MediaHost {
             .read(|c| Ok(crate::perms::allowed(c, user, perm).unwrap_or(false)))
             .unwrap_or(false)
     }
+
+    /// `content:node:<id>` -> that page's title (its slug when untitled).
+    fn owner_name(&self, owner: &str) -> String {
+        let Some(id) = owner.strip_prefix(super::pages::media_uses::OWNER) else {
+            return owner.to_owned();
+        };
+        let sql =
+            "SELECT CASE title WHEN '' THEN slug ELSE title END FROM content_nodes WHERE id = ?1";
+        let name: Option<(String,)> = self.store.read(|c| c.opt(sql, [id])).ok().flatten();
+        name.map_or_else(|| owner.to_owned(), |n| n.0)
+    }
+
+    fn audit(&self, actor: &str, action: &str, target: &str) -> Result<(), String> {
+        let row =
+            |c: &lilith_store::Conn<'_>| crate::audit::append_on(c, actor, action, target, "{}");
+        self.store.write(row).map_err(|e| e.to_string())
+    }
 }
 
 /// The library over `store` and the local media dir (made if missing; nothing removed).

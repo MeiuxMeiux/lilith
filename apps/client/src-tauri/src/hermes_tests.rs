@@ -1,6 +1,5 @@
-//! Installer smoke in a scratch profile (a TempDir, never the real app data folder):
-//! verify a manifest signed by a throwaway in-memory test key, stage the download,
-//! and prove a bad download, a rollback and a second stage write nothing over anything.
+//! Installer smoke in a scratch TempDir profile: verify a manifest signed by a throwaway
+//! test key, stage it; a bad download, a rollback and a second stage overwrite nothing.
 
 use base64::Engine;
 use ed25519_dalek::{Signer, SigningKey};
@@ -36,6 +35,7 @@ fn signed(version: &str) -> (Vec<u8>, Vec<u8>) {
             url: "https://dl.nocturne.example/nocturne-setup.bin".into(),
             sha256: sum,
             size: BYTES.len() as u64,
+            part: String::new(),
         }],
     };
     let raw = serde_json::to_vec(&m).unwrap();

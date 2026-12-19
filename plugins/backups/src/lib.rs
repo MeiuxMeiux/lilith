@@ -18,6 +18,7 @@
 //!
 //! Over HTTP (BETA-E2E-02a, [`web::BackupsWeb`]): owner-only routes with step-up on every
 //! write, the owner's age identity vault-sealed in `backups_keys` ([`keys`]).
+//! Targets (HEARTH-08, [`target`]): the bucket or an owner-picked local folder.
 //! [`last_good_age_ms`] (W8-02) feeds Heimdall's "no good backup in N hours" alarm.
 
 mod config;
@@ -29,6 +30,7 @@ mod seal;
 mod snapshot;
 mod stale;
 mod switch;
+pub mod target;
 pub mod web;
 
 use std::sync::Arc;
@@ -65,6 +67,8 @@ pub const MIGRATION_V2: &str = include_str!("../migrations/0002_drills.sql");
 pub const MIGRATION_V3: &str = include_str!("../migrations/0003_switches.sql");
 /// The v4 migration (the owner's vault-sealed age identity).
 pub const MIGRATION_V4: &str = include_str!("../migrations/0004_keys.sql");
+/// The v5 migration (backup targets: bucket or a local folder, HEARTH-08).
+pub const MIGRATION_V5: &str = include_str!("../migrations/0005_targets.sql");
 
 /// Idempotency key for the daily backup: one job per UTC day.
 pub fn schedule_key(now_ms: u64) -> String {
@@ -116,6 +120,10 @@ impl Plugin for Backups {
             MigrationSrc {
                 version: 4,
                 sql: MIGRATION_V4,
+            },
+            MigrationSrc {
+                version: 5,
+                sql: MIGRATION_V5,
             },
         ]
     }

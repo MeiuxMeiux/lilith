@@ -41,8 +41,9 @@ export function freePort() {
 
 /** Boot lilithd in <run>/<name>; resolves { base, setupLink, dir, stop } once /health answers.
  *  `skins`: repo skins/<id> dirs copied in as product packs (<dir>/site/skins, read at boot).
- *  `bin`: another lilithd build under target/ (the soak runs the release one); `pid` is returned. */
-export async function boot(name = 'lilithd', { skins = [], bin = BIN } = {}) {
+ *  `bin`: another lilithd build under target/ (the soak runs the release one); `pid` is returned.
+ *  `hearth` (HEARTH-03c): pass --hearth and also resolve `hearthToken` (stdout only, never stored). */
+export async function boot(name = 'lilithd', { skins = [], bin = BIN, hearth = false } = {}) {
   for (const p of [bin, path.join(UI, 'li-admin-shell.js')]) {
     if (!fs.existsSync(p)) throw new Error(`e2e: missing ${p} (just e2e builds it)`);
   }
@@ -53,12 +54,12 @@ export async function boot(name = 'lilithd', { skins = [], bin = BIN } = {}) {
   fs.writeFileSync(path.join(dir, 'lilith.toml'), TOML);
   for (const id of skins) fs.cpSync(path.join(REPO, 'skins', id), path.join(dir, 'site', 'skins', id), { recursive: true });
   const port = await freePort();
-  const args = ['--config', path.join(dir, 'lilith.toml'), '--listen', `127.0.0.1:${port}`, '--ui', UI, '--web', REPO];
+  const args = ['--config', path.join(dir, 'lilith.toml'), '--listen', `127.0.0.1:${port}`, '--ui', UI, '--web', REPO, ...(hearth ? ['--hearth'] : [])];
   const env = { PATH: process.env.PATH ?? '/usr/bin:/bin' };
   const child = spawn(bin, args, { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'] });
   const log = fs.createWriteStream(path.join(dir, 'lilithd.log'));
   child.stderr.pipe(log);
-  const setupLink = await linkFrom(child);
+  const [setupLink, hearthToken] = await linkFrom(child, hearth);
   const base = `http://localhost:${port}`;
   await healthy(`http://127.0.0.1:${port}/health`, child);
   const stop = () => new Promise((ok) => {
@@ -66,11 +67,12 @@ export async function boot(name = 'lilithd', { skins = [], bin = BIN } = {}) {
     child.once('exit', () => ok());
     child.kill('SIGTERM');
   });
-  return { base, setupLink, dir, stop, pid: child.pid };
+  return { base, setupLink, hearthToken, dir, stop, pid: child.pid };
 }
 
-// The setup link is printed once on stdout (never logged): read it, never store it.
-function linkFrom(child) {
+// The setup link (and with --hearth the wizard token) is printed once on stdout (never
+// logged): read it, never store it.
+function linkFrom(child, hearth) {
   return new Promise((ok, fail) => {
     let buf = '';
     const t = setTimeout(() => fail(new Error('e2e: no setup link within 20 s')), 20_000);
@@ -78,7 +80,8 @@ function linkFrom(child) {
     child.stdout.on('data', (d) => {
       buf += d;
       const m = /(http:\/\/localhost:\d+\/admin\/setup#[A-Za-z0-9_-]+)/.exec(buf);
-      if (m) clearTimeout(t), ok(m[1]);
+      const h = /lilithd: hearth-token ([0-9a-f]{64})\n/.exec(buf);
+      if (m && (h || !hearth)) clearTimeout(t), ok([m[1], h?.[1] ?? '']);
     });
   });
 }

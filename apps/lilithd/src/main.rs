@@ -1,4 +1,6 @@
-//! `lilithd [--config lilith.toml] [--listen 127.0.0.1:8787] [--ui DIR] [--web DIR] [--no-safe-mode]`
+//! `lilithd [--config lilith.toml] [--listen 127.0.0.1:8787] [--ui DIR] [--web DIR] [--no-safe-mode] [--hearth]`
+//! `--hearth` (HEARTH-02, the tray only): with no owner yet, open the wizard gate and print its
+//! per-boot token once on stdout as `lilithd: hearth-token <hex>` (never logged).
 //! `--web` = the dir holding ui/kit/dist and vendor/ (W6-06b Listen page); default: the config's dir.
 //! `lilithd --log-sample` prints the golden log line (W6-03b cross-binary test).
 
@@ -11,7 +13,7 @@ use lilithd::{app_at, boot, ui, BootOptions};
 
 const T: &str = "lilithd";
 const USAGE: &str =
-    "usage: lilithd [--config F] [--listen ADDR] [--ui DIR] [--web DIR] [--no-safe-mode]";
+    "usage: lilithd [--config F] [--listen ADDR] [--ui DIR] [--web DIR] [--no-safe-mode] [--hearth]";
 
 /// Default UI dist path, relative to the config file's directory.
 fn default_ui_dist(config: &Path) -> PathBuf {
@@ -19,14 +21,14 @@ fn default_ui_dist(config: &Path) -> PathBuf {
     dir.join("ui/admin/shell/dist")
 }
 
-fn args() -> Result<(BootOptions, bool, PathBuf), String> {
+fn args() -> Result<(BootOptions, bool, PathBuf, bool), String> {
     let (mut config, mut listen, mut ui, mut no_safe) = (
         PathBuf::from("lilith.toml"),
         "127.0.0.1:8787".to_string(),
         None,
         false,
     );
-    let mut web = None;
+    let (mut web, mut hearth) = (None, false);
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         let mut val = || it.next().ok_or_else(|| format!("{a} needs a value"));
@@ -36,6 +38,7 @@ fn args() -> Result<(BootOptions, bool, PathBuf), String> {
             "--ui" => ui = Some(PathBuf::from(val()?)),
             "--web" => web = Some(PathBuf::from(val()?)),
             "--no-safe-mode" => no_safe = true,
+            "--hearth" => hearth = true,
             "-h" | "--help" => return Err(USAGE.into()),
             other => return Err(format!("unknown argument {other}")),
         }
@@ -48,7 +51,7 @@ fn args() -> Result<(BootOptions, bool, PathBuf), String> {
         egress_fixtures: None,
         ui_dist,
     };
-    Ok((o, no_safe, web))
+    Ok((o, no_safe, web, hearth))
 }
 
 fn fail(msg: &str, e: impl std::fmt::Display) -> ExitCode {
@@ -61,7 +64,7 @@ async fn main() -> ExitCode {
     if std::env::args().nth(1).as_deref() == Some("--log-sample") {
         return log::print_sample();
     }
-    let (o, no_safe, web) = match args() {
+    let (o, no_safe, web, hearth) = match args() {
         Ok(o) => o,
         Err(e) => {
             eprintln!("lilithd: {e}");
@@ -82,6 +85,13 @@ async fn main() -> ExitCode {
     if let Some(link) = &b.setup_link {
         // Printed once, to the operator's terminal only; never logged.
         println!("lilithd: no owner yet. Open this link within 30 minutes to register:\n  {link}");
+        if hearth {
+            match b.wiring.hearth().enable(&o.listen) {
+                Ok(Some(t)) => println!("lilithd: hearth-token {t}"),
+                Ok(None) => {}
+                Err(e) => return fail("hearth gate", e),
+            }
+        }
     }
     let assets = match ui::Assets::load(&o.ui_dist) {
         Ok(a) => a,

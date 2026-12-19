@@ -3,10 +3,12 @@
 // Plus the hard limits for the island's module graph: <= 8 kB gzip, CSP-clean.
 import { beforeEach, describe, expect, it } from 'vitest';
 import depthHero, { planes, src, tier } from '../depth-hero.js';
+const tick = () => new Promise((r) => setTimeout(r, 0));
 import { limits } from './limits.js';
 
 let reduce;
 beforeEach(() => {
+  globalThis.fetch = async () => ({ ok: false }); // REL2-B: islands ask for their manifests
   reduce = false;
   localStorage.clear();
   document.adoptedStyleSheets = [];
@@ -50,6 +52,21 @@ describe('depth hero', () => {
     depthHero(host());
     expect(host().classList.contains('dh-move')).toBe(true);
     expect(host().classList.contains('dh-glint')).toBe(false);
+  });
+
+  it('REL2-B: no data-planes reads /art/hero.json', async () => {
+    const real = globalThis.fetch;
+    globalThis.fetch = async (u) => ({ ok: u === '/art/hero.json', json: async () => ({ planes: ['/art/hero-960.webp'] }) });
+    try {
+      document.body.innerHTML = '<div data-island="depth-hero"><p>Hi</p></div>';
+      const el = document.querySelector('[data-island]');
+      depthHero(el);
+      await tick();
+      expect([...el.querySelectorAll('.dh-plane img')].map((i) => i.getAttribute('src'))).toEqual(['/art/hero-960.webp']);
+      expect(el.dataset.art).toBe('hero');
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 
   it('meets the hard limits', () => limits('depth-hero.js'));

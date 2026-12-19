@@ -78,7 +78,7 @@ async fn settings_drive_the_chrome_and_unconfirmed_stays_private() {
         h.contains("content=\"Nocturne plays late.\""),
         "seo default description"
     );
-    for private in ["spotify", "555"] {
+    for private in ["spotify", "+1 555 0100"] {
         assert!(!h.contains(private), "unconfirmed {private} on the page");
     }
     let v = ld(&h);

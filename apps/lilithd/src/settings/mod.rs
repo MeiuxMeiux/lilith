@@ -10,7 +10,7 @@
 
 mod audit;
 mod check;
-mod db;
+pub(crate) mod db;
 #[cfg(feature = "passphrase")]
 pub mod passphrase;
 pub mod seed;

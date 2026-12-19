@@ -1,6 +1,8 @@
 //! Routes (mounted under `/p/media`). Public: `GET /{id}/{variant}`, immutable, only for
 //! items a published owner uses. Staff (session, CSRF on writes, RBAC read live):
-//! `GET /items`, `GET /items/{id}`, `POST /upload?<meta>` (raw body), `POST /items/{id}/meta`.
+//! `GET /items`, `GET /items/{id}`, `POST /upload?<meta>` (raw body), `POST /items/{id}/meta`,
+//! `GET /items/{id}/preview/{variant}` (any live item, `private, no-store`; preview.rs),
+//! retire / restore / retired list / bulk retire (media.manage; retire.rs).
 
 use std::sync::Arc;
 
@@ -21,14 +23,15 @@ pub const CACHE: &str = "public, max-age=31536000, immutable";
 pub const CSP: &str = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
 
 #[derive(Clone)]
-struct St {
-    lib: Library,
-    host: Arc<dyn Host>,
+pub(crate) struct St {
+    pub(crate) lib: Library,
+    pub(crate) host: Arc<dyn Host>,
 }
 
-fn fail(e: &Error) -> Response {
+pub(crate) fn fail(e: &Error) -> Response {
     let code = match e {
         Error::NotFound => StatusCode::NOT_FOUND,
+        Error::InUse(_) => StatusCode::CONFLICT,
         Error::TooLarge { .. } | Error::Media(lilith_media::MediaError::TooLarge { .. }) => {
             StatusCode::PAYLOAD_TOO_LARGE
         }
@@ -39,8 +42,8 @@ fn fail(e: &Error) -> Response {
 }
 
 /// The caller id if signed in, holding `perm`, and (for writes) CSRF-valid.
-fn gate(s: &St, head: &HeaderMap, perm: &str, write: bool) -> Result<String, StatusCode> {
-    let c = s.host.who(head).ok_or(StatusCode::UNAUTHORIZED)?;
+pub(crate) fn gate(s: &St, h: &HeaderMap, perm: &str, write: bool) -> Result<String, StatusCode> {
+    let c = s.host.who(h).ok_or(StatusCode::UNAUTHORIZED)?;
     if write && !c.csrf_ok {
         return Err(StatusCode::FORBIDDEN);
     }
@@ -50,7 +53,7 @@ fn gate(s: &St, head: &HeaderMap, perm: &str, write: bool) -> Result<String, Sta
     Ok(c.id)
 }
 
-async fn blocking<T: Send + 'static>(
+pub(crate) async fn blocking<T: Send + 'static>(
     f: impl FnOnce() -> crate::Result<T> + Send + 'static,
 ) -> crate::Result<T> {
     tokio::task::spawn_blocking(f)
@@ -140,6 +143,8 @@ pub fn router(lib: Library, host: Arc<dyn Host>) -> Router {
         .route("/items", get(list))
         .route("/items/{id}", get(one))
         .route("/items/{id}/meta", post(meta))
+        .route("/items/{id}/preview/{variant}", get(crate::preview::serve))
+        .merge(crate::retire_web::routes())
         .route("/upload", post(upload).layer(DefaultBodyLimit::max(cap)))
         .with_state(St { lib, host })
 }

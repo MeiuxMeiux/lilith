@@ -99,8 +99,8 @@
   const oncommand = (e) => { const [k, arg] = parse(e.detail.value); ACTIONS[k]?.(arg); };
 </script>
 
-{#if mode === 'setup'}
-  <li-admin-setup ondone={authed}></li-admin-setup>
+{#if mode === 'setup' || mode === 'hearth'}
+  {#if mode === 'setup'}<li-admin-setup ondone={authed}></li-admin-setup>{:else}<li-admin-panel tag="li-admin-hearth" label="Set up" {api}></li-admin-panel>{/if}
 {:else if mode === 'link' || mode === 'recover' || mode === 'invite'}
   <li-admin-redeem kind={mode} ondone={mode === 'invite' ? authed : added}></li-admin-redeem>
 {:else if mode === 'signin'}

@@ -20,6 +20,7 @@ pub(crate) fn router(w: BackupsWeb) -> Router {
     Router::new()
         .route("/status", get(super::status::status))
         .route("/key", post(key))
+        .route("/target", post(super::target::target))
         .route(
             "/run",
             post(|s: Web, h: HeaderMap| blocking(s, h, BackupsWeb::run_now)),

@@ -36,6 +36,7 @@ export function server() {
     phrase: null,
     passOn: true,
     removals: {},
+    origins: ['http://localhost:8080'],
   };
   // W3-02 Hecate: same health rule as lilith-auth WaysIn::health.
   const health = (k, p, r) => Math.min(100, [0, 40][k] ?? 60) + (r > 4 ? 30 : r > 0 ? 15 : 0) + (p && k ? 10 : 0);
@@ -65,6 +66,9 @@ export function server() {
     [`DELETE ${URLS.passphrase}`]: guarded(() => (s.devices.length ? ((s.phrase = null), json({ ok: true })) : json({ error: 'last_way_in' }, 409))),
     [`GET ${URLS.passSwitch}`]: () => (s.owner ? json({ passphrase: s.passOn }) : json({ error: 'forbidden' }, 403)),
     [`PUT ${URLS.passSwitch}`]: guarded((req) => ((s.passOn = req.body.passphrase), json({ ok: true, rev: 2, passphrase: s.passOn }))),
+    [`GET ${URLS.origins}`]: () => (s.owner ? json({ primary: s.origins[0], origins: s.origins }) : json({ error: 'owner_only' }, 403)),
+    [`POST ${URLS.origins}`]: guarded(({ body: { origin: o } }) => (/trycloudflare\.com$/.test(o) ? json({ error: 'ephemeral_origin' }, 400) : !/^https:\/\/[a-z0-9.-]+$/.test(o) ? json({ error: 'bad_origin' }, 400)
+      : (s.origins.push(o), json({ origin: o, link: `${o}/admin/add-device#origin-token`, svg: QR_SVG, expires_ms: Date.now() + 600000 })))),
     [`POST ${URLS.recovery}`]: guarded(() => json({ set: 'r1', codes: Array.from({ length: 10 }, (_, i) => `code-${i}-xyzw`) })),
   };
   s.fetch = async (url, init = {}) => {

@@ -31,4 +31,6 @@ pub enum Error {
     Mismatch,
     #[error("update: no download for this system in the manifest")]
     NoAsset,
+    #[error("update: bundle part {0:?} is unknown or listed twice")]
+    BadPart(String),
 }

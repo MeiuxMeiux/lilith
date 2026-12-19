@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use lilith_update::rollout::in_rollout;
-use lilith_update::{parse_key, stage, verify, Error, Offer, VerifyingKey};
+use lilith_update::{parse_key, stage, verify, Asset, Bundle, Error, Offer, VerifyingKey};
 use meiux_shell::commands::UpdateHookStatus;
 use meiux_shell::services::Updater;
 
@@ -65,18 +65,39 @@ impl Hermes {
         Ok(offer)
     }
 
+    /// HEARTH-09: the Hearth bundle (tray + lilithd, tunnel optional) from the same
+    /// verified manifest, under the same rollout rule.
+    pub fn decide_bundle(
+        &self,
+        raw: &[u8],
+        sig: &[u8],
+        current: &str,
+        now: i64,
+    ) -> Result<Bundle, Error> {
+        let m = verify(raw, sig, &self.keys, &self.channel, now)?;
+        let b = m.bundle(current, std::env::consts::OS, std::env::consts::ARCH)?;
+        if !in_rollout(&self.install_id, &m.version, m.rollout) {
+            return Err(Error::NotInRollout);
+        }
+        Ok(b)
+    }
+
     /// Check `bytes` against the offer and stage them as a new file via
     /// [`lilith_update::stage()`] (`.part` -> hard link, never replaces); returns its path.
     pub fn stage(&self, offer: &Offer, bytes: &[u8]) -> Result<PathBuf, String> {
-        offer.asset.check(bytes).map_err(|e| e.to_string())?;
-        let name = offer
-            .asset
-            .file_name()
-            .ok_or("update: asset URL has no plain file name")?;
-        let dir = self.profile.join("updates").join(offer.version.to_string());
-        let path = stage(&dir, name, bytes).map_err(|e| format!("update: {e}"))?;
+        let path = self.stage_asset(&offer.version.to_string(), &offer.asset, bytes)?;
         *self.staged.lock().map_err(|_| "update: lock poisoned")? = Some(path.clone());
         Ok(path)
+    }
+
+    /// Check and stage one asset (an installer or a bundle part) under `updates/<version>/`.
+    pub fn stage_asset(&self, version: &str, a: &Asset, bytes: &[u8]) -> Result<PathBuf, String> {
+        a.check(bytes).map_err(|e| e.to_string())?;
+        let name = a
+            .file_name()
+            .ok_or("update: asset URL has no plain file name")?;
+        let dir = self.profile.join("updates").join(version);
+        stage(&dir, name, bytes).map_err(|e| format!("update: {e}"))
     }
 
     pub fn staged(&self) -> Option<PathBuf> {

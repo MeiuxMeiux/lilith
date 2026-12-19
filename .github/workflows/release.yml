@@ -1,0 +1,103 @@
+# Release builds (REL2-A, L-01). Cost rule: runs ONLY by hand (workflow_dispatch), never on
+# push, pull request or schedule. This is the only multi-OS workflow, and it is meant for the
+# PUBLIC repo, where Linux, Windows and macOS runner minutes are free. scripts/check.sh fails
+# if any other workflow names a macOS or Windows runner, or if this one gains another trigger.
+# Output: unsigned installers + one .sha256 file each, uploaded to a DRAFT release v<version>.
+# No signing key exists here: TAURI_SIGNING_* is never set and updates stay off (RELEASING.md).
+# Local equivalent: `just dist linux|windows` (scripts/dist.sh, same file names).
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build, without the v (must match Cargo.toml and tauri.conf.json), e.g. 0.2.0"
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: linux }
+          - { os: windows-latest, target: windows }
+          - { os: macos-latest, target: macos }
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version }}
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: check the version input
+        run: |
+          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "bad version: $VERSION"; exit 1; }
+      - name: linux build packages
+        if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libssl-dev patchelf file
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: pnpm (corepack, version from package.json)
+        run: corepack enable
+      - uses: Swatinem/rust-cache@f13886b937689c021905a6b90929199931d60db1 # v2.8.1
+        with:
+          workspaces: |
+            . -> target
+            apps/client/src-tauri -> target
+          key: release-${{ matrix.target }}
+      - name: tauri-cli (pinned)
+        run: cargo install tauri-cli --version 2.12.6 --locked
+      - name: build installers
+        run: scripts/dist.sh "${{ matrix.target }}" --ci --version "$VERSION"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-${{ matrix.target }}
+          path: target/dist/lilith-*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: draft release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: verify every sha256 file
+        working-directory: dist
+        run: |
+          ls -l
+          sums=(./*.sha256)
+          [ "${#sums[@]}" -ge 4 ] || { echo "expected 4 installers, got ${#sums[@]}"; exit 1; }
+          sha256sum -c -- "${sums[@]}"
+      - name: upload to a draft release
+        run: |
+          notes="Lilith $VERSION. Unsigned installers: Windows SmartScreen and macOS Gatekeeper will warn.
+          Updates stay off until the publisher adds the release key. Check each file against its .sha256."
+          gh release create "v$VERSION" --draft --target "$GITHUB_SHA" --title "v$VERSION" --notes "$notes" dist/*

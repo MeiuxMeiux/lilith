@@ -11,13 +11,15 @@ use axum::routing::post;
 use axum::{Extension, Json, Router};
 use lilith_auth::session::http::{CsrfGuard, RequireSession};
 use lilith_auth::session::{from_cookie_header, Issued, CSRF_HEADER};
-use lilith_auth::webauthn::{Error as WaError, PublicKeyCredential};
-use lilith_store::Ulid;
+use lilith_auth::webauthn::PublicKeyCredential;
 use serde::Deserialize;
 use serde_json::json;
 
+pub mod ceremony;
 pub mod gate;
-use gate::{issuer_ip, too_many};
+pub mod origins;
+use ceremony::{assertion, start};
+use gate::issuer_ip;
 
 use crate::state::{err, internal, AppState};
 
@@ -31,6 +33,7 @@ pub fn routes() -> Router<AppState> {
         .route("/admin/api/auth/step-up/finish", post(step_finish))
         .route_layer(from_fn_with_state(gate::rate(), gate::limit))
         .route("/admin/api/auth/sign-out", post(sign_out))
+        .merge(origins::routes())
 }
 
 /// The assertion the browser posts back.
@@ -60,38 +63,16 @@ pub fn issued(i: &Issued) -> Response {
     res
 }
 
-/// Start a passkey assertion for `issuer` (sign-in and step-up share the ceremony);
-/// an issuer holding too many live challenges gets 429 `too_many_challenges`.
-fn start(st: &AppState, issuer: &str) -> Response {
-    match st.passkeys.start_sign_in_for(&st.store, issuer) {
-        Ok((id, rcr)) => crate::state::json(
-            StatusCode::OK,
-            json!({ "challenge": id.to_string(), "options": rcr }),
-        ),
-        Err(WaError::TooManyChallenges) => too_many("too_many_challenges", 60),
-        Err(e) => internal(e),
-    }
-}
-
 async fn begin(
     State(st): State<AppState>,
     ci: Option<Extension<ConnectInfo<SocketAddr>>>,
+    h: HeaderMap,
 ) -> Response {
-    start(&st, &issuer_ip(ci.as_ref().map(|e| &e.0)))
-}
-
-fn assertion(st: &AppState, f: &Finish) -> Result<lilith_auth::webauthn::SignIn, Box<Response>> {
-    let id: Ulid = f
-        .challenge
-        .parse()
-        .map_err(|_| Box::new(err(StatusCode::BAD_REQUEST, "bad_challenge")))?;
-    st.passkeys
-        .finish_sign_in(&st.store, id, &f.credential)
-        .map_err(|_| Box::new(err(StatusCode::UNAUTHORIZED, "passkey_refused")))
+    start(&st, &h, &issuer_ip(ci.as_ref().map(|e| &e.0)))
 }
 
 async fn sign_in(State(st): State<AppState>, h: HeaderMap, Json(f): Json<Finish>) -> Response {
-    let who = match assertion(&st, &f) {
+    let who = match assertion(&st, &h, &f) {
         Ok(w) => w,
         Err(r) => return *r,
     };
@@ -124,8 +105,9 @@ async fn step_begin(
     State(st): State<AppState>,
     RequireSession(s): RequireSession,
     _c: CsrfGuard,
+    h: HeaderMap,
 ) -> Response {
-    start(&st, &format!("user:{}", s.user))
+    start(&st, &h, &format!("user:{}", s.user))
 }
 
 async fn step_finish(
@@ -135,7 +117,7 @@ async fn step_finish(
     h: HeaderMap,
     Json(f): Json<Finish>,
 ) -> Response {
-    let who = match assertion(&st, &f) {
+    let who = match assertion(&st, &h, &f) {
         Ok(w) => w,
         Err(r) => return *r,
     };

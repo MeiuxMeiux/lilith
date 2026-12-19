@@ -17,8 +17,6 @@ mod agents_admin;
 mod anansi;
 #[path = "anansi_auth.rs"]
 mod anansi_auth;
-#[path = "anansi_fast.rs"]
-mod anansi_fast;
 #[path = "anansi_held.rs"]
 mod anansi_held;
 #[path = "auth_invite.rs"]
@@ -69,8 +67,6 @@ mod coin_nav;
 mod commerce;
 #[path = "commerce_admin.rs"]
 mod commerce_admin;
-#[path = "commerce_anansi.rs"]
-mod commerce_anansi;
 #[path = "commerce_receipt.rs"]
 mod commerce_receipt;
 #[path = "commerce_receipt_member.rs"]

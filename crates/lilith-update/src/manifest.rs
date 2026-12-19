@@ -11,9 +11,22 @@ pub struct Asset {
     pub url: String,
     pub sha256: String,
     pub size: u64,
+    /// HEARTH-09 bundle part (`tray`, `lilithd`, `tunnel`); empty = the one installer.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub part: String,
 }
 
 impl Asset {
+    /// For `os`/`arch`, an https URL, a 64-hex sha256 and a non-zero size.
+    pub(crate) fn fits(&self, os: &str, arch: &str) -> bool {
+        self.os == os
+            && self.arch == arch
+            && self.url.starts_with("https://")
+            && self.sha256.len() == 64
+            && self.sha256.bytes().all(|b| b.is_ascii_hexdigit())
+            && self.size > 0
+    }
+
     /// Refuses bytes whose size or sha256 differ from the manifest's.
     pub fn check(&self, bytes: &[u8]) -> Result<(), Error> {
         let sum: String = Sha256::digest(bytes)
@@ -72,6 +85,14 @@ impl Manifest {
     /// The offer for an install running `current` on `os`/`arch`. Refuses a version that
     /// is not strictly newer (no rollback, no reinstall) and a `current` below `min_from`.
     pub fn offer(&self, current: &str, os: &str, arch: &str) -> Result<Offer, Error> {
+        Ok(Offer {
+            version: self.newer(current)?,
+            asset: self.asset(os, arch)?.clone(),
+        })
+    }
+
+    /// The offered version if strictly newer than `current` and `current` >= `min_from`.
+    pub(crate) fn newer(&self, current: &str) -> Result<Version, Error> {
         let offered = Version::parse(&self.version)?;
         let running = Version::parse(current)?;
         if offered <= running {
@@ -82,24 +103,14 @@ impl Manifest {
                 return Err(Error::BelowMinFrom(min.clone()));
             }
         }
-        Ok(Offer {
-            version: offered,
-            asset: self.asset(os, arch)?.clone(),
-        })
+        Ok(offered)
     }
 
-    /// The well-formed asset for one system.
+    /// The well-formed single installer (no `part`) for one system.
     pub fn asset(&self, os: &str, arch: &str) -> Result<&Asset, Error> {
         self.assets
             .iter()
-            .find(|a| {
-                a.os == os
-                    && a.arch == arch
-                    && a.url.starts_with("https://")
-                    && a.sha256.len() == 64
-                    && a.sha256.bytes().all(|b| b.is_ascii_hexdigit())
-                    && a.size > 0
-            })
+            .find(|a| a.part.is_empty() && a.fits(os, arch))
             .ok_or(Error::NoAsset)
     }
 }

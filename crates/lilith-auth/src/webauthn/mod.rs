@@ -1,18 +1,16 @@
 //! Passkey registration and sign-in (card A2-02), on `webauthn-rs`.
 //!
-//! - Passkeys only: discoverable (resident) credentials, user verification required,
-//!   ES256 only (RS256 is never offered nor accepted). No password or OTP path exists.
-//! - Challenges live server-side in `webauthn_challenges`, expire after [`CHALLENGE_TTL_MS`]
-//!   and are consumed on first use, in their own committed transaction, before the
-//!   response is checked: a failed attempt burns the challenge too.
-//! - RP id, RP name and origin come from [`Config`]; time comes from an injectable [`Clock`].
-//! - Sign-in identifies a live user and passkey ([`SignIn`]) and nothing more; sessions
-//!   and cookies are A2-04. Callers gate *who* may register a passkey (setup link A2-05,
-//!   step-up device add A2-03); this module only runs the ceremony.
+//! - Passkeys only: discoverable credentials, UV required, ES256 only (never RS256), no password.
+//! - Challenges live in `webauthn_challenges`, expire after [`CHALLENGE_TTL_MS`] and are
+//!   consumed on first use in their own committed transaction: a failed attempt burns one too.
+//! - RP id, name, origin: [`Config`] (+ HEARTH-01 extra origins); time: a [`Clock`].
+//! - Sign-in identifies a live user and passkey ([`SignIn`]), nothing more (sessions: A2-04).
+//!   Callers gate *who* may register (setup A2-05, device add A2-03); this runs the ceremony.
 
 mod challenge;
 mod clock;
 mod counter;
+mod origins;
 mod register;
 mod schema;
 mod sign_in;
@@ -27,15 +25,18 @@ mod tests_counter;
 #[cfg(test)]
 mod tests_fail;
 #[cfg(test)]
+mod tests_origins;
+#[cfg(test)]
 mod tests_rig;
 
 use std::sync::Arc;
 
 use lilith_store::{Conn, Store, Ulid};
-use webauthn_rs::prelude::{Url, Webauthn, WebauthnBuilder, WebauthnError};
+use webauthn_rs::prelude::{Url, Webauthn, WebauthnError};
 
 pub(crate) use challenge::Origin;
 pub use clock::{Clock, ManualClock, SystemClock};
+pub use origins::{check_origin, EPHEMERAL};
 pub use schema::{migrations, PLUGIN};
 pub use webauthn_rs::prelude::{
     CreationChallengeResponse, PublicKeyCredential, RegisterPublicKeyCredential,
@@ -55,7 +56,7 @@ pub struct Config {
     pub rp_id: String,
     /// Name shown by the authenticator.
     pub rp_name: String,
-    /// The one origin allowed to run ceremonies (`https://nocturne.test`).
+    /// The primary origin (`https://nocturne.test`); HEARTH-01 adds more at runtime.
     pub origin: Url,
 }
 
@@ -101,6 +102,10 @@ pub enum Error {
     Rejected(#[from] WebauthnError),
     #[error("state encoding: {0}")]
     State(String),
+    #[error("not a usable address: https://<domain> or http://localhost only")]
+    BadOrigin,
+    #[error("quick-tunnel addresses change every run: a passkey there would be stranded")]
+    EphemeralOrigin,
 }
 
 /// Passkey result alias.
@@ -111,19 +116,14 @@ pub type Result<T> = std::result::Result<T, Error>;
 pub struct Passkeys {
     wa: Webauthn,
     clock: Arc<dyn Clock>,
+    cfg: Arc<Config>,
 }
 
 impl Passkeys {
     /// Build from config; fails if `rp_id` is not the origin's effective domain.
     pub fn new(cfg: &Config, clock: Arc<dyn Clock>) -> Result<Self> {
-        let wa = WebauthnBuilder::new(&cfg.rp_id, &cfg.origin)
-            .and_then(|b| {
-                b.rp_name(&cfg.rp_name)
-                    .timeout(std::time::Duration::from_millis(CHALLENGE_TTL_MS as u64))
-                    .build()
-            })
-            .map_err(|e| Error::Config(e.to_string()))?;
-        Ok(Self { wa, clock })
+        let (wa, cfg) = (origins::build(cfg)?, Arc::new(cfg.clone()));
+        Ok(Self { wa, clock, cfg })
     }
 
     fn now(&self) -> i64 {

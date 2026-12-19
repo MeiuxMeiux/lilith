@@ -2,7 +2,7 @@
 // proof-strip: splash-fix-1),
 // on a page shaped like instance/splash/pages/home.toml. At 360, 390 and 1440 px: every island
 // hydrates, no page overflow, no native control, no CSP report, no other origin; at 390 the
-// fan's panes stack (each readable and inside the viewport). Reduced motion: still frames
+// fan is one snap row (each pane readable, the row inside the viewport). Reduced motion: still frames
 // (no sheen, no idle turn, the flat row), screenshot kept in the run dir.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -52,7 +52,7 @@ async function visit(browser, o, width, reduce = false, facts = true) {
   return { ctx, page, seen };
 }
 
-test('splash islands: 360, 390 and 1440, no overflow, stacked fan, reduced-motion stills', async ({ browser }) => {
+test('splash islands: 360, 390 and 1440, no overflow, snap-row fan, reduced-motion stills', async ({ browser }) => {
   const o = await owner(browser, 'splash', { stepped: true });
   try {
     await shellApi(o.page, 'put', '/admin/api/plugins/content', { enabled: true });
@@ -67,11 +67,16 @@ test('splash islands: 360, 390 and 1440, no overflow, stacked fan, reduced-motio
         expect(m.native, `native controls at ${width}`).toEqual([]);
         const panes = await page.locator('.ff-pane').evaluateAll((ps) => ps.map((p) => p.getBoundingClientRect().toJSON()));
         expect(panes.length).toBe(5);
+        const row = await page.locator('.ff-fan').evaluate((u) => ({ ...u.getBoundingClientRect().toJSON(),
+          sw: u.scrollWidth, cw: u.clientWidth, snap: getComputedStyle(u).scrollSnapType }));
+        expect(row.left, `fan inside at ${width}`).toBeGreaterThanOrEqual(0);
+        expect(row.right, `fan inside at ${width}`).toBeLessThanOrEqual(width);
         for (const r of panes) {
-          expect(r.left, `pane inside at ${width}`).toBeGreaterThanOrEqual(0);
-          expect(r.right, `pane inside at ${width}`).toBeLessThanOrEqual(width);
-          if (width < 1000) expect(r.width, `stacked, readable pane at ${width}`).toBeGreaterThan(width * 0.6);
+          if (width < 1000) expect(r.width, `readable snap pane at ${width}`).toBeGreaterThan(width * 0.6);
+          else expect([r.left >= 0, r.right <= width], `pane inside at ${width}`).toEqual([true, true]);
+          expect(r.width / r.height, `16:10 tile + caption at ${width}`).toBeGreaterThan(1.1);
         }
+        if (width < 1000) expect([row.sw > row.cw, row.snap], `snap row at ${width}`).toEqual([true, 'x mandatory']);
         await expect(page.locator('.dh-scene .dh-plane')).toHaveCount(5);
         await expect(page.locator('.pb-face')).toHaveCount(6);
         await expect(page.locator('[data-island=pantheon]')).toHaveText('Every product is born with its guards.');

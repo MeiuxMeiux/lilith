@@ -16,7 +16,7 @@ name = "licensing"
 [dependencies]
 lilith-sdk = { path = "../../crates/lilith-sdk" }
 lilith-store = { path = "../../crates/lilith-store" }
-axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
 # Lease signatures. Exact pin; already in the lock (no new crates). Default features
 # = fast + zeroize (SigningKey wipes itself on drop).
 ed25519-dalek = "=3.0.0"

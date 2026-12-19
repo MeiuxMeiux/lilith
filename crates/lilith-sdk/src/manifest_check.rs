@@ -11,11 +11,12 @@ pub const MAX_ID: usize = 48;
 /// First id segments core owns: every core table prefix (BETA-PL-03). A plugin's tables
 /// are `<id>_*`, so id `ledger` would own `ledger_caps` and `audit-x` could shadow a future
 /// `audit_x_*`; `id` or `id-*` for any of these is refused. A guard test in kernel plugins
-/// checks every core `CREATE TABLE` against this list.
+/// checks every core `CREATE TABLE` against this list. `rp` = WebAuthn relying-party
+/// origins (`rp_origins`, HEARTH-01 V4): reserved, not renamed, so old dbs open unchanged.
 pub(crate) const RESERVED: &[&str] = &[
     "admin", "agent", "audit", "device", "font", "fonts", "held", "invites", "jobs", "kernel",
     "ledger", "lilith", "magic", "member", "owner", "passkey", "passkeys", "plugin", "rbac",
-    "recovery", "role", "roles", "session", "sessions", "setup", "skin", "sqlite", "storage",
+    "recovery", "role", "roles", "rp", "session", "sessions", "setup", "skin", "sqlite", "storage",
     "user", "users", "vault", "webauthn",
 ];
 

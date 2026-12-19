@@ -157,3 +157,42 @@ that explicit.
 
 Run sections 1 to 3 once with a throwaway key in a temp folder. Then put its public half
 in a test instance's `release-keys.pub` and publish there, before you make the real key.
+
+## Build with GitHub Actions
+
+`.github/workflows/release.yml` builds the installers on GitHub's runners. It runs only when
+started by hand: it has no push, pull request or schedule trigger, and `scripts/check.sh`
+fails if one is added. Run it on a public repository, where Linux, Windows and macOS runner
+minutes are free; on a private one they count against your paid minutes.
+
+1. Bump the version in `Cargo.toml` (`[workspace.package]`), `apps/client/src-tauri/Cargo.toml`
+   and `apps/client/src-tauri/tauri.conf.json`, add a CHANGELOG entry, commit and push.
+2. On GitHub: Actions, **release**, **Run workflow**, and type the version without the `v`
+   (for example `0.2.0`). A version that does not match the tree is refused.
+3. Three builds run side by side:
+
+   | Runner | Files |
+   |---|---|
+   | ubuntu-latest | `lilith-<v>-linux-x86_64.deb` (also installs a systemd user unit, `lilithd.service`) and `lilith-<v>-linux-x86_64.AppImage` |
+   | windows-latest | `lilith-<v>-windows-x86_64-setup.exe`, installed for the current user only; it checks for WebView2 and fetches Microsoft's small bootstrapper only if WebView2 is missing |
+   | macos-latest | `lilith-<v>-macos-aarch64.dmg` (Apple Silicon) |
+
+   Each installer holds the tray app with `lilithd` beside it, plus the admin UI, and has a
+   `<file>.sha256` next to it. Known gap: on Linux and macOS the admin UI lands in the app's
+   resource folder, where the tray does not look yet, so only the Windows tray opens the
+   wizard from an installed copy.
+4. A last job checks every `.sha256` file and uploads all of them to a **draft** release
+   `v<version>`. Nothing is public until you read the draft and press Publish.
+
+What the workflow does not do: sign anything. No signing key exists on GitHub, and
+`TAURI_SIGNING_*` is never set. Windows SmartScreen and macOS Gatekeeper warn about unsigned
+installers, so say that on your download page. To let installs update themselves, sign a
+manifest offline (sections 1 to 3) and ship an app that trusts your key.
+
+The workflow builds the desktop app, so the repository must contain `vendor/meiux-shell`. If
+it is missing, the build stops and says so.
+
+**The same files, built locally:** `just dist linux` or `just dist windows` (Windows through
+`cargo-xwin` and `makensis`) writes the same file names to `target/dist/`, keeping a dated
+copy of every build. Both need `cargo install tauri-cli --version 2.12.6 --locked`. macOS
+builds need a Mac, so only the workflow makes them.

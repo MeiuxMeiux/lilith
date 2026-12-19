@@ -15,7 +15,7 @@
   // `close` when dismissed. Set `.api` to the shell client.
   import { emit, kit } from '../../../kit/src/host.js';
   import { best, detail, items, src as srcOf, upload } from '../src/api.js';
-  import { TODO, preview, remember, shown, todo, why } from '../src/library.js';
+  import { TODO, remember, shown, tile, todo, why } from '../src/library.js';
   import Thumb from './Thumb.svelte';
   import css from './media.css?inline';
 
@@ -81,7 +81,7 @@
     <ul class="grid" data-grid aria-busy={busy}>
       {#each list as i (i.id)}
         <li class="card tile" data-item={i.id}>
-          <Thumb {i} src={preview(i.id)} />
+          <Thumb {i} src={tile(i)} />
           {#each todo(i) as t}<span class="chip todo" data-todo={t}>{TODO[t]}</span>{/each}
           {#if multiple}
             <li-check label={i.meta.alt || 'Untitled image'} data-pick={i.id} checked={chosen.includes(i.id)}

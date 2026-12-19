@@ -5,10 +5,10 @@
   // li-input, read on save then wiped; only recipient + last four render), run a backup,
   // and run a restore drill: the drill restores the newest backup into a NEW file and
   // this panel prints that path; the live database is never replaced. Every write needs
-  // a fresh passkey: a 403 step_up opens the shell's li-step-up prompt and retries once.
+  // a fresh passkey (HEARTH-08: the backup folder too): a 403 step_up opens the shell's li-step-up prompt and retries once.
   import { tick } from 'svelte';
   import { kit } from '../../../kit/src/host.js';
-  import { drill, run, saveKey, status, why } from '../src/api.js';
+  import { drill, run, saveKey, setTarget, status, why } from '../src/api.js';
   import css from './backups.css?inline';
 
   const askStepUp = async () => (await document.querySelector('li-step-up')?.ask?.()) === true;
@@ -16,6 +16,7 @@
   let st = $state(null);
   let busy = $state(false);
   let field = $state(null);
+  let folder = $state(null);
   let epoch = $state(0);
   let result = $state({ text: '', bad: false });
   let msg = $state(null);
@@ -48,6 +49,11 @@
   }
 
   const onKey = () => act(async () => `Backup key saved, ends in ${(await saveKey(api, take(), stepUp)).last4}.`);
+  const onTarget = () =>
+    act(async () => {
+      const t = await setTarget(api, (folder?.value ?? '').trim() || null, stepUp);
+      return t.kind === 'folder' ? `Backups now go to ${t.path}.` : 'Backups now go to the built-in backups store.';
+    });
   const onRun = () => act(async () => `Backup done: ${(await run(api, stepUp))?.id ?? ''}.`);
   const onDrill = () =>
     act(async () => {
@@ -73,11 +79,16 @@
       <li-button data-act="key" disabled={busy} onclick={onKey}>Save key</li-button>
     </div>
     <div class="row">
+      <li-input bind:this={folder} label="Backup folder" value={st.target.path} hint="A USB disk, a second disk or a synced folder (full path). Leave empty for the built-in backups store."></li-input>
+      <li-button data-act="target" disabled={busy} onclick={onTarget}>Save folder</li-button>
+    </div>
+    <div class="row">
       <li-button variant="primary" data-act="run" disabled={busy || !st.key} onclick={onRun}>Run backup</li-button>
       <li-button data-act="drill" disabled={busy || !st.runs.length} onclick={onDrill}>Restore drill</li-button>
     </div>
     <dl class="facts">
       <dt>Live database</dt><dd data-live>{st.live}</dd>
+      <dt>Saved to</dt><dd data-target>{st.target.kind === 'folder' ? st.target.path : 'Built-in backups store'}</dd>
       <dt>Backups</dt><dd data-runs>{st.runs.filter((r) => r.status === 'ok').length} ok of {st.runs.length}</dd>
     </dl>
     {#if st.drills.length}

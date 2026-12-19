@@ -1,0 +1,19 @@
+# Lilith server as a systemd USER unit (shipped in the deb; no root needed to run it).
+# For running the server without the tray. It starts only once a site config exists at
+# ~/.local/share/lilith/lilith.toml; then: systemctl --user enable --now lilithd
+# Listens on loopback only. Logs go to the journal (journalctl --user -u lilithd).
+[Unit]
+Description=Lilith server (user)
+ConditionPathExists=%h/.local/share/lilith/lilith.toml
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/lilith
+ExecStart=/usr/bin/lilithd --config %h/.local/share/lilith/lilith.toml --listen 127.0.0.1:8787 --ui /usr/lib/Lilith/ui/admin/shell/dist --web /usr/lib/Lilith
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

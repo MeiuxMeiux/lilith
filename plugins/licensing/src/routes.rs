@@ -33,9 +33,9 @@ pub trait Host: Send + Sync {
 
 /// The member the gate let through.
 #[derive(Clone)]
-struct Actor(String);
+pub(crate) struct Actor(pub(crate) String);
 
-type Gate = (Arc<dyn Host>, &'static str, bool);
+pub(crate) type Gate = (Arc<dyn Host>, &'static str, bool);
 
 pub fn router(keys: Keys, host: Arc<dyn Host>) -> Router {
     let gate = |perm, step| from_fn_with_state::<_, Gate, _>((host.clone(), perm, step), first);
@@ -50,10 +50,18 @@ pub fn router(keys: Keys, host: Arc<dyn Host>) -> Router {
     let revoke = Router::new()
         .route("/admin/keys/{id}/revoke", post(revoke))
         .route_layer(gate(REVOKE, true));
-    view.merge(issue).merge(revoke).with_state(keys)
+    let clients = crate::routes_clients::router(keys.clients(), host.clone());
+    view.merge(issue)
+        .merge(revoke)
+        .with_state(keys)
+        .merge(clients)
 }
 
-async fn first(State((host, perm, step)): State<Gate>, mut req: Request, next: Next) -> Response {
+pub(crate) async fn first(
+    State((host, perm, step)): State<Gate>,
+    mut req: Request,
+    next: Next,
+) -> Response {
     let Some(who) = host.who(req.headers()) else {
         return fail(StatusCode::UNAUTHORIZED, "sign_in");
     };

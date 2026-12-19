@@ -1,14 +1,14 @@
 //! Host side of plugin wiring (W1-06a): the egress registry, the egress builder, the
 //! kernel `Host` and the late-bound [`Wiring`] job runners read it from.
 //!
-//! `Host` owns its `Vault` and `Egress` (neither is `Clone`, and boot keeps its own in
-//! `Arc`s for the admin API), so the host gets a second instance of each over the SAME
-//! database: the vault reads the same store + master key; egress shares the one
-//! DB-backed `StoreLedger` (egress keeps no spend state), so caps count once.
+//! `Host` owns its `Vault` and `Egress` (neither is `Clone`; boot keeps its own in `Arc`s for
+//! the admin API), so the host gets a second instance of each over the SAME database: the
+//! vault reads the same store + master key; egress shares the one DB-backed `StoreLedger`.
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock, Weak};
 
+use super::hearth::Gate;
 use lilith_egress::{Egress, Ledger, Registry};
 use lilith_kernel::plugins::ports::{Buckets, EgressHttp, Host, StoreAudit, VaultSecrets};
 use lilith_kernel::plugins::Plugins;
@@ -92,10 +92,10 @@ pub struct Attached {
 /// Fresh bot-check fields (name, value) for a public form kind; empty if not guarded.
 pub type FormFn = Box<dyn Fn(&str) -> Vec<(String, String)> + Send + Sync>;
 
-/// Late-bound wiring: handed to plugins before `Plugins::load`, attached after.
-/// `.1` (DS-14): the bot-field issuer a form plugin registers for server-rendered forms.
+/// Late-bound wiring: handed to plugins before `Plugins::load`, attached after. `.1` (DS-14):
+/// the bot-field issuer for server-rendered forms; `.2`: this boot's HEARTH-02 wizard gate.
 #[derive(Clone, Default)]
-pub struct Wiring(Arc<OnceLock<Attached>>, Arc<OnceLock<FormFn>>);
+pub struct Wiring(Arc<OnceLock<Attached>>, Arc<OnceLock<FormFn>>, Gate);
 
 impl std::fmt::Debug for Wiring {
     // Never prints the host (it holds the vault).
@@ -122,6 +122,11 @@ impl Wiring {
         let a = self.0.get().ok_or("plugin host not attached yet")?;
         let p = a.plugins.upgrade().ok_or("plugin registry dropped")?;
         Ok((p, &a.host))
+    }
+
+    /// HEARTH-02: this boot's wizard gate (off until main enables it for the tray).
+    pub fn hearth(&self) -> &Gate {
+        &self.2
     }
 
     /// Register the bot-field issuer once (a second call is ignored and returns false).

@@ -1,4 +1,5 @@
 // Pure helpers for the library: to-do badges, crop previews, local previews, sort + filter.
+import { staffSrc } from './api.js';
 
 /** What an item still needs before it is good to publish: ['alt', 'licence'] subset. */
 export function todo(i) {
@@ -25,6 +26,10 @@ export const remember = (id, file) => {
   local.set(id, URL.createObjectURL(file));
 };
 export const preview = (id) => local.get(id) ?? '';
+/** What an image shows: this session's local preview, else the staff preview (any upload, published or not). */
+const shownAt = (v) => (i) => preview(i?.id) || (i?.kind === 'image' && i?.id ? staffSrc(i.id, v) : '');
+export const tile = shownAt('small');
+export const crop = shownAt('large');
 
 /** Newest first; `q` matches alt, credit, licence or mime. */
 export function shown(list, q = '') {
@@ -40,11 +45,15 @@ export function size(b) {
   return `${b} B`;
 }
 
+/** Why an item cannot be retired yet: the published pages that show it. */
+export const inUse = (pages) => `Still shown on ${(Array.isArray(pages) && pages.length ? pages : ['a published page']).join(', ')}. Take it off first.`;
+
 /** Plain-language reason for a failed call. */
 export function why(e) {
   const code = e?.body?.error ?? e?.code ?? '';
   if (e?.status === 413 || code === 'too_large') return 'That file is too large for the library.';
   if (e?.status === 403) return 'Your role cannot do that here.';
+  if (code === 'in_use') return inUse(e?.body?.pages);
   if (code === 'refused') return 'The library refused that file (a generated image of a person is never allowed).';
   if (e?.status === 422) return `The library refused that file (${code || 'not allowed'}).`;
   return e?.message || 'Something went wrong. Try again.';

@@ -1,0 +1,30 @@
+# HEARTH-04 starter: a members community. Fictional product "Nocturne" only.
+name = "Community"
+note = "Members, posts and moderation."
+plugins = ["content", "community"]
+skin = "velvet"
+
+[[pages]]
+slug = "home"
+title = "Nocturne Circle"
+summary = "A members space for the Nocturne circle."
+[[pages.blocks]]
+kind = "hero"
+heading = "Nocturne Circle"
+body = "Members share notes, ask questions and help each other. Join to post."
+[[pages.blocks]]
+kind = "links"
+heading = "Start here"
+[[pages.blocks.links]]
+label = "House rules"
+href = "/rules"
+note = "How we keep the circle kind."
+
+[[pages]]
+slug = "rules"
+title = "House rules"
+summary = "How we keep the circle kind."
+[[pages.blocks]]
+kind = "list"
+heading = "Three rules"
+items = ["Be kind to each other", "Stay on topic", "Moderators may hide a post that breaks a rule"]

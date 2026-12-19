@@ -22,7 +22,8 @@ pub struct Item {
     pub created_at: i64,
 }
 
-const COLS: &str = "id, kind, mime, bytes, width, height, colour, alt, credit, licence, \
+pub(crate) const COLS: &str =
+    "id, kind, mime, bytes, width, height, colour, alt, credit, licence, \
     source_url, consent, has_person, focal_x, focal_y, created_at";
 
 impl FromRow for Item {

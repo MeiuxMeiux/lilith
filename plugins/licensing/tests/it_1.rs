@@ -7,6 +7,12 @@ mod canon;
 mod caps;
 #[path = "client.rs"]
 mod client;
+#[path = "clients.rs"]
+mod clients;
+#[path = "clients_bad.rs"]
+mod clients_bad;
+#[path = "clients_routes.rs"]
+mod clients_routes;
 #[path = "contract.rs"]
 mod contract;
 #[path = "dump.rs"]

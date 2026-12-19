@@ -1,0 +1,30 @@
+# HEARTH-04 starter: events and bookable times. Fictional product "Nocturne" only.
+name = "Bookings"
+note = "Events and bookable times."
+plugins = ["content", "events", "calendar"]
+skin = "ivory-serif"
+
+[[pages]]
+slug = "home"
+title = "Nocturne Sessions"
+summary = "Book a session at the Nocturne studio."
+[[pages.blocks]]
+kind = "hero"
+heading = "Nocturne Sessions"
+body = "Pick a time that suits you. Upcoming events show here once you add them in the admin."
+[[pages.blocks]]
+kind = "links"
+heading = "Plan your visit"
+[[pages.blocks.links]]
+label = "Visiting the studio"
+href = "/visit"
+note = "Where we are and what to bring."
+
+[[pages]]
+slug = "visit"
+title = "Visiting the studio"
+summary = "Where we are and what to bring."
+[[pages.blocks]]
+kind = "text"
+heading = "On the day"
+body = "Arrive ten minutes early. If you cannot come, cancel from your confirmation mail so someone else can take the time."

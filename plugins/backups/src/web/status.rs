@@ -45,9 +45,11 @@ impl BackupsWeb {
             .collect();
         let key = key.map(|k| json!({ "recipient": k.recipient, "last4": k.last4 }));
         let live = self.paths.db.display().to_string();
+        let t = crate::target::current(&self.store).unwrap_or(crate::target::Target::Bucket);
+        let target = json!({ "kind": t.kind(), "path": t.path() });
         Ok(reply(
             StatusCode::OK,
-            &json!({ "key": key, "live": live, "runs": runs, "drills": drills }),
+            &json!({ "key": key, "live": live, "target": target, "runs": runs, "drills": drills }),
         ))
     }
 }

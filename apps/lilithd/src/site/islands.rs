@@ -55,7 +55,7 @@ pub const MODULES: &[(&str, &str)] = &[
     m!("site-islands/motion-preset.js"),
     m!("site-islands/embed.js"),
     m!("site-islands/mixes.js"),
-    m!("site-islands/flavors.js"),
+    m!("site-islands/flavors.js"), m!("site-islands/flavors-show.js"), // REL2-B showcase
     m!("site-islands/booking.js"),
     m!("site-islands/booking-days.js"),
     m!("site-islands/booking-zone.js"),

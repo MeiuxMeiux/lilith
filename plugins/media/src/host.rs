@@ -21,4 +21,13 @@ pub trait Host: Send + Sync {
     fn who(&self, head: &HeaderMap) -> Option<Caller>;
     /// Does `member` hold `perm` right now (RBAC read live, never a token)?
     fn can(&self, member: &str, perm: &str) -> bool;
+    /// A person-readable name for a use owner (`content:node:<id>` -> the page title);
+    /// the owner string itself when the host knows no better.
+    fn owner_name(&self, owner: &str) -> String {
+        owner.to_owned()
+    }
+    /// Append an audit row (`actor` did `action` on `target`). Default: no audit log.
+    fn audit(&self, _actor: &str, _action: &str, _target: &str) -> Result<(), String> {
+        Ok(())
+    }
 }

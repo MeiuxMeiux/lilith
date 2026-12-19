@@ -43,6 +43,7 @@ pub fn manifest(version: &str) -> Vec<u8> {
         url,
         sha256: sum,
         size: BYTES.len() as u64,
+        part: String::new(),
     };
     let m = Manifest {
         channel: "stable".into(),

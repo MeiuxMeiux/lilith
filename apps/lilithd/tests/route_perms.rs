@@ -40,14 +40,8 @@ fn table_matches_the_mounted_routes() {
     assert!(mounted.len() > 50, "scanner found too little: {mounted:?}");
     let unlisted: Vec<_> = mounted.difference(&listed).collect();
     let stale: Vec<_> = listed.difference(&mounted).collect();
-    assert!(
-        unlisted.is_empty(),
-        "routes missing from perms::ROUTES: {unlisted:?}"
-    );
-    assert!(
-        stale.is_empty(),
-        "perms::ROUTES lines with no route: {stale:?}"
-    );
+    let ok = unlisted.is_empty() && stale.is_empty();
+    assert!(ok, "unlisted {unlisted:?}, stale (no route) {stale:?}");
 }
 
 #[test]
@@ -71,6 +65,11 @@ async fn every_listed_route_is_live_and_other_methods_are_405() {
     let mut r = rig::with_book(rig::BOOK); // a book mounts /build
     let rows = table();
     let paths: BTreeSet<&String> = rows.iter().map(|(_, p, _)| p).collect();
+    // A gate that hides its paths (`(else 404)` rows, HEARTH-02) answers 404 to every method.
+    let hidden = |p: &str| {
+        rows.iter()
+            .any(|(_, rp, n)| rp == p && format!("{n:?}").contains("(else 404)"))
+    };
     for p in paths {
         for m in ["GET", "POST", "PUT", "DELETE", "PATCH"] {
             let listed = rows.iter().any(|(rm, rp, _)| rm == m && rp == p);
@@ -81,6 +80,7 @@ async fn every_listed_route_is_live_and_other_methods_are_405() {
             }
             match listed {
                 true => assert_ne!(code, 405, "{m} {p} is listed but not served"),
+                false if hidden(p) => assert_eq!(code, 404, "{m} {p} must stay hidden"),
                 false => assert_eq!(code, 405, "{m} {p} is served but unlisted"),
             }
         }
@@ -138,10 +138,7 @@ async fn public_routes_need_no_session() {
     for (m, p, need) in table() {
         if matches!(need, Need::Public(_)) {
             let (code, _) = answer(&r, &m, &p).await;
-            assert!(
-                code != 401 && code != 403,
-                "{m} {p} refused signed out: {code}"
-            );
+            assert!(code != 401 && code != 403, "{m} {p} refused: {code}");
         }
     }
     for url in ["/health", "/healthz", "/version", "/admin/setup"] {

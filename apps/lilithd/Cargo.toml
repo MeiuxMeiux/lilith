@@ -32,7 +32,7 @@ pricing = ["dep:lilith-plugin-pricing"]
 # W5-05b credits: member balance/history and audited admin grants at /p/credits.
 credits = ["dep:lilith-plugin-credits"]
 # W5-03c commerce: catalog, guest/member cart, bot-checked checkout, staff writes at /p/commerce.
-commerce = ["dep:lilith-plugin-commerce", "dep:getrandom"]
+commerce = ["dep:lilith-plugin-commerce"]
 # W5-07c intake: inquiry form, slots, quote link + booking, audited admin at /p/intake;
 # quotes price from the pricing plugin's live book.
 intake = ["pricing", "dep:lilith-plugin-intake", "dep:lilith-pricing"]
@@ -126,8 +126,8 @@ lilith-plugin-releases = { path = "../../plugins/releases", optional = true }
 genart = { path = "../../plugins/genart", optional = true }
 lilith-storage = { path = "../../crates/lilith-storage", optional = true }
 lilith-pricing = { path = "../../crates/lilith-pricing", optional = true }
-# Guest cart tokens (commerce); same version the workspace already locks.
-getrandom = { version = "0.3", optional = true }
+# Guest cart tokens (commerce), HEARTH-02 wizard token; same version the workspace locks.
+getrandom = "0.3"
 # W4-07b Echo: OG cards, QR, share tokens, the embed route (always on, mounted at /p/echo).
 lilith-echo = { path = "../../crates/lilith-echo" }
 lilith-poster = { path = "../../crates/lilith-poster", optional = true } # DS-48 event posters
@@ -141,6 +141,10 @@ sha2 = "0.10"
 brotli-decompressor = "6.3"
 url = "2"
 tracing = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+# HEARTH-06 doctor: free space under the data folder (statvfs); already in the lockfile.
+rustix = { version = "1", default-features = false, features = ["std", "fs"] }
 
 [build-dependencies]
 sha2 = "0.10" # DS-100: build.rs hashes the island sources (islands version)
@@ -163,6 +167,14 @@ base64 = "0.22"
 [[test]]
 name = "it"
 path = "tests/it.rs"
+
+[[test]]
+name = "anansi_fast"
+path = "tests/anansi_fast.rs"
+
+[[test]]
+name = "commerce_anansi"
+path = "tests/commerce_anansi.rs"
 
 [[test]]
 name = "releases_unlock"

@@ -6,6 +6,8 @@
 //! - `GET /status`: the key's recipient + last four, the newest runs and drills.
 //! - `POST /key` `{identity}`: seal and store the owner's age identity (vault).
 //! - `POST /run`: one backup now (snapshot -> zstd -> age -> the backups bucket).
+//! - `POST /target` `{folder}`: runs go to that local folder (`<folder>/lilith-backups`);
+//!   `{folder: null}` goes back to the bucket. Old runs stay readable where they landed.
 //! - `POST /drill`: restore the newest ok run into a NEW file and verify it; the
 //!   answer prints that path. The live database is never written, moved or replaced.
 //!
@@ -16,6 +18,7 @@ mod gate;
 mod ops;
 mod routes;
 mod status;
+mod target;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -34,6 +37,7 @@ use crate::{AlertSink, Backups};
 pub const KEY_ACTION: &str = "backups.key";
 pub const RUN_ACTION: &str = "backups.run";
 pub const DRILL_ACTION: &str = "backups.drill";
+pub const TARGET_ACTION: &str = "backups.target";
 
 /// What the routes ask the host for.
 pub trait Host: Send + Sync {
@@ -89,6 +93,12 @@ pub struct BackupsWeb {
 impl BackupsWeb {
     pub fn new(store: Store, host: Arc<dyn Host>, paths: Paths) -> Self {
         Self { store, host, paths }
+    }
+
+    /// The store runs and drills use: the current target, routed per object.
+    pub(crate) fn objects(&self) -> Arc<dyn ObjectStore + Send + Sync> {
+        let bucket = self.paths.objects.clone();
+        Arc::new(crate::target::Routed::new(self.store.clone(), bucket))
     }
 }
 

@@ -1,0 +1,30 @@
+# HEARTH-04 starter: a website with a signup list and mail. Fictional product "Nocturne" only.
+name = "Website + signups and mail"
+note = "Adds a signup form and mail to your list."
+plugins = ["content", "mail", "funnels"]
+skin = "nocturne"
+
+[[pages]]
+slug = "home"
+title = "Nocturne"
+summary = "Hear first when Nocturne opens."
+[[pages.blocks]]
+kind = "hero"
+heading = "Nocturne opens soon"
+body = "Leave your address and we will write once when the doors open. No other mail."
+[[pages.blocks]]
+kind = "links"
+heading = "Stay in touch"
+[[pages.blocks.links]]
+label = "Join the list"
+href = "/join"
+note = "One mail when we open."
+
+[[pages]]
+slug = "join"
+title = "Join the Nocturne list"
+summary = "One mail when we open."
+[[pages.blocks]]
+kind = "text"
+heading = "How the list works"
+body = "You confirm your address once. You can leave the list from any mail with one press."

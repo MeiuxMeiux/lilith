@@ -3,6 +3,7 @@
 // served text: five planes (far to near) on CSS 3D transforms, pointer and scroll parallax, a
 // gilt sheen. Data attributes only: data-planes="/a.avif /b.avif ..." (same-origin paths, far
 // first); a missing plane is a placeholder gradient, so the scene works before the art exists.
+// No data-planes: GET /art/hero.json ({"planes":[paths, far first]}, owned art) fills them.
 // Tiers: full = pointer + scroll + sheen; calm = scroll only; off (reduced motion) = still frame.
 // A slow device (measured frame time, not user agent) drops full to calm. No WebGL, no canvas.
 import { observe } from '../kit/motion/observe.js';
@@ -10,6 +11,7 @@ import { watchLevel } from '../kit/motion/level.js';
 import { adopt } from '../kit/motion/sheet.js';
 
 export const PLANES = 5;
+export const MANIFEST = '/art/hero.json';
 export const CSS = '.dh-on{position:relative;display:grid;place-items:end start;min-block-size:clamp(16rem,52vw,34rem);' +
   'overflow:clip;isolation:isolate;border-radius:var(--li-radius,.5rem)}' +
   '.dh-scene{position:absolute;inset:0;z-index:-1;perspective:60rem;overflow:clip;--dh-x:0;--dh-y:0;--dh-s:0}' +
@@ -49,16 +51,21 @@ export function scene(list) {
   list.forEach((s, i) => {
     const p = document.createElement('figure');
     p.className = `dh-plane dh-p${i}`;
-    if (s) {
-      const img = Object.assign(document.createElement('img'), { src: s, alt: '', decoding: 'async', loading: 'lazy' });
-      p.append(img);
-    }
     box.append(p);
   });
+  paint(box, list);
   const sheen = document.createElement('div');
   sheen.className = 'dh-sheen';
   box.append(sheen);
   return box;
+}
+
+/** Put plane images in where `list` has a source. */
+export function paint(box, list) {
+  list.forEach((s, i) => {
+    const p = box.children[i];
+    if (s && p) p.replaceChildren(Object.assign(document.createElement('img'), { src: s, alt: '', decoding: 'async' }));
+  });
 }
 
 /** Mean frame time over n frames (resolves 0 without rAF). */
@@ -77,6 +84,14 @@ export default function depthHero(el) {
   const box = scene(planes(el.dataset.planes));
   el.classList.add('dh-on');
   el.prepend(box);
+  if (!el.dataset.planes) {
+    fetch(MANIFEST, { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).then((m) => {
+        if (!m || !Array.isArray(m.planes)) return;
+        paint(box, planes(m.planes.join(' ')));
+        el.dataset.art = 'hero';
+      }).catch(() => {}); // gradients stay
+  }
   const set = (k, v) => box.style.setProperty(k, v.toFixed(3));
   let level = 'off';
   let ms = 0;

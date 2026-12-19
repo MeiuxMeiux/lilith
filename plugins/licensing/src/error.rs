@@ -10,6 +10,8 @@ pub enum Error {
     Key(#[from] KeyError),
     #[error("unknown license key")]
     UnknownKey,
+    #[error("unknown client")]
+    UnknownClient,
     #[error("this license key was revoked")]
     Revoked,
     #[error("this license key has expired")]

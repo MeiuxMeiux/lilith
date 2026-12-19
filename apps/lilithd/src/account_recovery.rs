@@ -1,14 +1,14 @@
 //! W3-03: the public "add a passkey" paths, for when you cannot sign in on this device.
 //! - POST /admin/api/auth/recovery/{begin,finish}: a recovery code adds a passkey
 //!   (`Setup::recovery_add_*`): the code is reserved on begin, spent only by a good finish.
-//! - POST /admin/api/auth/link/{begin,finish}: the new device redeems an add link (QR).
+//! - POST /admin/api/auth/link/{begin,finish}: a new device redeems an add link (QR).
 //!
 //! Neither path ever issues or touches a session (no `Set-Cookie`): you sign in afterwards
 //! with the new passkey. Both are rate limited by the kernel limiter on client IP AND the
 //! presented code, token or challenge; when a session cookie is present, CSRF is required.
 
 use axum::extract::State;
-use axum::http::StatusCode;
+use axum::http::{HeaderMap, StatusCode};
 use axum::middleware::from_fn_with_state;
 use axum::response::{IntoResponse, Response};
 use axum::routing::post;
@@ -21,6 +21,7 @@ use serde_json::json;
 
 use crate::account_gate::{limit, CsrfIfSession, LIMIT};
 use crate::audit::ChainHook;
+use crate::auth::ceremony;
 use crate::state::{err, internal, json, AppState};
 
 pub fn routes() -> Router<AppState> {
@@ -111,24 +112,31 @@ async fn recovery_finish(
 
 async fn link_begin(
     State(st): State<AppState>,
+    h: HeaderMap,
     _c: CsrfIfSession,
     Json(b): Json<Token>,
 ) -> Response {
-    match st.devices.redeem_link(&st.store, b.token.trim()) {
-        Ok((id, ccr)) => started(id, ccr),
-        Err(e) => e.into_response(),
+    match ceremony::devices(&st, &h).map(|d| d.redeem_link(&st.store, b.token.trim())) {
+        Ok(Ok((id, ccr))) => started(id, ccr),
+        Ok(Err(e)) => e.into_response(),
+        Err(r) => *r,
     }
 }
 
 async fn link_finish(
     State(st): State<AppState>,
+    h: HeaderMap,
     _c: CsrfIfSession,
     Json(f): Json<Finish>,
 ) -> Response {
     let Ok(id) = f.challenge.parse::<Ulid>() else {
         return err(StatusCode::BAD_REQUEST, "bad_challenge");
     };
-    let r = st.devices.finish_link(
+    let d = match ceremony::devices(&st, &h) {
+        Ok(d) => d,
+        Err(r) => return *r,
+    };
+    let r = d.finish_link(
         &st.store,
         &ChainHook,
         id,

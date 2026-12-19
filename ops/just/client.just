@@ -26,3 +26,15 @@ vizeiux-pull ref:
 # BETA-APP-04 Linux desktop smoke: the built AppImage starts under Xvfb (prlimit --core=1, scratch HOME), window title seen, clean exit on TERM; SKIP (3) without an AppImage
 client-smoke *app:
     e2e/client/smoke.sh {{app}}
+
+# HEARTH-05 tray smoke (Xvfb, scratch HOME): the debug desktop app with lilithd beside it starts lilithd, kill -9 -> a new lilithd, TERM on the app leaves none; SKIP (3) without the binaries (cargo build in apps/client/src-tauri + -p lilithd)
+hearth-smoke *app:
+    e2e/client/hearth-smoke.sh {{app}}
+
+# HEARTH-11a deb user mode: the shipped systemd user unit (apps/client/linux/lilithd.service) run as written in a scratch HOME, no root -> setup link, wizard page + admin shell 200, loopback only, TERM exit 0; SKIP (3) without target/debug/lilithd or the admin dist
+unit-smoke *unit:
+    e2e/client/unit-smoke.sh {{unit}}
+
+# HEARTH-11 the built packages boot to the wizard: unpack target/dist's .deb and .AppImage (no root, no install) and run unit-smoke against the packaged lilithd, ui/ and (deb) user unit; SKIP (3) without `just dist linux`
+pkg-smoke which="all":
+    e2e/client/pkg-smoke.sh {{which}}

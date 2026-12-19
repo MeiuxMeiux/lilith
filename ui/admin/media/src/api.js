@@ -5,6 +5,9 @@
 // POST /p/media/upload?<meta>    raw body (the file) -> 201 {id}; 413 too_large; 422 {error}
 // POST /p/media/items/{id}/meta  Meta JSON -> 204
 // GET  /p/media/{id}/{variant}   public bytes, only once a published page uses the item
+// GET  /p/media/items/{id}/preview/{name|small|large}  staff bytes of any live item (private, no-store)
+// media.manage: GET /p/media/retired -> {items}; POST /p/media/items/{id}/retire -> 204, 409 {error: 'in_use', pages};
+// POST /p/media/items/{id}/restore -> 204; POST /p/media/retire {ids} -> {retired: [id], in_use: [{id, pages}], missing: [id]}
 export const BASE = '/p/media';
 export const CONSENTS = ['owner_supplied', 'owner_ok', 'ours', 'generated'];
 
@@ -13,6 +16,8 @@ const num = (v) => (Number.isFinite(v) ? v : 0);
 const list = (v) => (Array.isArray(v) ? v : []);
 const frac = (v) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.5);
 const enc = (id) => encodeURIComponent(String(id));
+/** Staff preview URL: `small` = grid tile, `large` = crop preview, or a stored variant name. */
+export const staffSrc = (id, v) => `${BASE}/items/${enc(id)}/preview/${enc(v)}`;
 
 /** Editable metadata, the shape the meta POST takes. */
 export function meta(m) {
@@ -42,6 +47,15 @@ export const items = async (api) => list((await need(api).get(`${BASE}/items`))?
 export async function detail(api, id) {
   const d = await need(api).get(`${BASE}/items/${enc(id)}`);
   return { item: item(d?.item), variants: list(d?.variants).map(variant), uses: list(d?.uses).map(use) };
+}
+export const retired = async (api) => list((await need(api).get(`${BASE}/retired`))?.items).map(item);
+export const retire = (api, id) => need(api).post(`${BASE}/items/${enc(id)}/retire`, {});
+export const restore = (api, id) => need(api).post(`${BASE}/items/${enc(id)}/restore`, {});
+/** Retire many; items a published page uses come back with the page names, never half-done. */
+export async function retireMany(api, ids) {
+  const r = await need(api).post(`${BASE}/retire`, { ids: ids.map(String) });
+  const pages = (u) => ({ id: String(u?.id ?? ''), pages: list(u?.pages).map(String) });
+  return { retired: list(r?.retired).map(String), in_use: list(r?.in_use).map(pages), missing: list(r?.missing).map(String) };
 }
 export const setMeta = (api, id, m) => need(api).post(`${BASE}/items/${enc(id)}/meta`, meta(m));
 

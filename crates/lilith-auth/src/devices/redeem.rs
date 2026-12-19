@@ -13,6 +13,13 @@ use super::{in_tx, AuditHook, Devices, Error, Event, Result};
 use crate::webauthn::{CreationChallengeResponse, RegisterPublicKeyCredential, CHALLENGE_TTL_MS};
 
 impl Devices {
+    /// The same service on another relying party (HEARTH-01: a link opened on an added origin).
+    pub fn on(&self, passkeys: crate::webauthn::Passkeys) -> Self {
+        let mut d = self.clone();
+        d.passkeys = passkeys;
+        d
+    }
+
     /// Redeem a link on the new device: reserve it and start the registration.
     pub fn redeem_link(
         &self,

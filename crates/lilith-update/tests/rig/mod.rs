@@ -30,6 +30,7 @@ pub fn asset(url: &str, size: u64) -> Asset {
         url: url.into(),
         sha256: "ab".repeat(32),
         size,
+        part: String::new(),
     }
 }
 

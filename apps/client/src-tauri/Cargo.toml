@@ -3,7 +3,7 @@
 # empty [workspace] table) with its own Cargo.lock.
 [package]
 name = "lilith-desktop"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 publish = false
@@ -23,12 +23,20 @@ serde_json = "1"
 
 [dependencies]
 meiux-shell = { path = "../../../vendor/meiux-shell" }
-tauri = { version = "2", features = [] }
+tauri = { version = "2", features = ["tray-icon"] }
+# HEARTH-05b: the tray opens the site, admin and wizard in the system browser (the shell inits it).
+tauri-plugin-opener = "2"
 # BETA-APP-02: the native save dialog (the shell already inits the plugin; same version).
 tauri-plugin-dialog = "2"
 serde_json = "1"
 # Hermes: signed-manifest verify (public keys only); no egress in the desktop build.
 lilith-update = { path = "../../../crates/lilith-update", default-features = false }
+# HEARTH-09: pre-update snapshot and roll back (same version and features as lilith-store).
+rusqlite = { version = "0.42", features = ["bundled", "backup", "hooks"] }
+
+# HEARTH-05: SIGTERM to the lilithd child so it shuts down cleanly (already in the lock via tauri).
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [dev-dependencies]
 # Throwaway in-memory test keys sign test manifests (never a release key).

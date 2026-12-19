@@ -19,6 +19,8 @@ pub enum Error {
     Refused(&'static str),
     #[error("not found")]
     NotFound,
+    #[error("in use by published owners: {0:?}")]
+    InUse(Vec<String>),
     #[error("worker: {0}")]
     Join(String),
 }
@@ -35,6 +37,7 @@ impl Error {
             Self::Svg(_) => "svg_refused",
             Self::Refused(_) => "refused",
             Self::NotFound => "not_found",
+            Self::InUse(_) => "in_use",
             Self::Store(_) | Self::Storage(_) | Self::Join(_) => "internal",
         }
     }

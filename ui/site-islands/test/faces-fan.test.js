@@ -1,7 +1,8 @@
 // REL-13b faces fan (happy-dom): panes from data-faces (labels, same-origin shots), the five
 // defaults without it, the fan amount follows scroll, reduced motion is the flat row at once.
 import { beforeEach, describe, expect, it } from 'vitest';
-import facesFan, { faces, fanned } from '../faces-fan.js';
+import facesFan, { faces, fanned, shotsFor } from '../faces-fan.js';
+const tick = () => new Promise((r) => setTimeout(r, 0));
 import { limits } from './limits.js';
 
 let reduce;
@@ -10,6 +11,7 @@ const serve = (attr = '') => {
   return document.querySelector('[data-island]');
 };
 beforeEach(() => {
+  globalThis.fetch = async () => ({ ok: false }); // REL2-B: islands ask for their manifests
   reduce = false;
   localStorage.clear();
   document.adoptedStyleSheets = [];
@@ -53,6 +55,30 @@ describe('faces fan', () => {
     facesFan(still);
     expect(Number(t(still))).toBe(0);
     expect(still.classList.contains('ff-still')).toBe(true);
+  });
+
+  it('REL2-B: no data-faces reads /shots/faces.json and follows <html data-skin>', async () => {
+    const m = { skins: { vesper: { Site: '/shots/site-vesper.webp', Admin: 'https://x.example/a.webp' }, paper: { Site: '/shots/site-paper.webp' } } };
+    const real = globalThis.fetch;
+    globalThis.fetch = async (u) => ({ ok: u === '/shots/faces.json', json: async () => m });
+    document.documentElement.dataset.skin = 'vesper';
+    try {
+      const el = serve();
+      facesFan(el);
+      await tick();
+      const srcs = () => [...el.querySelectorAll('img')].map((i) => [i.getAttribute('src'), i.alt]);
+      expect(srcs()).toEqual([['/shots/site-vesper.webp', 'Site screenshot']]); // other origin dropped
+      expect(el.dataset.shots).toBe('vesper');
+      document.documentElement.dataset.skin = 'paper';
+      await tick();
+      expect(srcs()).toEqual([['/shots/site-paper.webp', 'Site screenshot']]);
+      expect(el.dataset.shots).toBe('paper');
+      expect(shotsFor(m, 'nope')).toEqual({ Site: '/shots/site-vesper.webp' }); // first skin
+      expect(shotsFor(null, 'x')).toEqual({});
+    } finally {
+      globalThis.fetch = real;
+      delete document.documentElement.dataset.skin;
+    }
   });
 
   it('meets the hard limits', () => limits('faces-fan.js'));

@@ -2,9 +2,12 @@
 //! `POST /p/commerce/cart/coupon` (size cap + rate, `kind = "auth"`). A normal guest
 //! adds a line and previews a code, an oversize body is 413 before the handler, and a
 //! burst spread over one /24 (each IP under the kernel bucket) is 429 from the row.
+//! Its own [[test]] binary (Cargo.toml): the rows' window runs on the process-wide
+//! anansi clock, and another test's `advance` refilled it mid-burst inside `it`.
 #![cfg(feature = "commerce")]
 
 mod commerce_kit;
+mod rig;
 
 use std::net::SocketAddr;
 

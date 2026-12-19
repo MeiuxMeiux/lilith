@@ -22,6 +22,15 @@ default_roles = ["admin"]
 id = "licensing.view"
 default_roles = ["admin", "support"]
 
+# Y16-01: the clients registry (names are private: admin API only).
+[[permissions]]
+id = "licensing.clients.view"
+default_roles = ["admin", "support"]
+
+[[permissions]]
+id = "licensing.clients.manage"
+default_roles = ["admin"]
+
 # L1-05: the Licences panel (li-admin-licences, ui/admin/licences).
 [[nav]]
 id = "licences"
@@ -36,3 +45,11 @@ keywords = ["license", "licence", "key", "seats", "devices", "revoke"]
 public = ["GET /ping", "POST /lease"]
 # L1-05: apps have no session; anansi caps size and rate (wire/anansi_policy.toml).
 anansi = ["POST /lease"]
+
+# Y16-01: the Clients panel (li-admin-clients, ui/admin/clients).
+[[nav]]
+id = "clients"
+label = "Clients"
+perm = "licensing.clients.view"
+tag = "li-admin-clients"
+keywords = ["client", "customer", "plan", "skin", "brand", "channel", "licence"]

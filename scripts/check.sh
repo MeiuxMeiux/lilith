@@ -63,10 +63,15 @@ done < <(find crates plugins apps ui templates scripts e2e \
   \( -name '*.rs' -o -name '*.sh' -o -name '*.sql' -o -name '*.ts' -o -name '*.js' \
      -o -name '*.svelte' \) -print 2>/dev/null)
 
-# CI cost gate: no macOS/Windows runner, and push jobs must carry the [ci] gate
+# CI cost gate: no macOS/Windows runner, and push jobs must carry the [ci] gate. REL2-A: only
+# release.yml may build on them (free on the public repo), and only by hand: no other trigger.
 for w in .github/workflows/*.yml .github/workflows/*.yaml; do
   [ -e "$w" ] || continue
-  if grep -qEi 'runs-on:.*(macos|windows)' "$w"; then echo "ci: paid runner in $w"; fail=1; fi
+  if [ "$w" = .github/workflows/release.yml ]; then
+    trig=$(awk '/^on:/ { on = 1; next } /^[^ #]/ { on = 0 } on && /^  [a-z_]+:/ { print $1 }' "$w")
+    if [ "$trig" != "workflow_dispatch:" ]; then
+      echo "ci: release.yml must stay workflow_dispatch only"; fail=1; fi
+  elif grep -qEi '(runs-on|os):.*(macos|windows)' "$w"; then echo "ci: paid runner in $w"; fail=1; fi
   if grep -qE '^  push:' "$w" && ! grep -q "\[ci\]" "$w"; then echo "ci: ungated push in $w"; fail=1; fi
 done
 

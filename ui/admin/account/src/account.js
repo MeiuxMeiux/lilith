@@ -23,6 +23,7 @@ export const URLS = {
   role: (id) => `/admin/api/users/${encodeURIComponent(id)}/role`,
   user: (id) => `/admin/api/users/${encodeURIComponent(id)}`,
   invites: '/admin/api/invites',
+  origins: '/admin/api/origins',
 };
 
 /** Path the invite link opens; the token rides in the fragment (add links come whole from the server). */
@@ -47,6 +48,8 @@ export const REASONS = {
   too_short: 'That passphrase is too short.',
   passphrase_off: 'The site owner has switched passphrase sign-in off.',
   last_way_in: 'This passphrase is your only way in. Add a passkey first, then remove it.',
+  bad_origin: 'Enter the full address exactly as the browser shows it on that site: https, a domain, no path (only localhost may use plain http). Quick tunnel names are refused.',
+  ephemeral_origin: 'Quick tunnel addresses change on every start, so a passkey made there would stop working. Use a named domain.',
 };
 
 // The shell's ApiError carries the HTTP status; each action's statuses map 1:1 onto the
@@ -60,7 +63,11 @@ const BY_STATUS = {
   invite: { 400: 'bad_ttl', 403: 'forbidden', 404: 'unknown_role' },
   passphrase: { 400: 'too_short', 403: 'passphrase_off', 409: 'last_way_in' },
   passSwitch: { 403: 'forbidden' },
+  origin: { 400: 'bad_origin', 403: 'forbidden' },
 };
+
+/** Quick-tunnel names change on every start; the server refuses them too (400). */
+export const ephemeral = (origin) => /\.trycloudflare\.com$/i.test(String(origin ?? ''));
 
 /** Plain-language reason for a failed `action`. */
 export function reason(err, action) {
@@ -101,6 +108,8 @@ export function account(api) {
     removePassphrase: () => api.del(URLS.passphrase),
     passSwitch: () => api.get(URLS.passSwitch),
     setPassSwitch: (passphrase) => api.put(URLS.passSwitch, { passphrase }),
+    origins: () => api.get(URLS.origins),
+    addOrigin: (origin) => api.post(URLS.origins, { origin }),
   };
 }
 

@@ -28,12 +28,19 @@ use crate::state::{err, internal, json, AppState};
 /// RBAC permission for plugins and packs.
 pub const PERM: &str = "plugins.manage";
 
+#[cfg(feature = "content")]
+#[path = "starters/mod.rs"]
+pub mod starters; // HEARTH-04
+
 pub fn routes() -> Router<AppState> {
-    Router::new()
+    let r = Router::new()
         .route("/admin/api/plugins", get(list))
         .route("/admin/api/plugins/{id}", put(set))
         .route("/admin/api/plugins/{id}/toggle", post(set))
-        .merge(crate::packs::routes())
+        .merge(crate::packs::routes());
+    #[cfg(feature = "content")]
+    let r = r.merge(starters::routes());
+    r
 }
 
 fn entry(st: &AppState, id: &str) -> Result<Option<Value>, Error> {
@@ -127,7 +134,7 @@ fn switch(st: &AppState, id: &str, on: bool, actor: &str) -> Response {
 }
 
 /// The audit row for one committed switch (no secrets or settings: id, version, outcome).
-fn chain(c: &Conn<'_>, actor: &str, sw: Switch<'_>) -> lilith_store::Result<()> {
+pub(crate) fn chain(c: &Conn<'_>, actor: &str, sw: Switch<'_>) -> lilith_store::Result<()> {
     let action = if sw.on || sw.outcome == "refused" {
         "plugin.enable"
     } else {

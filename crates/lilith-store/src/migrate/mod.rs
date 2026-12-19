@@ -8,11 +8,14 @@
 
 mod fresh;
 pub mod lint;
+mod newer;
 mod probe;
 mod run;
 mod snapshot;
 #[cfg(test)]
 mod tests_lint;
+#[cfg(test)]
+mod tests_newer;
 #[cfg(test)]
 mod tests_run;
 mod vtab;
@@ -36,6 +39,16 @@ pub enum Error {
     },
     #[error("{plugin} v{version} refused: checksum differs from the applied migration")]
     Checksum { plugin: String, version: u32 },
+    #[error(
+        "{plugin} is at v{applied} but this build knows v{known}: the database was migrated \
+         by a newer Lilith. Run that version, or restore the pre-update backup into a NEW \
+         file and switch to it (docs/public/UPGRADE.md)"
+    )]
+    Newer {
+        plugin: String,
+        applied: u32,
+        known: u32,
+    },
     #[error("invalid migration: {0}")]
     Invalid(String),
     #[error("snapshot: {0}")]
@@ -45,10 +58,10 @@ pub enum Error {
 }
 
 impl Error {
-    /// Stable CLI exit code: 5 for guard refusals, 1 otherwise.
+    /// Stable CLI exit code: 5 for guard refusals (incl. a newer schema), 1 otherwise.
     pub fn exit_code(&self) -> i32 {
         match self {
-            Error::Destructive { .. } | Error::Checksum { .. } => EXIT_GUARD,
+            Error::Destructive { .. } | Error::Checksum { .. } | Error::Newer { .. } => EXIT_GUARD,
             _ => 1,
         }
     }

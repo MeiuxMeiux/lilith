@@ -1,8 +1,10 @@
 #![cfg(feature = "mail")]
 //! W3-06c: a submit faster than the policy's `min_ms` is a bot's speed: the same success,
-//! nothing stored. Its own binary so no other test moves the shared manual clock.
+//! nothing stored. Its own [[test]] binary (Cargo.toml) so no other test moves the
+//! process-wide anansi clock between its GET and POST (it flaked inside `it`).
 
 mod anansi_kit;
+mod rig;
 
 use anansi_kit::{form, post, rig, rows, with};
 use lilith_plugin_mail::lists::form::{SUBSCRIBED_BODY, SUBSCRIBED_TYPE};

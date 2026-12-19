@@ -15,6 +15,7 @@ import 'ops/just/beta.just'
 import 'ops/just/guards.just'
 import 'ops/just/funnels.just'
 import 'ops/just/faces.just'
+import 'ops/just/dist.just'
 
 default:
     @just --list

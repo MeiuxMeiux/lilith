@@ -115,7 +115,7 @@ pub fn app_at(b: &Booted, assets: ui::Assets, web: Option<&std::path::Path>) -> 
         .merge(wire::search::routes(st.clone()).merge(sms_wizard::routes(st.clone()))) // W5-09b /admin/a2p (404 without sms)
         .merge(portal::routes(st.clone(), site.as_ref().ok().cloned())) // REL-18
         .merge(wire::members::routes(st.clone()).merge(wire::magic::routes(b))) // DD-16
-        .merge(wire::tickets_gate::routes(b))
+        .merge(wire::tickets_gate::routes(b).merge(wire::hearth::routes(b))) // HEARTH-02
         .merge(wire::roadmap_votes::routes(st.clone())) // DS-61
         .merge(wire::onboarding::routes(st.clone())) // DS-64
         .merge(wire::readiness::routes(st.clone()).merge(wire::pay_stripe_routes::routes(b))) // DD-14, DD-12W

@@ -16,6 +16,7 @@ export const NEEDS = [
   { value: 'alt', label: 'Needs alt text' },
   { value: 'licence', label: 'Needs a licence' },
   { value: 'person', label: 'Shows a person' },
+  { value: 'retired', label: 'Retired' },
 ];
 export const SORTS = [
   { value: 'new', label: 'Newest' },

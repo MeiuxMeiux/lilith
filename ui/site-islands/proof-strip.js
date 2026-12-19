@@ -25,8 +25,6 @@ export function items(f) {
   add(f.skins, 'skins');
   add(f.plugins, num(f.default_plugins) !== null ? `plugins, ${f.default_plugins} on by default` : 'plugins');
   add(f.tests, 'tests');
-  const c = f.cards;
-  if (c && num(c.done) !== null && num(c.total)) out.push([`${c.done} / ${c.total}`, 'cards done']);
   for (const i of (Array.isArray(f.installers) ? f.installers : []).slice(0, 4)) {
     if (i && NAME.test(String(i.file)) && num(i.size)) out.push([mb(i.size), i.file]);
   }

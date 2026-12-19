@@ -19,7 +19,8 @@ h3 { font-size: var(--li-text-md); overflow-wrap: anywhere; }
 .tile { display: grid; gap: var(--li-space-2); align-content: start; }
 [data-open] { border-color: var(--li-accent-text); }
 .thumb { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: var(--li-radius-sm); background: var(--tint, var(--li-border)); }
-.thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity 0.2s; }
+.thumb img.shown { opacity: 1; }
 .kind { font-size: var(--li-text-sm); color: var(--li-muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .code { font-family: var(--li-font-mono); font-size: var(--li-text-sm); overflow-wrap: anywhere; }
 .chip { justify-self: start; padding: 0 var(--li-space-2); font-size: var(--li-text-sm); color: var(--li-muted); border: 1px solid var(--li-border); border-radius: var(--li-radius-sm); }

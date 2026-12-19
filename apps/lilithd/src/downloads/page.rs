@@ -23,7 +23,8 @@ pub fn body(on: bool, channel: &str, m: Option<&Manifest>, prev: Option<&Manifes
 const VERIFY: &str = "<section class=\"hd-verify\"><h2>How to verify</h2><ol>\
 <li>Download the file, its <code>.sig</code> and the \
 <a href=\"/downloads/release-keys.pub\">release public key</a>.</li>\
-<li>Check the sha256 shown next to the file: <code>sha256sum &lt;file&gt;</code>.</li>\
+<li>Check the sha256 shown next to the file: <code>sha256sum &lt;file&gt;</code> \
+(Windows PowerShell: <code>Get-FileHash &lt;file&gt; -Algorithm SHA256</code>).</li>\
 <li>Check the signature with OpenSSL (Ed25519): \
 <code>openssl pkeyutl -verify -pubin -inkey release.pub.pem -rawin -in &lt;file&gt; \
 -sigfile &lt;file&gt;.sig.bin</code>, after <code>openssl base64 -d -A -in &lt;file&gt;.sig \
@@ -116,7 +117,11 @@ mod tests {
         let (cur, old) = (m("v1.2.0", "windows"), m("v1.1.0", "linux"));
         let html = super::body(true, "stable", Some(&cur), Some(&old));
         assert!(html.contains("href=\"https://dl.nocturne.example/n-v1.2.0.sig\""));
-        assert!(html.contains("SmartScreen") && html.contains("How to verify"));
+        assert!(
+            html.contains("SmartScreen")
+                && html.contains("How to verify")
+                && html.contains("Get-FileHash")
+        );
         assert!(html.contains("href=\"/downloads/release-keys.pub\""));
         assert!(html.contains("v1.1.0, kept for rollback") && html.contains("n-v1.1.0\""));
         let off = super::body(false, "stable", Some(&cur), Some(&old));

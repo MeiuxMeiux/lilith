@@ -52,11 +52,20 @@ const V3: &str = "ALTER TABLE webauthn_challenges ADD COLUMN issued_to TEXT;
 CREATE INDEX IF NOT EXISTS webauthn_challenges_issued ON webauthn_challenges
     (issued_to, expires_ms) WHERE issued_to IS NOT NULL AND consumed_ms IS NULL;";
 
+/// HEARTH-01: extra addresses, each its own relying party. Never deleted (no-wipe).
+const V4: &str = "CREATE TABLE IF NOT EXISTS rp_origins (
+    origin TEXT PRIMARY KEY NOT NULL,
+    rp_id TEXT NOT NULL,
+    added_by TEXT NOT NULL,
+    added_ms INTEGER NOT NULL
+);";
+
 /// The passkey migrations, in order (additive only). Run after `rbac::migrations()`.
 pub fn migrations() -> Result<Vec<Migration>, lilith_store::migrate::Error> {
     Ok(vec![
         Migration::new(PLUGIN, 1, V1)?,
         Migration::new(PLUGIN, 2, V2)?,
         Migration::new(PLUGIN, 3, V3)?,
+        Migration::new(PLUGIN, 4, V4)?,
     ])
 }

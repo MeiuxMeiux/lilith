@@ -1,4 +1,6 @@
 //! Test roots, group 1 (see it.rs).
+#[path = "bundle.rs"]
+mod bundle;
 #[path = "e2e_feed.rs"]
 mod e2e_feed;
 #[path = "head.rs"]

@@ -17,7 +17,7 @@ export default defineConfig({
   ],
   resolve: { dedupe: ['svelte'], ...(process.env.VITEST ? { conditions: ['browser'] } : {}) },
   // Kit sources live in ui/kit; the skin builder panel in the sibling ui/admin/skins.
-  server: { fs: { allow: ['.', '../../kit', '../skins', '../fonts', '../account', '../plugin-settings', '../keys', '../plugins', '../costs', '../mail', '../held', '../roles', '../site', '../community', '../desk', '../commerce', '../sms', '../seasons', '../pages', '../media', '../onboarding', '../curtain', '../coin', '../licences', '../funnels', '../visits', '../waivers', '../household', '../runs', '../dayof', '../crew', '../readiness', '../notify', '../reports'] } },
+  server: { fs: { allow: ['.', '../../kit', '../skins', '../fonts', '../account', '../plugin-settings', '../keys', '../plugins', '../costs', '../mail', '../held', '../roles', '../site', '../community', '../desk', '../commerce', '../sms', '../seasons', '../pages', '../media', '../onboarding', '../curtain', '../coin', '../licences', '../clients', '../funnels', '../visits', '../waivers', '../household', '../runs', '../dayof', '../crew', '../readiness', '../notify', '../reports'] } },
   build: {
     lib: { entry: 'src/index.js', formats: ['es'], fileName: () => 'li-admin-shell.js' },
     target: 'es2022',

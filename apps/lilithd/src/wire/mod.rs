@@ -45,6 +45,8 @@ pub mod genart_mount; // G9-MOUNT handlers (feature `genart`)
 pub mod genart_routes; // G9-MOUNT: /admin/api/genart (404 without genart)
 #[cfg(feature = "genart")]
 pub mod genart_spend; // G9-SPEND-ADAPTER: genart Spend over StoreLedger
+pub mod hearth; // HEARTH-02: pre-owner wizard gate (off unless --hearth)
+pub mod hearth_doctor; // HEARTH-06: wizard step 0 rows
 #[cfg(feature = "household")]
 pub mod household; // DD-02: off by default
 #[cfg(feature = "intake")]

@@ -68,3 +68,9 @@ e2e-onboarding: ui-build ui-admin-build
     {{cargo}} build -p lilithd {{jobs}}
     mkdir -p target/e2e
     @dir="$(mktemp -d "$PWD/target/e2e/run-XXXXXX")"; echo "e2e-onboarding: run dir $dir"; cd e2e && pnpm install --frozen-lockfile --ignore-scripts --silent && E2E_DIR="$dir" prlimit --core=1 nice pnpm exec playwright test flows/onboarding.spec.js
+
+# REL2-B L-04: splash faces-fan captures per splash skin (Site + 390, Portal, Admin, Installer, shared Desktop; lilithd built with the portal plugins releases,runs,household) into a NEW target/shots/faces-XXXXXX (or SHOTS_OUT), PNG kept + webp beside (PIL), faces.json; copy into instance/splash/shots/ by hand
+shots-faces: ui-admin-build
+    {{cargo}} build -p lilithd --features releases,runs,household {{jobs}}
+    mkdir -p target/shots target/e2e
+    @out="${SHOTS_OUT:-$(mktemp -d "$PWD/target/shots/faces-XXXXXX")}"; echo "shots-faces: $out"; (cd e2e && SHOTS_OUT="$out" E2E_DIR="$(mktemp -d "$PWD/../target/e2e/run-XXXXXX")" prlimit --core=1 nice -n 10 ./node_modules/.bin/playwright test --config shots/faces.config.js) && python3 -I -c 'import sys,pathlib; from PIL import Image; [ (Image.open(p).convert("RGB").save(p.with_suffix(".webp"), "WEBP", quality=82, method=6)) for p in sorted(pathlib.Path(sys.argv[1]).glob("*.png")) ]' "$out" && ls "$out" | wc -l

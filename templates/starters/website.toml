@@ -1,0 +1,30 @@
+# HEARTH-04 starter: a plain website. Fictional product "Nocturne" only.
+name = "Website"
+note = "Pages, a blog and search-friendly addresses."
+plugins = ["content"]
+skin = "paper"
+
+[[pages]]
+slug = "home"
+title = "Nocturne"
+summary = "A small studio site, run from your own computer."
+[[pages.blocks]]
+kind = "hero"
+heading = "Welcome to Nocturne"
+body = "This is your home page. Change these words in the admin under Pages."
+[[pages.blocks]]
+kind = "links"
+heading = "Find your way"
+[[pages.blocks.links]]
+label = "About us"
+href = "/about"
+note = "Who we are and what we make."
+
+[[pages]]
+slug = "about"
+title = "About Nocturne"
+summary = "Who we are and what we make."
+[[pages.blocks]]
+kind = "text"
+heading = "Our story"
+body = "Nocturne is a fictional studio used for sample pages. Replace this story with your own."

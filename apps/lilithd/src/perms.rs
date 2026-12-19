@@ -55,9 +55,13 @@ pub fn table() -> Vec<(String, String, Need)> {
         .chain(crate::wire::magic::MAGIC_ROUTES.lines())
         .chain(crate::wire::pay_stripe_routes::ROUTES.lines())
         .chain(crate::wire::readiness::ROUTES.lines())
-        .chain(crate::admin::audit::ROUTES.lines());
+        .chain(crate::admin::audit::ROUTES.lines())
+        .chain(crate::auth::origins::ROUTES.lines())
+        .chain(crate::wire::hearth::ROUTES.lines());
     #[cfg(feature = "passphrase")]
     let lines = lines.chain(crate::hecate::PASSPHRASE_ROUTES.lines());
+    #[cfg(feature = "content")]
+    let lines = lines.chain(crate::plugins::starters::ROUTES.lines()); // HEARTH-04
     lines.map(bad).collect()
 }
 /// `rbac::can_on` on the global resource; an unregistered perm (a code bug) is logged.

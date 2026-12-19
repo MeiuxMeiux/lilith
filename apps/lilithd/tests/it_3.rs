@@ -1,6 +1,8 @@
 //! Test roots, group 3 (see it.rs).
 #[path = "funnels_export.rs"]
 mod funnels_export;
+#[path = "hearth_gate.rs"]
+mod hearth_gate;
 #[path = "portal_home.rs"]
 mod portal_home;
 #[path = "prop_multipart.rs"]

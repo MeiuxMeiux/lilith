@@ -79,6 +79,7 @@ POST /admin/api/vault/export session:live role owner, CSRF + step-up, no agent t
 GET /admin public:shell page (no-space users get the denied page)
 GET /admin/ public:shell page (no-space users get the denied page)
 GET /admin/setup public:setup page
+GET /admin/hearth public:Hearth wizard page (its API needs the per-boot token; 404s after an owner)
 GET /admin/link public:device link page
 GET /admin/add-device public:add device page
 GET /admin/recover public:recovery page

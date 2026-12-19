@@ -118,11 +118,11 @@ pub(crate) fn doc(product: &str, head: &str, body: &str) -> String {
     )
 }
 
-/// Paths that serve the shell page; the shell picks its mode from the path. Public ones
-/// (setup, link, add-device, recover, invite) carry their token or code in the fragment or a form.
-pub const PAGES: [&str; 7] = [
+/// Shell page paths (mode from the path); public ones carry their token in the fragment or a form.
+pub const PAGES: [&str; 8] = [
     "/admin",
     "/admin/",
+    "/admin/hearth",
     "/admin/setup",
     "/admin/link",
     "/admin/add-device",

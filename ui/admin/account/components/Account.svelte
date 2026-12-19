@@ -3,7 +3,7 @@
 <script>
   // li-admin-account: the Account admin panel. The shell hands it `.api` (its CSRF +
   // step-up client); each screen gets the same account() wrapper. Screens: ways in
-  // (health + passphrase), passkeys and devices, sessions, owner removals, roles, invites, recovery codes, the owner's passphrase switch. Secrets (add links, invite links,
+  // (health + passphrase), passkeys and devices, sessions, owner removals, roles, invites, recovery codes, the owner's passphrase switch, the owner's site addresses (HEARTH-01b). Secrets (add links, invite links,
   // recovery codes) live only in component state and are dropped on Done.
   import { kit } from '../../../kit/src/host.js';
   import css from './account.css?inline';
@@ -16,6 +16,7 @@
   import './Recovery.svelte';
   import './Ways.svelte';
   import './PassSwitch.svelte';
+  import './Origins.svelte';
 
   let { api = null } = $props();
   const acct = $derived(api ? account(api) : null);
@@ -31,6 +32,7 @@
     <li-account-roles {acct}></li-account-roles>
     <li-account-invites {acct}></li-account-invites>
     <li-account-pass-switch {acct}></li-account-pass-switch>
+    <li-account-origins {acct}></li-account-origins>
   {:else}
     <p class="note" role="status">Account screens load inside the admin shell.</p>
   {/if}

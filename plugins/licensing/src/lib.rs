@@ -9,6 +9,7 @@
 //! - [`admin`] + [`routes`]: the owner's list, issue and revoke at `/p/licensing/admin/*`
 //!   (live permission, step-up on writes, audited); the host wires them.
 //! - [`routes_lease`]: the public `POST /p/licensing/lease` (typed key to signed lease).
+//! - [`clients`] + [`routes_clients`]: the private clients registry (Y16-01), revisions only.
 //! - [`client`]: the app side, offline: verify + bind to this machine, local never gated.
 //!
 //! Registration is compile-time only. Tables start with `licensing_`, the migration is
@@ -16,11 +17,15 @@
 
 pub mod admin;
 pub mod client;
+pub mod clients;
+mod clients_form;
+mod clients_rows;
 pub mod error;
 pub mod issue;
 pub mod key;
 pub mod lease;
 pub mod routes;
+pub mod routes_clients;
 pub mod routes_lease;
 mod rows;
 pub mod sign;
@@ -32,6 +37,8 @@ use lilith_sdk::{MigrationSrc, Plugin};
 
 pub use admin::{Keys, NewKey};
 pub use client::{Activation, Entitled, Scope};
+pub use clients::{Clients, NewClient};
+pub use clients_rows::{Activity, ClientRow};
 pub use error::Error;
 pub use issue::{issue_key, lease as lease_for, revoke, Issued, Terms};
 pub use key::{HumanKey, KeyError};
@@ -56,14 +63,19 @@ impl Plugin for Licensing {
                 version: 2,
                 sql: include_str!("../migrations/0002_labels.sql"),
             },
+            MigrationSrc {
+                version: 3,
+                sql: include_str!("../migrations/0003_clients.sql"),
+            },
         ]
     }
-    /// L1-05: one admin panel, `li-admin-licences` (ui/admin/licences).
+    /// L1-05 `li-admin-licences` (ui/admin/licences); Y16-01 `li-admin-clients`.
     fn panels(&self) -> Vec<lilith_sdk::Panel> {
-        vec![lilith_sdk::Panel {
-            id: "licences".into(),
-            title: "Licences".into(),
-        }]
+        let panel = |id: &str, title: &str| lilith_sdk::Panel {
+            id: id.into(),
+            title: title.into(),
+        };
+        vec![panel("licences", "Licences"), panel("clients", "Clients")]
     }
     fn routes(&self) -> Option<Router> {
         Some(Router::new().route("/ping", get(|| async { "licensing ok" })))

@@ -12,6 +12,7 @@ pub mod diagnostics;
 mod diagnostics_deps_tests;
 #[cfg(test)]
 mod diagnostics_tests;
+pub mod hearth;
 pub mod hermes;
 #[cfg(test)]
 mod hermes_tests;
@@ -22,7 +23,7 @@ mod renderer_tests;
 mod tests;
 
 use meiux_shell::menu::model::{self as model, Entry, Native, SubRole};
-use meiux_shell::profile::Build;
+use meiux_shell::profile::{Build, Profile};
 use meiux_shell::services::Services;
 use meiux_shell::{App, AppId, WindowSpec};
 use tauri::{AppHandle, Wry};
@@ -74,6 +75,23 @@ impl App for LilithApp {
             release: app_id::release_build(),
             opt_in: false,
         }
+    }
+
+    /// HEARTH-05b: lilithd beside the executable -> supervise it and show the tray.
+    /// A tray failure is reported and the desktop app still starts.
+    fn pre_core(
+        app: &tauri::App,
+        p: &Profile,
+        _: bool,
+    ) -> Result<bool, Box<dyn std::error::Error>> {
+        if let Err(e) = hearth::tray_ui::start(app, &p.user_data) {
+            eprintln!("hearth: tray not started: {e}");
+        }
+        Ok(true)
+    }
+
+    fn register(builder: tauri::Builder<Wry>) -> tauri::Builder<Wry> {
+        builder.plugin(hearth::tray_ui::plugin())
     }
 
     fn menu(app: &AppHandle<Wry>) -> tauri::Result<tauri::menu::Menu<Wry>> {

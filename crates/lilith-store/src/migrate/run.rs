@@ -6,7 +6,7 @@ use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 
 use super::probe::apply;
 use super::wall::Wall;
-use super::{fresh, snapshot, Error, Migration};
+use super::{fresh, newer, snapshot, Error, Migration};
 
 /// What [`run`] did.
 #[derive(Debug, Default)]
@@ -23,6 +23,7 @@ const TABLE: &str = "CREATE TABLE IF NOT EXISTS _migrations (
 
 /// Apply pending migrations to the database file at `db`, in the given order, in one
 /// `BEGIN IMMEDIATE` transaction, after a snapshot. Applied ones must match by checksum.
+/// A database migrated past what this build knows is refused ([`Error::Newer`]).
 /// Unwalled: kernel and core migrations only.
 pub fn run(db: &Path, migrations: &[Migration]) -> Result<Report, Error> {
     run_walled(db, migrations, &|_| None)
@@ -39,6 +40,7 @@ pub fn run_walled(
     conn.busy_timeout(std::time::Duration::from_secs(5))?;
     let hook = Wall::default();
     hook.install(&mut conn)?;
+    newer::refuse(&conn, migrations)?;
     if pending(&conn, migrations)?.is_empty() {
         return Ok(Report::default());
     }

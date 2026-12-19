@@ -17,11 +17,11 @@ export const URLS = {
   recoverFinish: '/admin/api/auth/recovery/finish',
 };
 
-const PUBLIC = { setup: 'setup', link: 'link', 'add-device': 'link', recover: 'recover', invite: 'invite' };
-/** Shell mode for a path: 'setup' | 'link' | 'recover' | 'invite' (public pages) else 'app'. */
+const PUBLIC = { setup: 'setup', link: 'link', 'add-device': 'link', recover: 'recover', invite: 'invite', hearth: 'hearth' };
+/** Shell mode for a path: 'setup' | 'link' | 'recover' | 'invite' | 'hearth' (public pages) else 'app'. */
 export const modeFor = (path) => PUBLIC[/\/admin\/([a-z-]+)\/?$/.exec(String(path))?.[1]] ?? 'app';
 /** The admin home for a public page path (where the app lives after sign-in). */
-export const home = (path) => String(path).replace(/\/(setup|link|add-device|recover|invite)\/?$/, '/');
+export const home = (path) => String(path).replace(/\/(setup|link|add-device|recover|invite|hearth)\/?$/, '/');
 
 const dec = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)).buffer;
 const enc = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
