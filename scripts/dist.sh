@@ -66,9 +66,9 @@ esac
 if [ "$xwin" = 1 ]; then
   command -v cargo-xwin >/dev/null && command -v makensis >/dev/null \
     || { echo "SKIP dist windows: needs cargo-xwin and makensis"; exit 3; }
-  "${run[@]}" cargo xwin build --release --locked -j4 -p lilithd --target "$triple"
+  ${run[@]+"${run[@]}"} cargo xwin build --release --locked -j4 -p lilithd --target "$triple"
 else
-  "${run[@]}" cargo build --release --locked -j4 -p lilithd --target "$triple"
+  ${run[@]+"${run[@]}"} cargo build --release --locked -j4 -p lilithd --target "$triple"
 fi
 mkdir -p apps/client/src-tauri/bin
 cp -f "target/$triple/release/lilithd$exe" "apps/client/src-tauri/bin/lilithd-$triple$exe"
@@ -78,7 +78,7 @@ args=(build --ci --config tauri.release.conf.json --bundles "$bundles" --target 
 [ "$xwin" = 1 ] && args+=(--runner cargo-xwin)
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/tauri
 [ "$ci" = 0 ] && [ -f "$cache/runtime-x86_64" ] && export LDAI_RUNTIME_FILE=$cache/runtime-x86_64
-(cd apps/client/src-tauri && APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 "${run[@]}" "${tauri[@]}" "${args[@]}" -- --locked -j4)
+(cd apps/client/src-tauri && APPIMAGE_EXTRACT_AND_RUN=1 NO_STRIP=1 ${run[@]+"${run[@]}"} "${tauri[@]}" "${args[@]}" -- --locked -j4)
 
 # 4. stable names + sha256 files in target/dist (a stamped copy keeps every earlier build)
 bundle=apps/client/src-tauri/target/$triple/release/bundle
