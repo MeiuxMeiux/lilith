@@ -37,6 +37,9 @@ pub enum Op {
     NotifyMe,
     NotifyKind(Kind),
     NotifyDigest,
+    /// Mail test mode (`/admin/test-mode`, [`super::test_mode`]): owner only, no agents.
+    TestMode,
+    TestModeSet,
 }
 
 impl Op {
@@ -55,6 +58,7 @@ impl Op {
                 | Op::BoxCompose
                 | Op::NotifyKind(_)
                 | Op::NotifyDigest
+                | Op::TestModeSet
         )
     }
 
@@ -76,6 +80,7 @@ impl Op {
             }
             Op::BoxAddresses | Op::BoxThreads { .. } | Op::BoxThread(_) => scope::READ,
             Op::BoxReply(_) | Op::BoxCompose => scope::REPLY,
+            Op::TestMode | Op::TestModeSet => super::test_mode::PERM,
             Op::NotifyMe | Op::NotifyKind(_) | Op::NotifyDigest => "",
         }
     }

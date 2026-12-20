@@ -1,5 +1,8 @@
 # Lilith
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/MeiuxMeiux/lilith?include_prereleases)](https://github.com/MeiuxMeiux/lilith/releases)
+
 Lilith is a launch pad. One command turns an idea into a complete product monorepo: a public
 site, mail, a passkey-first admin panel with skins and plugins, and an optional Tauri 2 desktop
 app. It is written in Rust, runs on your own machine, and is built for agents first, with humans
@@ -35,9 +38,21 @@ so keep both folders side by side.
 - Cut or later: Windows and macOS installers (Linux AppImage and deb today, unsigned, updates
   switched off until the publisher adds a key), signup funnels on by default, a client portal
   home, a clients registry. SVG uploads are refused, not sanitized.
-- Known limit: the desktop client (`apps/client`) builds on the `meiux-shell` crate. Only its pin
-  (`vendor/meiux-shell.lock`, commit and manifest hash) ships here, not the crate itself, so this
-  repository cannot build the client yet. The workspace (`cargo build --workspace`) does not include it and builds as is.
+- The desktop client (`apps/client`) builds on the `meiux-shell` crate, which ships here as source
+  in `vendor/meiux-shell` (MIT OR Apache-2.0, pinned by `vendor/meiux-shell.lock`). Build it with
+  `cargo build --locked` in `apps/client/src-tauri`; it sits outside the root workspace, which
+  builds as is with `cargo build --workspace`.
+
+## Contributing
+New here? [CONTRIBUTING.md](CONTRIBUTING.md) takes you from clone to a tested change in about
+15 minutes, offline, with no account or key. Issues labelled `good first issue` are small and
+name the files and the test to add.
+
+## Community
+- Questions and ideas: [Discussions](https://github.com/MeiuxMeiux/lilith/discussions).
+- Bugs and feature requests: [issues](https://github.com/MeiuxMeiux/lilith/issues) (templates included).
+- Security problems: privately, see [SECURITY.md](SECURITY.md).
+- Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 MIT, see [LICENSE](LICENSE). Code that `lilith new` generates is yours: it carries no license

@@ -6,8 +6,7 @@ use std::sync::{Arc, Mutex};
 use axum::extract::{Request, State};
 use axum::http::{Method, StatusCode};
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
-use axum::Router;
+use axum::{routing::get, Router};
 use lilith_auth::session::Sessions;
 use lilith_kernel::plugins::Plugins;
 use lilith_plugin_content::RenderCfg;
@@ -109,6 +108,7 @@ pub fn site(b: &crate::Booted) -> Result<Arc<Site>, String> {
 pub fn router(site: Arc<Site>) -> Router {
     Router::new()
         .route("/skin/{file}", get(look::diy_css))
+        .route("/brand/{file}", get(brand::files::serve)) // L1-09: brand.toml [head] icons
         .route("/assets/islands/{*rest}", get(islands::serve))
         .route("/assets/season/{file}", get(season::asset)) // W6-07c
         .route("/assets/skin/{id}/{*file}", get(fonts::serve)) // DS-42

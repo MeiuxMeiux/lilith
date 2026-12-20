@@ -7,6 +7,7 @@ GET /assets/{file} public:hashed static assets
 GET /assets/islands/{*rest} public:island modules (versioned, same-origin)
 GET /assets/season/{file} public:active season sheet (hashed, same-origin)
 GET /assets/skin/{id}/{*file} public:shipped skin fonts listed by a product pack
+GET /brand/{file} public:product icon files named in brand.toml [head]
 GET /health public:liveness
 GET /account public:portal home page (its entries load signed in)
 POST /admin/api/auth/sign-in/begin public:passkey ceremony

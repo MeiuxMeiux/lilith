@@ -2,7 +2,7 @@
 # meiux-shell-verify.sh [root]: the vendored meiux-shell crate (apps/client) matches its lock.
 # vendor/meiux-shell.lock names licence, ref, commit and the sha256 of vendor/meiux-shell/MANIFEST.sha256;
 # every file listed there must hash as recorded, and no unlisted file may sit beside them.
-# Absent vendor/meiux-shell.lock = nothing vendored = ok; absent vendor/meiux-shell/ = not fetched = ok. Re-pin with `just meiux-shell-pull <ref>`.
+# Absent vendor/meiux-shell.lock = nothing vendored = ok; absent vendor/meiux-shell/ = not fetched = ok. Re-pin by re-vendoring upstream (maintainers), never by hand.
 set -euo pipefail
 root=${1:-"$(cd "$(dirname "$0")/.." && pwd)"}
 lock="$root/vendor/meiux-shell.lock"

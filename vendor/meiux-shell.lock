@@ -1,5 +1,5 @@
-# Pinned meiux-shell for apps/client (scripts/meiux-shell-pull.sh). Do not edit by hand.
+# Pinned meiux-shell source for apps/client; files hashed in vendor/meiux-shell/MANIFEST.sha256. Do not edit by hand.
 licence=MIT OR Apache-2.0
-ref=7e38a45196104f22b9147152d13ff3108637ec31
-commit=7e38a45196104f22b9147152d13ff3108637ec31
-manifest_sha256=9068eb07554df61151f5d061703103055890727fb0c3bf1d2e6e8d5bc388a289
+ref=b9f07ad4
+commit=b9f07ad4256ea0226697c09b2ba352d8ec7ca24d
+manifest_sha256=9fa36c8b1b1f12568059f90988dc0d8f1728f058371db80e71b5ffb85b8fe845

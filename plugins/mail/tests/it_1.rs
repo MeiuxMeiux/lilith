@@ -11,6 +11,8 @@ mod admin_preview;
 mod admin_route;
 #[path = "admin_stepup.rs"]
 mod admin_stepup;
+#[path = "admin_testmode.rs"]
+mod admin_testmode;
 #[path = "admin_view.rs"]
 mod admin_view;
 #[path = "boxes.rs"]

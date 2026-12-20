@@ -3,8 +3,9 @@
 //! `name` (top level or under `[brand]`) and `[footer]` `blurb` / `legal`, plain text.
 //! Size-capped; a missing, oversized or unparsable file logs a warning (missing: nothing)
 //! and every field stays empty, so the footer keeps the site name. Never fails boot.
-//! `[head]` icon / manifest links: [`head`].
+//! `[head]` icon / manifest links: [`head`]; the `/brand/` files they name: [`files`].
 
+pub(crate) mod files;
 pub(crate) mod head;
 
 use std::io::Read;
@@ -28,6 +29,7 @@ pub struct Brand {
 /// The brand for the product whose data dir is `data_root`.
 pub fn load(data_root: &Path) -> Brand {
     head::set(Vec::new());
+    files::load(Path::new(""), &[]);
     let Some(product) = data_root.parent() else {
         return Brand::default();
     };
@@ -50,7 +52,9 @@ fn read(path: &Path) -> Result<Brand, String> {
     if text.len() as u64 > MAX_BYTES {
         return Err(format!("over {MAX_BYTES} bytes"));
     }
-    head::set(head::parse(&text));
+    let links = head::parse(&text);
+    files::load(path.parent().unwrap_or(path), &links); // /brand/{file}
+    head::set(links);
     parse(&text)
 }
 

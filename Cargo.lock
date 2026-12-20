@@ -2028,7 +2028,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-anansi"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "form_urlencoded",
@@ -2045,7 +2045,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-auth"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "argon2 0.5.3",
  "axum",
@@ -2069,7 +2069,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-cli"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lilith-egress",
  "lilith-kernel",
@@ -2091,11 +2091,11 @@ dependencies = [
 
 [[package]]
 name = "lilith-client"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lilith-echo"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "form_urlencoded",
@@ -2116,7 +2116,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-egress"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "reqwest",
  "tempfile",
@@ -2128,11 +2128,11 @@ dependencies = [
 
 [[package]]
 name = "lilith-heimdall"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "lilith-kernel"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "ed25519-dalek",
@@ -2161,7 +2161,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-ledger"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lilith-auth",
  "lilith-egress",
@@ -2172,7 +2172,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-mcp"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "http-body-util",
@@ -2194,7 +2194,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-media"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "image",
  "lilith-storage",
@@ -2204,7 +2204,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-momus"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "toml 0.8.23",
@@ -2212,7 +2212,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-pay"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "hmac 0.13.0",
  "lilith-egress",
@@ -2779,7 +2779,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-poster"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lilith-echo",
  "resvg",
@@ -2788,7 +2788,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-pricing"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2797,7 +2797,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-sdk"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "lilith-egress",
@@ -2817,7 +2817,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-search"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "lilith-store",
  "serde",
@@ -2825,7 +2825,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-skin"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "minijinja",
  "serde",
@@ -2837,7 +2837,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-storage"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "hmac 0.13.0",
  "lilith-egress",
@@ -2851,7 +2851,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-store"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "getrandom 0.3.4",
  "r2d2",
@@ -2864,7 +2864,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-update"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -2878,7 +2878,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-vault"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "age",
  "axum",
@@ -2901,7 +2901,7 @@ dependencies = [
 
 [[package]]
 name = "lilithd"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "age",
  "axum",

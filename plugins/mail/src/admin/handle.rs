@@ -6,7 +6,8 @@
 use lilith_sdk::caps::Ctx;
 use serde_json::Value;
 
-use super::{broadcast, compose, deliver, inbox, me, preview, Admin, Call, Gate, Op, Reply, Who};
+use super::{broadcast, compose, deliver, inbox, me, preview, test_mode};
+use super::{Admin, Call, Gate, Op, Reply, Who};
 
 /// Serve one admin call for the caller the [`Gate`] resolves.
 pub fn handle<H>(
@@ -68,6 +69,11 @@ pub fn handle<H>(
         Op::NotifyMe | Op::NotifyKind(_) | Op::NotifyDigest => {
             me::run(ctx, (id, me::role(gate, &who)), call.op, body(), now_ms)
         }
+        Op::TestMode => test_mode::get_state(ctx),
+        Op::TestModeSet => {
+            let owner = gate.can(&who, test_mode::PERM);
+            test_mode::put(ctx, (id, owner), body(), now_ms)
+        }
         op => crate::boxes::api::run(admin, ctx, op, (id, addresses), body(), now_ms),
     };
     r.unwrap_or_else(|_| Reply::failed())
@@ -83,7 +89,9 @@ fn refuse(gate: &dyn Gate, who: &Who, op: Op) -> Option<Reply> {
         Who::Agent { .. } if matches!(op, Op::BroadcastSend(_)) => {
             return Some(Reply::forbidden("agents_cannot_broadcast"));
         }
-        Who::Agent { .. } if op.personal() => return Some(Reply::forbidden("users_only")),
+        Who::Agent { .. } if op.personal() || matches!(op, Op::TestMode | Op::TestModeSet) => {
+            return Some(Reply::forbidden("users_only"));
+        }
         _ => {}
     }
     if op.personal() {

@@ -193,6 +193,10 @@ name = "site_fonts"
 path = "tests/site_fonts.rs"
 
 [[test]]
+name = "site_brand_icon"
+path = "tests/site_brand_icon.rs"
+
+[[test]]
 name = "skin_admin_pack"
 path = "tests/skin_admin_pack.rs"
 

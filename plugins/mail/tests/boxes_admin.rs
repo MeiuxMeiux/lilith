@@ -74,12 +74,12 @@ fn create_address_then_reply_to_a_booking_lands_held_in_the_outbox() {
     let r = run(&fx, &a, &g, Op::BoxReply(tid), true, reply);
     assert_eq!(
         (r.status, r.body["status"].as_str()),
-        (200, Some("queued")),
-        "{:?}",
+        (200, Some("held")),
+        "test mode holds at the door, so the reply already says so: {:?}",
         r.body
     );
     let d = sendas_fx::run(&fx);
-    assert_eq!((d.held, d.sent), (1, 0), "{d:?}");
+    assert_eq!(d.sent, 0, "{d:?}");
     assert!(
         fx.egress.seen.lock().unwrap().is_empty(),
         "nothing outbound"

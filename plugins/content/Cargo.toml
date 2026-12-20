@@ -35,7 +35,7 @@ toml = "0.8"
 lilith-kernel = { path = "../../crates/lilith-kernel" }
 tempfile = "3"
 # W7-04d MCP rig: minted agent tokens, kernel Host ports (vault, egress replay).
-lilith-auth = { path = "../../crates/lilith-auth" }
+lilith-auth = { path = "../../crates/lilith-auth", default-features = false }
 lilith-vault = { path = "../../crates/lilith-vault" }
 lilith-egress = { path = "../../crates/lilith-egress" }
 zeroize = "1"

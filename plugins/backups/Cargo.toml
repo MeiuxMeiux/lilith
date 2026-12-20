@@ -13,7 +13,7 @@ workspace = true
 [dependencies]
 lilith-sdk = { path = "../../crates/lilith-sdk" }
 # Switch (O5-09b): owner role checked live + session step-up, like the ledger cap raise.
-lilith-auth = { path = "../../crates/lilith-auth" }
+lilith-auth = { path = "../../crates/lilith-auth", default-features = false }
 lilith-store = { path = "../../crates/lilith-store" }
 lilith-storage = { path = "../../crates/lilith-storage" }
 # Same version and features as lilith-store; the snapshot uses the online backup API.

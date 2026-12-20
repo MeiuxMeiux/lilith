@@ -77,6 +77,7 @@ pub fn mount(r: Router, run: Option<Runner>) -> Router {
         )
         .merge(crate::boxes::route::routes())
         .merge(super::me::routes())
+        .merge(super::test_mode::routes())
         .with_state(St(run));
     r.merge(a)
 }

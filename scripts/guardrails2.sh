@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Guardrail lints, part 2. Each one is a habit that cost us a night:
+# Guardrail lints, part 2. Each one guards a known failure mode:
 #   heavy job    browsers and Lighthouse run under `prlimit --core=1` (a piped core pattern
-#                ignores `ulimit -c 0`; 65 GB of dumps) or through the build slot
-#   workers      no unbounded fan-out (`xargs -P 0`, `parallel -j 0`): renders took a box down
+#                ignores `ulimit -c 0`; core dumps can fill the disk) or through the build slot
+#   workers      no unbounded fan-out (`xargs -P 0`, `parallel -j 0`): it can exhaust memory
 #   ssh retry    a wait-for-ssh loop reuses one connection (ControlMaster) and backs off;
-#                a bare retry loop looks like failed logins and got the client banned
-#   bael caps    every bael.toml sets jobs, mem_limit_mb, scratch_budget_gb (a hive ate
-#                110 GB), disk_warn_gb and disk_floor_gb (the system disk floor)
+#                a bare retry loop looks like failed logins and can get the source IP blocked
+#   bael caps    every bael.toml sets jobs, mem_limit_mb, scratch_budget_gb (unbounded
+#                scratch can fill the disk), disk_warn_gb and disk_floor_gb (the system disk floor)
 #   mail from    a `from = "..."` in config sends from the real domain, never a subdomain
 #   one source   every ops/*.toml is read by something (unread manifest edits did nothing)
 # Runtime halves: lilith-vault "sent to client" tag, the mail plugin's From check,

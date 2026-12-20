@@ -6,8 +6,8 @@
 use lilith_sdk::caps::{CapError, Ctx};
 
 use super::from::{self, body, re, references};
-use super::outbox::{enqueue, Enqueued, Message};
-use super::{testmode, Stream};
+use super::outbox::{insert, Enqueued, Message};
+use super::{testmode, Status, Stream};
 use crate::boxes::scope;
 use crate::lists::Sealer;
 
@@ -77,7 +77,7 @@ pub fn reply<H>(
         headers,
         unsub: None,
     };
-    let q = enqueue(ctx, s, &m, now_ms)?;
+    let q = door(ctx, s, &m, now_ms)?;
     ctx.execute(
         "INSERT INTO mail_messages (thread_id, address_id, direction, provider_id, in_reply_to,
             refs, from_addr, from_name, to_addr, subject, text_body, html_text, created_ms)
@@ -134,5 +134,15 @@ pub fn compose<H>(
         headers: Vec::new(),
         unsub: None,
     };
-    Ok(Ok(enqueue(ctx, s, &m, now_ms)?))
+    Ok(Ok(door(ctx, s, &m, now_ms)?))
+}
+
+/// Queue `m`, or park it `held` at once when test mode holds its recipient, so the staff
+/// reply already says held (the drain still re-checks live for rows queued earlier).
+fn door<H>(ctx: &Ctx<'_, H>, s: &dyn Sealer, m: &Message, now: i64) -> Result<Enqueued, CapError> {
+    let start = match testmode::state(ctx)?.holds(&m.to) {
+        true => (Status::Held, Some(testmode::HELD)),
+        false => (Status::Queued, None),
+    };
+    insert(ctx, s, m, start, now)
 }

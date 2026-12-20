@@ -3,7 +3,7 @@
 # empty [workspace] table) with its own Cargo.lock.
 [package]
 name = "lilith-desktop"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.85"
 publish = false

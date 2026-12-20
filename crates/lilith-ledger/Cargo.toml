@@ -11,7 +11,7 @@ workspace = true
 
 [dependencies]
 lilith-store = { path = "../lilith-store" }
-lilith-auth = { path = "../lilith-auth" }
+lilith-auth = { path = "../lilith-auth", default-features = false }
 lilith-egress = { path = "../lilith-egress" }
 thiserror = "2"
 

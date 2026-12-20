@@ -38,8 +38,8 @@ fn fresh_install_address_compose_reply_and_answer_share_one_thread() {
     let r = run(&fx, &a, &g, Op::BoxCompose, true, c.clone());
     assert_eq!(
         (r.status, r.body["status"].as_str()),
-        (200, Some("queued")),
-        "{r:?}"
+        (200, Some("held")),
+        "test mode holds at the door: {r:?}"
     );
     assert_eq!(
         run(&fx, &a, &g, Op::BoxCompose, true, c).body["id"],
@@ -80,7 +80,12 @@ fn fresh_install_address_compose_reply_and_answer_share_one_thread() {
     assert_eq!(one["messages"].as_array().unwrap().len(), 3, "{one}");
 
     let d = sendas_fx::run(&fx);
-    assert_eq!((d.held, d.sent), (2, 0), "{d:?}");
+    assert_eq!(d.sent, 0, "both were held at the door: {d:?}");
+    let held = "SELECT count(*) FROM mail_outbox WHERE status = 'held'";
+    assert_eq!(
+        fx.store.read(|c| c.all::<(i64,)>(held, [])).unwrap()[0].0,
+        2
+    );
     assert!(
         fx.egress.seen.lock().unwrap().is_empty(),
         "nothing outbound"

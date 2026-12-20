@@ -22,6 +22,7 @@ mod plan;
 mod preview;
 mod reply;
 pub(crate) mod route;
+mod test_mode;
 
 pub use handle::handle;
 pub use op::Op;
