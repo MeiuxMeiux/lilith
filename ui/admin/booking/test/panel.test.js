@@ -72,6 +72,20 @@ describe('li-booking requests', () => {
     expect(text(el, '[data-done]')).toMatch(/^Accepted Ada Lane/);
   });
 
+  it('a short request on a booked day asks two questions; one yes never answers the other', async () => {
+    const { el, s } = await mount({ clash: true, short: true });
+    await act(el, 'accept', card(el, 'r1'));
+    await act(el, 'confirm');
+    await change(q(el, 'li-switch[data-field="override"]'), { checked: true });
+    expect(q(el, 'li-switch[data-field="override-short"]')).toBeNull();
+    await act(el, 'confirm');
+    expect(text(el, '[data-action-err]')).toContain('shorter than your shortest');
+    expect(q(el, 'li-button[data-act="confirm"]').disabled).toBe(true);
+    await change(q(el, 'li-switch[data-field="override-short"]'), { checked: true });
+    await act(el, 'confirm');
+    expect(s.last(`${B}/r1/accept`)).toEqual({ override: true, override_short: true });
+  });
+
   it('Reply only sends mail; Add note sends the note and no mail', async () => {
     const { el, s } = await mount();
     await act(el, 'reply', card(el, 'r1'));

@@ -70,6 +70,15 @@ if [ "$xwin" = 1 ]; then
 else
   ${run[@]+"${run[@]}"} cargo build --release --locked -j4 -p lilithd --target "$triple"
 fi
+# G7: a release file must run on the oldest supported glibc. In CI too new = stop; a local build
+# on a newer system only warns (fine for tests on this machine, never to publish).
+floor() {
+  [ "$target" = linux ] || return 0
+  scripts/glibc-floor.sh "$@" && return 0
+  [ "$ci" = 0 ] || { echo "FAIL dist: built on too new a system (docs/public/RELEASING.md)"; exit 1; }
+  echo "WARN dist: do not publish this local build, older systems cannot start it"
+}
+floor "target/$triple/release/lilithd$exe"
 mkdir -p apps/client/src-tauri/bin
 cp -f "target/$triple/release/lilithd$exe" "apps/client/src-tauri/bin/lilithd-$triple$exe"
 
@@ -97,7 +106,8 @@ pick() { # pick <glob dir> <ext> <dest name>
 base=lilith-$ver
 case "$target" in
   linux) pick "$bundle/deb" deb "$base-linux-x86_64.deb"
-         pick "$bundle/appimage" AppImage "$base-linux-x86_64.AppImage";;
+         pick "$bundle/appimage" AppImage "$base-linux-x86_64.AppImage"
+         floor "$out/$base-linux-x86_64.deb" "$out/$base-linux-x86_64.AppImage";;
   windows) pick "$bundle/nsis" exe "$base-windows-x86_64-setup.exe";;
   macos) pick "$bundle/dmg" dmg "$base-macos-aarch64.dmg";;
 esac

@@ -19,6 +19,14 @@ fail=0
 "$here/guardrails2.sh" . || fail=1
 "$here/vizeiux-verify.sh" . || fail=1
 "$here/meiux-shell-verify.sh" . || fail=1
+"$here/mobile-deps.sh" . || fail=1
+# LILITH-R3-06 the public README names the workspace version and no other
+if [ -f oss/overlay/README.md ]; then
+  v=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+  if grep -q "This is the $v beta" oss/overlay/README.md && ! grep -nE '\b[0-9]+\.[0-9]+\.[0-9]+\b' oss/overlay/README.md | grep -vE "\b${v//./\\.}\b|127\.0\.0\.1"; then
+    echo "readme-version: $v ok"
+  else echo "readme-version: oss/overlay/README.md does not match workspace version $v"; fail=1; fi
+fi
 # testkit (SoftKey passkeys, test rigs) never reaches a normal lilithd build: dev-dependencies only
 if [ -f apps/lilithd/Cargo.toml ] && ! cargo tree -p lilithd -e features --edges normal --offline 2>&1 | awk '/testkit|^error/ { print "testkit: normal lilithd build (move it to [dev-dependencies]): " $0; bad = 1 } END { exit bad }'; then fail=1; fi
 
@@ -71,6 +79,15 @@ for w in .github/workflows/*.yml .github/workflows/*.yaml; do
     trig=$(awk '/^on:/ { on = 1; next } /^[^ #]/ { on = 0 } on && /^  [a-z_]+:/ { print $1 }' "$w")
     if [ "$trig" != "workflow_dispatch:" ]; then
       echo "ci: release.yml must stay workflow_dispatch only"; fail=1; fi
+    # G7: the linux leg stays on the runner whose glibc is the floor (22.04 = 2.35, 24.04 = 2.39)
+    leg=$(sed -n 's/^ *- { os: \([a-z0-9.-]*\), target: linux }.*/\1/p' "$w")
+    case "$leg $("$here/glibc-floor.sh" --print)" in
+      "ubuntu-22.04 2.35"|"ubuntu-24.04 2.39") ;;
+      *) echo "ci: release.yml linux runner '$leg' does not match the floor in scripts/glibc-floor.sh"; fail=1;;
+    esac
+    conf=apps/client/src-tauri/tauri.release.conf.json
+    if [ -f "$conf" ] && ! grep -qF "libc6 (>= $("$here/glibc-floor.sh" --print))" "$conf"; then
+      echo "ci: $conf deb depends does not name the glibc floor"; fail=1; fi
   elif grep -qEi '(runs-on|os):.*(macos|windows)' "$w"; then echo "ci: paid runner in $w"; fail=1; fi
   if grep -qE '^  push:' "$w" && ! grep -q "\[ci\]" "$w"; then echo "ci: ungated push in $w"; fail=1; fi
 done

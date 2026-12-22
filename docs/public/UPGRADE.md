@@ -16,10 +16,16 @@ the fictional product Nocturne with its data directory at `data/`.
 - **The audit chain is untouched.** Old rows keep their hashes; `lilith audit verify`
   passes before and after.
 
-This path is tested: a data directory made at `v0.1.0-beta` (every default plugin on)
-boots under the current tree, gains only the missing migrations, loses no table, column,
-index or trigger, and its audit chain verifies (`crates/lilith-cli/tests/upgrade_path.rs`,
-fixture notes in `fixtures/upgrade/README.md`).
+Tested hops, from a data directory with every default plugin on:
+
+| From | To | Test |
+|---|---|---|
+| `v0.1.0-beta` | current tree | `crates/lilith-cli/tests/upgrade_path.rs` |
+| `v0.2.1` | current tree, and one more migration on top | the same test; `just pkg-upgrade` boots both servers |
+
+Each hop gains only the missing migrations, loses no table, column, index or trigger, takes a
+snapshot when it changes anything, and its audit chain verifies. Fixture notes:
+`fixtures/upgrade/README.md`.
 
 ## Steps, in order
 
@@ -47,10 +53,11 @@ and run step 7's checks.
 Rollback is **the previous binary plus the pre-upgrade backup**, never a down-migration.
 
 1. **Binary:** `lilith deploy back --root /srv/nocturne --restart '<cmd>'` points `current`
-   at the previous release. The old binary checks only the migrations it ships and
-   ignores newer ones already applied, so it boots over the upgraded database; since
-   migrations only add, its queries still find what they expect. Restore the data too
-   (step 2) when the release notes say so or when the new version wrote bad data.
+   at the previous release. If the newer version changed the core tables, the old binary
+   refuses to start ("migrated by a newer Lilith"): restore the data too (step 2). If it
+   changed only a plugin's tables, the old binary starts and prints the same message for that
+   plugin, which stays switched on: restore the data (step 2) or switch the plugin off. If
+   the newer version applied no migration, the old binary boots as before.
 2. **Data:** restore the backup from step 2 above into a **new** file (a drill does
    exactly this, or by hand, see [BACKUP.md](BACKUP.md) "Restore by hand"). Stop the
    service, rename the live database aside (never delete it), copy the restored file to

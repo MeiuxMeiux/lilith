@@ -9,11 +9,12 @@ pub const MAGIC_ROUTES: &str = "\
 POST /admin/api/auth/magic public:member sign-in link request (neutral 202, rate-limited)
 POST /admin/api/auth/magic/redeem public:one-use sign-in link redeem (new session)";
 
-/// The members migrations, then the magic-link table (it references `users`).
+/// The members migrations, then the magic-link and app-handoff tables (both reference `users`).
 pub fn member_migrations() -> Result<Vec<Migration>, String> {
     let s = |e: lilith_store::migrate::Error| e.to_string();
     let mut m = lilith_auth::members::migrations().map_err(s)?;
     m.extend(lilith_auth::magic::migrations().map_err(s)?);
+    m.extend(lilith_auth::app_handoff::migrations().map_err(s)?);
     Ok(m)
 }
 

@@ -35,6 +35,10 @@ mod request;
 mod request_grid;
 #[path = "request_hold.rs"]
 mod request_hold;
+#[path = "request_min.rs"]
+mod request_min;
+#[path = "request_override.rs"]
+mod request_override;
 #[path = "request_rules.rs"]
 mod request_rules;
 #[path = "request_web.rs"]

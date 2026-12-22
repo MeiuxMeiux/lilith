@@ -1,6 +1,6 @@
 //! Hermes in the desktop client: the shell's [`Updater`] seam backed by lilith-update.
-//! Release public keys are embedded below (public halves only; the keeper adds one when
-//! a release key exists). With none, updates are off and the status says so honestly.
+//! Release public keys come from apps/client/release-keys.pub at build time (public halves
+//! only; build.rs). With none, updates are off and the status says so honestly.
 //! Flow: the caller fetches `manifest.json` + `.sig` and the asset bytes (through
 //! lilith-egress on the server side); [`Hermes::decide`] verifies and picks the offer;
 //! [`Hermes::stage`] checks size + sha256 and writes the installer as a NEW file under
@@ -14,8 +14,7 @@ use lilith_update::{parse_key, stage, verify, Asset, Bundle, Error, Offer, Verif
 use meiux_shell::commands::UpdateHookStatus;
 use meiux_shell::services::Updater;
 
-/// Base64 Ed25519 public keys allowed to sign releases. Empty = updates off.
-pub const RELEASE_KEYS: &[&str] = &[];
+include!(concat!(env!("OUT_DIR"), "/release_keys.rs"));
 /// The channel this build follows.
 pub const CHANNEL: &str = "stable";
 

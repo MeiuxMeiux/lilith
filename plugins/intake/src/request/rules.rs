@@ -27,6 +27,8 @@ pub struct ReqRules {
     pub per_day: i64,
     pub buffer_ms: i64,
     pub max_ms: i64,
+    /// Shortest booking (0 = none); never above `max_ms`.
+    pub min_ms: i64,
     /// Weekdays taken (Monday first).
     pub days: [bool; 7],
     /// Blackout ranges, inclusive owner-local dates.
@@ -51,6 +53,7 @@ impl Default for ReqRules {
             per_day: 1,
             buffer_ms: 0,
             max_ms: 12 * HOUR_MS,
+            min_ms: 0,
             days: [true; 7],
             blackouts: Vec::new(),
             zones: Vec::new(),
@@ -96,6 +99,7 @@ pub fn req_rules_from(json: Option<&str>) -> ReqRules {
     r.per_day = int("per_day", 1, 10, 1);
     r.buffer_ms = int("buffer_minutes", 0, 720, 0) * MIN_MS;
     r.max_ms = int("max_hours", 1, 24, 12) * HOUR_MS;
+    r.min_ms = (int("min_hours", 0, 24, 0) * HOUR_MS).min(r.max_ms);
     if let Some(d) = q.get("days").and_then(Value::as_str) {
         let on: Vec<&str> = d.split(',').map(str::trim).collect();
         r.days = WEEKDAYS.map(|w| on.contains(&w));

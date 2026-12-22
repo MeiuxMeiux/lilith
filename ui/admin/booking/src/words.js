@@ -31,12 +31,23 @@ export const empty = (f) => (f === 'open' ? 'Nothing waiting on you.' : `No ${(S
 
 export const NO_ACCESS = 'No access. Your role cannot see booking requests (needs intake.read).';
 export const CLASH = 'That day is already booked. Switch on the override to book it anyway.';
+export const SHORT = 'That is shorter than your shortest booking. Switch on the override to book it anyway.';
+/** One switch per question; each says what it overrides and answers nothing else. */
+export const OVERRIDES = [
+  { kind: 'taken', field: 'override', label: 'Two bookings this day, I know' },
+  { kind: 'short', field: 'override-short', label: 'Shorter than my minimum, I know' },
+];
+/** Which of them a refusal asks. */
+export const asks = (e) => (e?.body?.error === 'intake.too_short' ? 'short' : 'taken');
+/** The words for a refusal the owner may override. */
+export const clashText = (e) => (e?.body?.error === 'intake.too_short' ? SHORT : CLASH);
 
 const BAD = {
   'intake.illegal': 'That request has already moved on; reload to see where it stands.',
   'intake.unknown': 'That request is gone.',
   'intake.taken': CLASH,
   'intake.day_full': CLASH,
+  'intake.too_short': SHORT,
   'intake.bad_status': 'That filter is not known.',
   'intake.invalid': 'That change is not allowed here; reload and pick again.',
 };

@@ -56,7 +56,7 @@ pub fn migrations() -> Result<Vec<migrate::Migration>, String> {
     m.extend(setup::migrations().map_err(s)?);
     m.extend(lilith_auth::hecate::migrations().map_err(s)?);
     m.extend(agent::migrations().map_err(s)?);
-    m.extend(crate::wire::magic::member_migrations()?); // members, then DD-16 links
+    m.extend(crate::wire::magic::member_migrations()?); // members, DD-16 links, app handoffs
     m.extend(lilith_vault::migrations());
     m.push(lilith_kernel::audit::migration().map_err(s)?);
     m.extend(lilith_ledger::migrations());

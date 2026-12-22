@@ -1,6 +1,6 @@
 //! Sessions issued through devices, so each one remembers which passkey started it.
 
-use lilith_store::Store;
+use lilith_store::{Conn, Store};
 
 use super::ops::owner_of;
 use super::{in_tx, Devices, Error, Result};
@@ -19,18 +19,26 @@ impl Devices {
         label: &str,
         previous: Option<&str>,
     ) -> Result<Issued> {
-        let now = self.now();
-        in_tx(store, |c| {
-            if owner_of(c, who.passkey)? != who.user {
-                return Err(Error::UnknownDevice(who.passkey));
-            }
-            let issued = self.sessions.sign_in_on(c, who, label, previous)?;
-            c.execute(
-                "INSERT INTO device_sessions (session_id, passkey_id, created_ms)
-                 VALUES (?1, ?2, ?3)",
-                (issued.id, who.passkey, now),
-            )?;
-            Ok(issued)
-        })
+        in_tx(store, |c| self.sign_in_on(c, who, label, previous))
+    }
+
+    /// [`Devices::sign_in`] on the caller's open write transaction `c`.
+    pub(crate) fn sign_in_on(
+        &self,
+        c: &Conn<'_>,
+        who: SignIn,
+        label: &str,
+        previous: Option<&str>,
+    ) -> Result<Issued> {
+        if owner_of(c, who.passkey)? != who.user {
+            return Err(Error::UnknownDevice(who.passkey));
+        }
+        let issued = self.sessions.sign_in_on(c, who, label, previous)?;
+        c.execute(
+            "INSERT INTO device_sessions (session_id, passkey_id, created_ms)
+             VALUES (?1, ?2, ?3)",
+            (issued.id, who.passkey, self.now()),
+        )?;
+        Ok(issued)
     }
 }

@@ -73,6 +73,8 @@ pub mod mail_probe;
 pub mod media; // off by default
 pub mod members;
 pub mod onboarding; // DS-64 first-run checklist
+#[cfg(all(feature = "runs", feature = "intake"))]
+pub mod one_bus;
 pub mod pages; // W7-04a
 pub mod pay_stripe; // DD-12: Stripe egress wire + vault signer (driver off until keyed)
 pub mod pay_stripe_routes; // DD-12W: admin status + signed webhook

@@ -14,10 +14,10 @@ pub const MAX_ID: usize = 48;
 /// checks every core `CREATE TABLE` against this list. `rp` = WebAuthn relying-party
 /// origins (`rp_origins`, HEARTH-01 V4): reserved, not renamed, so old dbs open unchanged.
 pub(crate) const RESERVED: &[&str] = &[
-    "admin", "agent", "audit", "device", "font", "fonts", "held", "invites", "jobs", "kernel",
-    "ledger", "lilith", "magic", "member", "owner", "passkey", "passkeys", "plugin", "rbac",
-    "recovery", "role", "roles", "rp", "session", "sessions", "setup", "skin", "sqlite", "storage",
-    "user", "users", "vault", "webauthn",
+    "admin", "agent", "app", "audit", "device", "font", "fonts", "held", "invites", "jobs",
+    "kernel", "ledger", "lilith", "magic", "member", "owner", "passkey", "passkeys", "plugin",
+    "rbac", "recovery", "role", "roles", "rp", "session", "sessions", "setup", "skin", "sqlite",
+    "storage", "user", "users", "vault", "webauthn",
 ];
 
 /// True when `id`'s first `-` segment is a [`RESERVED`] core prefix.

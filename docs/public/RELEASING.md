@@ -43,7 +43,10 @@ Two places, both public material only:
 | Where | File | Effect |
 |---|---|---|
 | The server | `<data>/downloads/release-keys.pub` (`<data>` = `data` in the server's `lilith.toml`) | One base64 key per line, `#` comments, at most 4 KiB. Publishing a release and serving a database release need it. With no file, or any bad line, the server has no keys and refuses to publish (`409 no_release_keys`). |
-| The desktop app | `RELEASE_KEYS` in `apps/client/src-tauri/src/hermes.rs` | Compiled in. Empty means updates are off and the app says so. Add the line `"<release.pub.b64 contents>",`, then build and ship that app. |
+| The desktop app | `apps/client/release-keys.pub` (same format) | Read at build time and compiled in; no source edit. With no key line updates are off and the app says so. A bad line, or a private key, stops the build. |
+
+Add the line, commit it, then build and ship that app. `just release-verify <dir>` checks a signed
+release folder (manifest, signature, installers) against that file.
 
 Copy the public half over by any route you like (`scp`, paste). Never copy the `.pem`
 private key.
@@ -141,11 +144,11 @@ Both lists hold several keys, and a release verifies if any listed key signed it
 
 1. Make a new key (section 1) under a new folder name.
 2. Add the new public line **next to** the old one in `release-keys.pub` and in
-   `RELEASE_KEYS`. Ship that app version signed with the **old** key.
+   `apps/client/release-keys.pub`. Ship that app version signed with the **old** key.
 3. Once installs have that version (watch your download numbers; manifests expire within
    30 days anyway), sign releases with the new key.
 4. Remove the old line from `release-keys.pub` and, in a later app version, from
-   `RELEASE_KEYS`. Keep the old private key offline until no supported install trusts it,
+   `apps/client/release-keys.pub`. Keep the old private key offline until no supported install trusts it,
    then destroy it.
 
 **If the private key leaks:** remove its line from `release-keys.pub` at once, so the server
@@ -173,7 +176,7 @@ minutes are free; on a private one they count against your paid minutes.
 
    | Runner | Files |
    |---|---|
-   | ubuntu-latest | `lilith-<v>-linux-x86_64.deb` (also installs a systemd user unit, `lilithd.service`) and `lilith-<v>-linux-x86_64.AppImage` |
+   | ubuntu-22.04 | `lilith-<v>-linux-x86_64.deb` (also installs a systemd user unit, `lilithd.service`) and `lilith-<v>-linux-x86_64.AppImage` |
    | windows-latest | `lilith-<v>-windows-x86_64-setup.exe`, installed for the current user only; it checks for WebView2 and fetches Microsoft's small bootstrapper only if WebView2 is missing |
    | macos-latest | `lilith-<v>-macos-aarch64.dmg` (Apple Silicon) |
 
@@ -181,6 +184,9 @@ minutes are free; on a private one they count against your paid minutes.
    `<file>.sha256` next to it. Known gap: on Linux and macOS the admin UI lands in the app's
    resource folder, where the tray does not look yet, so only the Windows tray opens the
    wizard from an installed copy.
+   The Linux files are built on Ubuntu 22.04 on purpose, so they run on glibc 2.35 or newer.
+   `scripts/glibc-floor.sh` checks every program inside them and stops the build if one needs
+   more. A `just dist linux` on a newer system only warns: do not publish that build.
 4. A last job checks every `.sha256` file and uploads all of them to a **draft** release
    `v<version>`. Nothing is public until you read the draft and press Publish.
 

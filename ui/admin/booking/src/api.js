@@ -1,9 +1,11 @@
 // Booking endpoints (mocked in tests). Calls go through the shell's client `.api` (CSRF on
 // writes, StepUp retry). Requests are the intake plugin's request mode (DS-12):
 // GET  /p/intake/admin/requests[?status=]       -> {requests: [Request]}   (intake.read)
-// POST /p/intake/admin/requests/{id}/{action}   {note?, override?, hold_days?} -> {status}
+// POST /p/intake/admin/requests/{id}/{action}   {note?, override?, override_short?,
+//      hold_days?} -> {status}
 //      action = hold | accept | decline | cancel | note (intake.manage); 409 intake.taken /
-//      intake.day_full = the day is booked: the owner may resend with override: true.
+//      intake.day_full = the day is booked: the owner may resend with override: true; 422
+//      intake.too_short = under the minimum: override_short: true. Neither answers the other.
 // GET  /admin/api/plugins/intake/settings -> {schema, values}; PUT {settings} (availability)
 // GET  /p/events/admin/events -> {events} (public gigs on the calendar; 403/404 = none)
 // POST /p/mail/admin/boxes/compose {idem_key, address_id, to, subject, text} (mail.js)
@@ -55,17 +57,18 @@ export function need(api) {
 /** Every request (spam is never listed), soonest first. */
 export const requests = async (api) => list((await need(api).get(BASE))?.requests).map(request).sort((a, b) => a.start_ms - b.start_ms);
 
-/** Move one request; resolves to the new status. `o` = {note, override, hold_days}. */
+/** Move one request; resolves to the new status. `o` = {note, override, override_short, hold_days}. */
 export async function act(api, id, action, o = {}) {
   const body = {};
   if (o.note) body.note = String(o.note).slice(0, 4000);
   if (o.override) body.override = true;
+  if (o.override_short) body.override_short = true;
   if (action === 'hold' && Number.isSafeInteger(o.hold_days)) body.hold_days = o.hold_days;
   return str((await need(api).post(`${BASE}/${enc(id)}/${action}`, body))?.status);
 }
 
-/** 409 on accept/hold: the day is already taken (the override switch appears). */
-export const clash = (e) => e?.status === 409 && ['intake.taken', 'intake.day_full'].includes(e?.body?.error);
+/** A refusal the owner may override: the day is taken, or shorter than the minimum. */
+export const clash = (e) => (e?.status === 409 && ['intake.taken', 'intake.day_full'].includes(e?.body?.error)) || e?.body?.error === 'intake.too_short';
 
 /** The saved intake settings (`values`), {} when none are saved yet. */
 export const settings = async (api) => obj((await need(api).get(SETTINGS))?.values);

@@ -7,7 +7,7 @@ use lilith_anansi::Verdict;
 use lilith_store::Ulid;
 use serde_json::Value;
 
-use super::{model::NewRequest, model::ReqStatus, rules::ReqRules, tx};
+use super::{guard::Allow, model::NewRequest, model::ReqStatus, rules::ReqRules, tx};
 use crate::error::{IntakeError, Result};
 use crate::intake::Intake;
 
@@ -97,8 +97,9 @@ impl Intake {
                         max,
                     }));
                 }
-                if tx::clash(t, now, (n.start_ms, n.end_ms), r.buffer_ms, "")? {
-                    return Ok(Err(IntakeError::Taken));
+                let span = (n.start_ms, n.end_ms);
+                if let Some(e) = self.guard(t, &r, now, span, "", Allow::default())? {
+                    return Ok(Err(e));
                 }
             }
             t.execute(

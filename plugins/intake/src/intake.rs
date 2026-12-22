@@ -18,6 +18,7 @@ pub struct Intake {
     pub(crate) settings: Settings,
     clock: Clock,
     busy: Option<Busy>,
+    pub(crate) shared: Option<crate::request::Shared>,
 }
 
 /// Outside busy time (the owner's own calendar): does `[start, end)` ms overlap any?
@@ -51,6 +52,7 @@ impl Intake {
             settings,
             clock,
             busy: None,
+            shared: None,
         }
     }
 

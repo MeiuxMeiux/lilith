@@ -12,6 +12,11 @@ check in the tree, not by convention.
   changes.
 - **Step-up.** Keys, devices, backups and plugin installs ask for a fresh passkey check;
   it lasts 5 minutes.
+- **App sign-in** happens in the system browser, never inside the app. The app sends a PKCE
+  challenge and opens a page on your site; that page asks for a fresh passkey check and
+  returns to the app's one fixed link with a code. The code works once, for 60 seconds, and
+  only with the secret the app kept. The app gets a session and never sees a credential;
+  removing the passkey that approved it ends that session. Approvals and redeems are audited.
 
 ## Who can do what
 

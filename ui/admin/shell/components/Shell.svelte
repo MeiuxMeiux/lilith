@@ -103,8 +103,8 @@
   {#if mode === 'setup'}<li-admin-setup ondone={authed}></li-admin-setup>{:else}<li-admin-panel tag="li-admin-hearth" label="Set up" {api}></li-admin-panel>{/if}
 {:else if mode === 'link' || mode === 'recover' || mode === 'invite'}
   <li-admin-redeem kind={mode} ondone={mode === 'invite' ? authed : added}></li-admin-redeem>
-{:else if mode === 'signin'}
-  <li-admin-sign-in product={nav.product} ondone={authed}></li-admin-sign-in>
+{:else if mode === 'signin' || mode === 'handoff'}
+  <li-admin-sign-in kind={mode} product={nav.product} ondone={authed}></li-admin-sign-in>
 {:else}
 <div class="shell" data-narrow={narrow ? '' : undefined} data-rail={ui.collapsed && !narrow ? '' : undefined}>
   {#snippet ico(name, label)}<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{#each paths(name) as d, i (i)}<path {d} />{/each}</svg><span class="txt">{label}</span>{/snippet}

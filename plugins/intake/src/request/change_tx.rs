@@ -4,6 +4,7 @@
 use lilith_store::Conn;
 use serde_json::{Map, Value};
 
+use super::{guard::Allow, model::ReqStatus};
 use crate::engine::change::Snapshot;
 
 /// What to change; `None` keeps the current value.
@@ -15,10 +16,22 @@ pub struct Correction<'a> {
     pub end_ms: Option<i64>,
     /// Replaces the details object as a whole.
     pub details: Option<Map<String, Value>>,
-    /// Skip the live rules and the overlap guard ("I know").
+    /// Skip the live rules, the day cap and the overlap guard ("I know").
     pub override_ok: bool,
+    /// "Shorter than my minimum, I know": skip `requests.min_hours` only.
+    pub override_short: bool,
     /// Undo window in minutes (0 = no undo).
     pub undo_minutes: i64,
+}
+
+impl Correction<'_> {
+    /// A new lead holds no time yet, so only its length is asked.
+    pub(crate) fn allow(&self, from: ReqStatus) -> Allow {
+        Allow {
+            overlap: self.override_ok || from == ReqStatus::New,
+            short: self.override_short,
+        }
+    }
 }
 
 pub(crate) fn snap(details: &str, start: i64, end: i64, tz: &str) -> Snapshot {

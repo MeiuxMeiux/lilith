@@ -16,6 +16,8 @@ import 'ops/just/guards.just'
 import 'ops/just/funnels.just'
 import 'ops/just/faces.just'
 import 'ops/just/dist.just'
+import 'ops/just/mobile.just'
+import 'ops/just/android.just'
 
 default:
     @just --list

@@ -7,6 +7,7 @@
   let said = $state('');
   let busy = $state(false);
   const CLOSED = 'Undo closed after 15 minutes. Use Change details to move it again.';
+  const RETAKEN = 'The old dates are booked by someone else now, so nothing changed. Use Change details to pick other dates.';
 
   async function undo() {
     if (!undoOpen(u)) return (said = CLOSED);
@@ -15,7 +16,7 @@
       await undoChange(api, u.id);
       onundone?.();
     } catch (e) {
-      said = e?.status === 422 ? CLOSED : e?.status === 403 ? 'Your role cannot undo changes (needs intake.manage).' : (e?.message ?? CLOSED);
+      said = e?.status === 422 ? CLOSED : e?.status === 409 ? RETAKEN : e?.status === 403 ? 'Your role cannot undo changes (needs intake.manage).' : (e?.message ?? CLOSED);
     } finally {
       busy = false;
     }

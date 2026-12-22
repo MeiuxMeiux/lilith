@@ -4,6 +4,7 @@
 //! [`agent`] is A2-08, [`members`] is A2-09, [`hecate`] (ways in, passphrase) is LILITH-W3-02.
 
 pub mod agent;
+pub mod app_handoff; // LILITH-R3-17: system-browser passkey sign-in for the app
 pub mod devices;
 pub mod hecate;
 pub mod magic; // DD-16: member magic-link sign-in + run-scoped staff grants

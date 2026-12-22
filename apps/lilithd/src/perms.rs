@@ -57,6 +57,7 @@ pub fn table() -> Vec<(String, String, Need)> {
         .chain(crate::wire::readiness::ROUTES.lines())
         .chain(crate::admin::audit::ROUTES.lines())
         .chain(crate::auth::origins::ROUTES.lines())
+        .chain(crate::auth::app_handoff::ROUTES.lines())
         .chain(crate::wire::hearth::ROUTES.lines());
     #[cfg(feature = "passphrase")]
     let lines = lines.chain(crate::hecate::PASSPHRASE_ROUTES.lines());

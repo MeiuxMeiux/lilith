@@ -17,6 +17,7 @@
   let done = $state('');
   const NUMS = [
     ['buffer_minutes', 'Buffer before and after (minutes)', 0, 720],
+    ['min_hours', 'Shortest booking (hours, 0 = no minimum)', 0, 24],
     ['lead_hours', 'Lead time (hours)', 0, 8760],
     ['horizon_months', 'Horizon (months ahead)', 1, 36],
     ['per_day', 'Bookings per day', 1, 10],

@@ -28,7 +28,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, target: linux }
+          # Pinned, never -latest: the build host's glibc is the oldest one the files run on
+          # (G7). 22.04 = 2.35 = the floor in scripts/glibc-floor.sh (check.sh ties the two).
+          # GitHub retires this image in April 2027: then ubuntu-24.04 and floor 2.39.
+          - { os: ubuntu-22.04, target: linux }
           - { os: windows-latest, target: windows }
           - { os: macos-latest, target: macos }
     defaults:

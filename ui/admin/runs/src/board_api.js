@@ -25,7 +25,7 @@ const nat = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
 const okId = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(v);
 const arr = (v) => (Array.isArray(v) ? v : []);
 const enc = encodeURIComponent;
-const post = async (api, p, body) => data(await api.post(`${BASE}${p}`, body));
+const post = async (api, url, body) => data(await api.post(url, body)); // full URL at each call: ui_parity reads them
 
 const mark = (m) => (m && typeof m === 'object' ? { ok: m.ok === true, by: str(m.by, 60), at: nat(m.at) } : { ok: false, by: '', at: 0 });
 export const checks = (v) => arr(v?.checks).filter((c) => okId(c?.id)).map((c) => ({ id: c.id, label: str(c.label, 40) || c.id, required: c.required === true, on: c.on !== false }));
@@ -93,19 +93,19 @@ export async function loadNames(api) {
   return out;
 }
 export const named = (r, n) => ({ ...r, kid: n[r.kid] || r.kid, guardian: n[r.guardian] || r.guardian });
-export const setCheck = (api, seat, check, ok) => post(api, `/seats/${enc(seat)}/checks/${enc(check)}`, { ok });
-export const bulkCheck = (api, run, seats, check, ok) => post(api, `/runs/${enc(run)}/board/bulk`, { seats, check, ok });
-export const markSeatPaid = (api, seat, body) => post(api, `/seats/${enc(seat)}/paid`, body);
-export const override = (api, seat, reason) => post(api, `/seats/${enc(seat)}/override`, { reason });
+export const setCheck = (api, seat, check, ok) => post(api, `${BASE}/seats/${enc(seat)}/checks/${enc(check)}`, { ok });
+export const bulkCheck = (api, run, seats, check, ok) => post(api, `${BASE}/runs/${enc(run)}/board/bulk`, { seats, check, ok });
+export const markSeatPaid = (api, seat, body) => post(api, `${BASE}/seats/${enc(seat)}/paid`, body);
+export const override = (api, seat, reason) => post(api, `${BASE}/seats/${enc(seat)}/override`, { reason });
 export const loadChecks = async (api) => checks(data(await api.get(`${BASE}/checks`)));
 export const saveChecks = async (api, list) => checks(data(await api.put(`${BASE}/checks`, { checks: list })));
 /** Normalize a rain-check answer (the plugin's RainOut). */
 export const rainOut = (v) => ({ seats: nat(v?.seats), guardians: nat(v?.guardians), credit: nat(v?.credit_cents), notified: nat(v?.notified),
   next: arr(v?.next).filter((n) => okId(n?.id)).map((n) => ({ id: n.id, title: str(n.title, 80), starts: nat(n.starts), tz: str(n.tz, 40) || 'UTC' })) });
 /** Who a rain check would affect; writes nothing. */
-export const rainPreview = async (api, run) => rainOut(await post(api, `/runs/${enc(run)}/rain-check`, { preview: true }));
+export const rainPreview = async (api, run) => rainOut(await post(api, `${BASE}/runs/${enc(run)}/rain-check`, { preview: true }));
 export async function rainCheck(api, run, stepUp) {
-  const go = async () => rainOut(await post(api, `/runs/${enc(run)}/rain-check`, { preview: false, notify: true }));
+  const go = async () => rainOut(await post(api, `${BASE}/runs/${enc(run)}/rain-check`, { preview: false, notify: true }));
   try { return await go(); } catch (e) { if (e?.status === 403 && e?.body?.error === 'step_up' && (await stepUp())) return go(); throw e; }
 }
 
@@ -141,6 +141,6 @@ export function checkPolicy(f) {
 export const loadPolicy = async (api) => policy(data(await api.get(`${BASE}/policy`)));
 export const savePolicy = async (api, body) => policy(data(await api.put(`${BASE}/policy`, body)));
 export async function publishPolicy(api, version, stepUp) {
-  const go = () => post(api, '/policy/publish', { version });
+  const go = () => post(api, `${BASE}/policy/publish`, { version });
   try { return policy(await go()); } catch (e) { if (e?.status === 403 && e?.body?.error === 'step_up' && (await stepUp())) return policy(await go()); throw e; }
 }

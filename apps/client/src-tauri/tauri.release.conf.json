@@ -8,6 +8,7 @@
     },
     "linux": {
       "deb": {
+        "depends": ["libc6 (>= 2.35)"],
         "files": {
           "/usr/lib/systemd/user/lilithd.service": "../linux/lilithd.service"
         }

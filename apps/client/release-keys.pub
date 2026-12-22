@@ -1,0 +1,2 @@
+# Release public keys: one base64 Ed25519 public key (44 characters) per line. Public halves only.
+# With no key line updates are off and the app says so. How: docs/public/RELEASING.md section 2.

@@ -9,14 +9,14 @@ use sha2::{Digest, Sha256};
 
 use crate::hermes::Hermes;
 
-const NOW: i64 = 1_800_000_000;
+pub(crate) const NOW: i64 = 1_800_000_000;
 const BYTES: &[u8] = b"nocturne installer v1.2.0";
 
-fn test_key() -> SigningKey {
+pub(crate) fn test_key() -> SigningKey {
     SigningKey::from_bytes(&[7; 32])
 }
 
-fn signed(version: &str) -> (Vec<u8>, Vec<u8>) {
+pub(crate) fn signed(version: &str) -> (Vec<u8>, Vec<u8>) {
     let sum: String = Sha256::digest(BYTES)
         .iter()
         .map(|b| format!("{b:02x}"))
@@ -52,16 +52,6 @@ fn hermes(profile: &std::path::Path) -> Hermes {
         profile,
         "install-1",
     )
-}
-
-#[test]
-fn shipped_build_has_no_key_so_updates_are_off() {
-    let dir = tempfile::tempdir().unwrap();
-    let h = Hermes::embedded(dir.path(), "install-1").unwrap();
-    assert!(!h.status("0.0.1").configured);
-    let (raw, sig) = signed("v1.2.0");
-    assert_eq!(h.decide(&raw, &sig, "v0.0.1", NOW), Err(Error::NoKeys));
-    assert!(h.quit_install().is_err());
 }
 
 #[test]

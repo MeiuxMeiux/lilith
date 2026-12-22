@@ -18,3 +18,14 @@ How it was made (repeat for a newer tag; never point it at a live data dir):
 
 Result at beta: 74 migrations in `_migrations`, 152 tables, 247 indexes, 133 triggers.
 Left out on purpose: `setup_links`, `vault_keys`, `audit_log` (the test seeds audit rows).
+
+## v021-schema.sql: the v0.2.1 data dir
+
+Same dump, from a data dir made by the v0.2.1 server with the 15 default plugins on: 77 migrations.
+The published 0.2.1 Linux `lilithd` needs glibc 2.43 and did not load on the build host (Ubuntu 24.04), so
+the server was built from source at a commit whose `apps/`, `crates/`, `plugins/`, `ui/` and `Cargo.lock`
+are identical to tag `v0.2.1` (`git diff v0.2.1 HEAD -- <those>` is empty). Remake it with
+`KEEP_OLD=<new dir> just pkg-upgrade <old deb or lilithd>`, then step 4 on `<new dir>/data`.
+
+`hop.py` holds the probes `just pkg-upgrade` runs on its scratch copies: switch the plugins on, compare
+two databases, mark a copy as migrated by a newer release.

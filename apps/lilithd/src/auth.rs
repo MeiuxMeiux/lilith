@@ -15,6 +15,7 @@ use lilith_auth::webauthn::PublicKeyCredential;
 use serde::Deserialize;
 use serde_json::json;
 
+pub mod app_handoff; // LILITH-R3-17
 pub mod ceremony;
 pub mod gate;
 pub mod origins;
@@ -34,6 +35,7 @@ pub fn routes() -> Router<AppState> {
         .route_layer(from_fn_with_state(gate::rate(), gate::limit))
         .route("/admin/api/auth/sign-out", post(sign_out))
         .merge(origins::routes())
+        .merge(app_handoff::routes())
 }
 
 /// The assertion the browser posts back.

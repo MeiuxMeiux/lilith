@@ -34,7 +34,8 @@ pub const POLICY: &str = include_str!("anansi_policy.toml");
 
 /// The policy set + SEC-A7 sign-in rows; subscribe success shaped like the handler's.
 pub fn policy() -> Result<PolicySet, String> {
-    let text = format!("{POLICY}{}", crate::auth::gate::ANANSI);
+    use crate::auth::{app_handoff, gate};
+    let text = format!("{POLICY}{}{}", gate::ANANSI, app_handoff::ANANSI);
     let mut set = PolicySet::from_toml(&text).map_err(|e| e.to_string())?;
     #[cfg(feature = "mail")]
     if let Some(p) = set.routes.get_mut(SUBSCRIBE) {

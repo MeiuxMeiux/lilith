@@ -3,6 +3,8 @@
 #[path = "../../../vendor/meiux-shell/src/brand.rs"]
 #[allow(dead_code)]
 mod brand;
+#[path = "src/release_keys.rs"]
+mod release_keys;
 #[path = "../../../vendor/meiux-shell/src/build.rs"]
 #[allow(dead_code)]
 mod shell_build;
@@ -26,9 +28,21 @@ fn brand_pack(conf_dir: &std::path::Path) {
     std::fs::write(out, pack.rust_consts()).expect("write brand.rs");
 }
 
+// LILITH-R3-07: apps/client/release-keys.pub becomes RELEASE_KEYS. Public halves only.
+fn release_keys(conf_dir: &std::path::Path) {
+    let file = conf_dir.join("../release-keys.pub");
+    println!("cargo:rerun-if-changed={}", file.display());
+    let keys = release_keys::read(&file).unwrap_or_else(|e| panic!("release keys: {e}"));
+    let out = PathBuf::from(std::env::var("OUT_DIR").expect("OUT_DIR")).join("release_keys.rs");
+    let doc = "/// Base64 Ed25519 public keys allowed to sign releases. Empty = updates off.";
+    let code = format!("{doc}\npub const RELEASE_KEYS: &[&str] = &{keys:?};\n");
+    std::fs::write(out, code).expect("write release_keys.rs");
+}
+
 fn main() {
     let conf_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
     brand_pack(&conf_dir);
+    release_keys(&conf_dir);
     println!("cargo:rerun-if-env-changed=LILITH_BUILD_KIND");
     // The app's own commands: lib.rs `app_commands!` registers the same names
     // (support_bundle and save_diagnostics only while SERVICES.support is Some); a crate test fails

@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 use super::change::Then;
 use super::change_tx::take;
+use super::guard::Allow;
 use super::model::ReqStatus;
 use super::tx;
 use crate::engine::change::{undo_open, Line};
@@ -73,8 +74,8 @@ impl Intake {
             if later > 0 || !undo_open(now, c.undo_until_ms) {
                 return Ok(Err(IntakeError::Invalid("undo window closed".into())));
             }
-            let Some((st, until, ov)) = t.opt::<(String, i64, bool)>(
-                "SELECT status, hold_until_ms, override_ok FROM intake_requests WHERE id = ?1",
+            let Some((st, until)) = t.opt::<(String, i64)>(
+                "SELECT status, hold_until_ms FROM intake_requests WHERE id = ?1",
                 [id],
             )?
             else {
@@ -87,8 +88,16 @@ impl Intake {
             let prior = ReqStatus::parse(&c.prior).unwrap_or(ReqStatus::New);
             let cur = ReqStatus::parse(&st).unwrap_or(ReqStatus::New);
             let takes = matches!(prior, ReqStatus::Held | ReqStatus::Accepted);
-            if takes && !ov && tx::clash(t, now, (start, end), r.buffer_ms, id)? {
-                return Ok(Err(IntakeError::Taken));
+            if takes {
+                // Back to a length the owner had already taken: only the overlap is asked, and
+                // always: an override of the change was a yes for the new dates, not these.
+                let ok = Allow {
+                    overlap: false,
+                    short: true,
+                };
+                if let Some(e) = self.guard(t, &r, now, (start, end), id, ok)? {
+                    return Ok(Err(e));
+                }
             }
             take(t, id, "cancelled", until, false, now)?;
             tx::log(
@@ -102,7 +111,7 @@ impl Intake {
                 false,
                 now,
             )?;
-            take(t, &c.from_id, &c.prior, old_until, takes && ov, now)?;
+            take(t, &c.from_id, &c.prior, old_until, false, now)?;
             let back = ReqStatus::Cancelled;
             tx::log(
                 t,
@@ -112,7 +121,7 @@ impl Intake {
                 prior,
                 actor,
                 "",
-                takes && ov,
+                false,
                 now,
             )?;
             let back_lines: Vec<Line> = c

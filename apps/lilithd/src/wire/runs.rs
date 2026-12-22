@@ -94,12 +94,15 @@ pub fn service(store: &Store) -> Result<Runs, String> {
     let handle = PluginStore::new(store.clone(), "runs_").map_err(|e| e.to_string())?;
     let sink: AuditSink =
         Arc::new(|c, e| crate::audit::append_on(c, &e.actor, &e.action, &e.target, &e.data));
-    Ok(Runs::new(
+    let runs = Runs::new(
         handle.with_audit(sink),
         gates(store),
         crew(store),
         Arc::new(crate::wire::now_ms),
-    ))
+    );
+    #[cfg(feature = "intake")]
+    let runs = runs.with_busy(super::one_bus::charter_on(store));
+    Ok(runs)
 }
 
 /// The runs plugin, its routes wired (bare plugin on a wiring failure, so migrations still

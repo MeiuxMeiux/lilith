@@ -1,10 +1,7 @@
-//! Intake plugin wiring (W5-07c): the routes over the host store and the [`Host`] they
-//! ask: session cookie + `x-csrf-token`, `intake.manage` read live from RBAC, the
-//! plugin's saved settings on every request (booking rules change at runtime), a kernel
-//! token bucket for every public route, Anansi judging the two public forms ([`bot`]),
-//! and the live pricing book (lilith-plugin-pricing's newest valid revision) as the
-//! quote source. Admin moves land on the kernel audit chain in the same transaction
-//! (the plugin's audit data is JSON already). Mounted at `/p/intake/*`.
+//! Intake plugin wiring (W5-07c): the routes over the host store and the [`Host`] they ask:
+//! session cookie + `x-csrf-token`, live RBAC, the plugin's saved settings on every request,
+//! a kernel token bucket for public routes, Anansi on the two public forms ([`bot`]), the
+//! live pricing book as the quote source. Admin moves are audited in the same transaction.
 
 use std::sync::Arc;
 
@@ -112,6 +109,10 @@ impl Host for IntakeHost {
     fn deliver(&self, c: &lilith_plugin_intake::Contact) -> Result<(), String> {
         let r = contact::deliver(&self.wiring, c, super::now_ms());
         r.inspect_err(|e| tracing::warn!(error = %e, inquiry = %c.inquiry, "contact not threaded"))
+    }
+    #[cfg(feature = "runs")] // one bus: a scheduled run blocks a charter
+    fn shared(&self, c: &lilith_store::Conn<'_>, s: i64, e: i64) -> lilith_store::Result<bool> {
+        super::one_bus::run_on(c, s, e)
     }
     #[cfg(feature = "calendar")] // A1-07: the imported calendar's busy spans close days
     fn busy(&self, s: i64, e: i64) -> bool {

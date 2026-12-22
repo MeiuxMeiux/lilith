@@ -47,7 +47,7 @@ impl Intake {
                 "SELECT id FROM intake_bookings WHERE start_ms < ?2 AND ?1 < end_ms LIMIT 1",
                 (s.start_ms, s.end_ms),
             )?;
-            if clash.is_some() {
+            if clash.is_some() || self.shared_busy(t, s.start_ms, s.end_ms)? {
                 return Ok(Err(IntakeError::Taken));
             }
             t.execute(

@@ -3,7 +3,7 @@
 //! their audit row in the change's own transaction.
 //! - `GET /admin/requests/{id}/changes` every change that touched `id`, oldest first
 //! - `POST /admin/requests/{id}/correct` `{note?, start_ms?, end_ms?, details?,
-//!   override?, undo_minutes?}` -> `{id}` (the new request; the old one is superseded)
+//!   override?, override_short?, undo_minutes?}` -> `{id}` (the new request; the old one is superseded)
 //! - `POST /admin/requests/{id}/undo-change` `{}` -> `{id}` (the restored request)
 //! - `GET /admin/requests/{id}/thread` the guest's texts (MSG-03), oldest first
 
@@ -52,6 +52,8 @@ struct Fix {
     details: Option<Map<String, Value>>,
     #[serde(default, rename = "override")]
     override_ok: bool,
+    #[serde(default)]
+    override_short: bool,
     undo_minutes: Option<i64>,
 }
 
@@ -79,6 +81,7 @@ async fn correct(State(s): State<St>, Path(id): Path<String>, req: Request) -> R
         end_ms: b.end_ms,
         details: b.details,
         override_ok: b.override_ok,
+        override_short: b.override_short,
         undo_minutes: b.undo_minutes.unwrap_or(UNDO_MINUTES),
     };
     let after = audit(&s, &who.id, "intake.request.correct", &id);

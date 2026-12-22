@@ -27,6 +27,8 @@ pub enum Error {
     /// Booking switch off, run closed, cancelled or already started.
     Closed,
     Full,
+    /// The run would overlap another booking of the same resource; the run's local day.
+    Overlap(String),
     /// The dependent already holds a live seat on this run.
     Duplicate,
     NotGuardian,
@@ -49,6 +51,7 @@ impl Error {
             Self::Unknown => "not_found",
             Self::Closed => "booking_closed",
             Self::Full => "full",
+            Self::Overlap(_) => "overlap",
             Self::Duplicate => "already_booked",
             Self::NotGuardian => "not_guardian",
             Self::Gate(_) => "requirements",
@@ -65,6 +68,7 @@ impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Invalid(m) => write!(f, "invalid: {m}"),
+            Self::Overlap(day) => write!(f, "overlaps another booking on {day}"),
             Self::Gate(n) => write!(f, "requirements not met: {}", n.join(", ")),
             Self::Store(e) => write!(f, "store: {e}"),
             e => f.write_str(e.word()),

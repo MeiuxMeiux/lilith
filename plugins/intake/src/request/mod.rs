@@ -13,6 +13,7 @@ mod change;
 mod change_tx;
 mod change_undo;
 pub(crate) mod form; // DS-14 no-JS posts
+mod guard;
 mod model;
 mod read;
 mod remind;
@@ -30,6 +31,7 @@ mod web_preset;
 pub use act::{After, ReqMove};
 pub use change::Correction;
 pub use change_undo::Change;
+pub use guard::Shared;
 pub use model::{req_next, NewRequest, ReqAction, ReqEvent, ReqStatus, Request};
 pub use model::{REQ_STATUSES, REQ_TRANSITIONS};
 pub use read::MAX_LIST;

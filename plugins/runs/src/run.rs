@@ -76,8 +76,14 @@ impl Runs {
             return Err(Error::Invalid("negative value".into()));
         }
         self.db.write(|t| {
-            if let Err(e) = get(t, id) {
-                return Ok(Err(e));
+            let was = match get(t, id) {
+                Ok(r) => r,
+                Err(e) => return Ok(Err(e)),
+            };
+            if e.open == Some(true) && !was.open {
+                if let Err(e) = self.clear(&was.day, was.starts_ms, was.ends_ms) {
+                    return Ok(Err(e));
+                }
             }
             if let Some(s) = e.seats {
                 t.execute("UPDATE runs_items SET seats = ?2 WHERE id = ?1", (id, s))?;

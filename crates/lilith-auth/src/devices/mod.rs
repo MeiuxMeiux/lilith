@@ -46,6 +46,7 @@ use crate::webauthn::{Clock, Passkeys};
 
 pub use error::{Error, Result};
 pub use link::AddLink;
+pub(crate) use ops::live_owner;
 pub use ops::DeviceInfo;
 pub use schema::{migrations, PLUGIN};
 

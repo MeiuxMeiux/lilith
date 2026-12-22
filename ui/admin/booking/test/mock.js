@@ -52,7 +52,7 @@ export const CHANGES = [{ seq: 1, kind: 'reschedule', from_id: 'r0', to_id: 'r1'
 export const THREAD = [{ seq: 1, request_id: 'r1', dir: 'in', channel: 'sms', body: 'Is the 8th ok?', at_ms: NOW - DAY }];
 const NEXT = { hold: 'held', accept: 'accepted', decline: 'declined', cancel: 'cancelled' };
 
-export function server({ clash = false, denied = false, readOnly = false, noMail = false, feed = 200, zone = 'America/New_York', detail = 200, extra = [], fail = [], undoGone = false, imp = 200 } = {}) {
+export function server({ clash = false, short = false, denied = false, readOnly = false, noMail = false, feed = 200, zone = 'America/New_York', detail = 200, extra = [], fail = [], undoGone = false, undoTaken = false, imp = 200 } = {}) {
   const s = { fixes: 0, undo: {}, log: { r1: structuredClone(LOG) }, zone, readOnly, trail: [], mints: 0, calls: [], imp: false, requests: [ASK, HELD, BOOKED, ...extra], values: structuredClone(SAVED), sent: [] };
   s.fetch = async (url, init = {}) => {
     const u = String(url);
@@ -80,6 +80,7 @@ export function server({ clash = false, denied = false, readOnly = false, noMail
       const r = s.requests.find((x) => x.id === c[1]);
       const set = (id, status) => (s.requests = s.requests.map((x) => (x.id === id ? { ...x, status } : x)));
       if (c[2] === 'undo-change') {
+        if (undoTaken) return json({ error: 'intake.taken' }, 409);
         if (undoGone || !s.undo[r.id]) return json({ error: 'intake.invalid' }, 422);
         const { old, status } = s.undo[r.id];
         return set(r.id, 'cancelled'), set(old, status), json({ id: old });
@@ -96,6 +97,7 @@ export function server({ clash = false, denied = false, readOnly = false, noMail
       if (readOnly) return json({ error: 'forbidden' }, 403);
       if (fail.includes(m[1])) return json({ error: 'intake.illegal' }, 409);
       if (clash && m[2] === 'accept' && !body.override) return json({ error: 'intake.taken' }, 409);
+      if (short && m[2] === 'accept' && !body.override_short) return json({ error: 'intake.too_short' }, 422);
       const r = s.requests.find((x) => x.id === m[1]);
       const status = NEXT[m[2]] ?? r.status;
       s.requests = s.requests.map((x) => (x.id === r.id ? { ...x, status } : x));

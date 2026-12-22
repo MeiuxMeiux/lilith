@@ -16,6 +16,7 @@ export const ERR = {
   'intake.taken': ['date', WHY.busy], 'intake.day_full': ['date', WHY.busy],
   'intake.blocked': ['date', WHY.blocked], 'intake.too_soon': ['date', WHY.too_soon],
   'intake.too_far': ['date', WHY.too_far], 'intake.outside_hours': ['start', 'Outside the hours taken that day.'],
+  'intake.too_short': ['end', 'That is shorter than our shortest booking. Pick a later end time.'],
   'intake.too_many_open': ['email', 'This email already has open requests; wait for an answer.'],
   'intake.email_limited': ['email', 'Too many requests from this email; try again later.'],
   'intake.invalid': ['', 'Something is not right: check the email, date and times.'],

@@ -1,4 +1,4 @@
-//! Rig for upgrade_path: the beta data dir from the dump, HEAD's migrations, and probes.
+//! Rig for upgrade_path: old data dirs from the dumps, HEAD's migrations, and probes.
 
 use lilith_kernel::audit::{self, Event, Verdict};
 use lilith_store::migrate::Migration;
@@ -7,7 +7,8 @@ use rusqlite::Connection;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-const DUMP: &str = include_str!("../../../../fixtures/upgrade/beta-schema.sql");
+const BETA: &str = include_str!("../../../../fixtures/upgrade/beta-schema.sql");
+const V021: &str = include_str!("../../../../fixtures/upgrade/v021-schema.sql");
 
 fn repo() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -55,15 +56,34 @@ pub fn head() -> Vec<Migration> {
     m
 }
 
-/// The beta data dir: `<tmp>/data/db/lilith.sqlite` from the dump, plus three audit rows.
+/// HEAD plus one additive migration it does not have yet: the next release, so a hop from
+/// the newest fixture always has something to apply.
+pub fn next() -> Vec<Migration> {
+    let mut m = head();
+    let last = m.iter().filter(|m| m.plugin() == "content");
+    let v = last.map(Migration::version).max().expect("content") + 1;
+    let sql = "CREATE TABLE content_next_release (id INTEGER PRIMARY KEY)";
+    m.push(Migration::new("content", v, sql).expect("additive"));
+    m
+}
+
 pub fn beta() -> (tempfile::TempDir, PathBuf) {
+    data_dir(BETA)
+}
+
+pub fn v021() -> (tempfile::TempDir, PathBuf) {
+    data_dir(V021)
+}
+
+/// An old data dir: `<tmp>/data/db/lilith.sqlite` from the dump, plus three audit rows.
+fn data_dir(dump: &str) -> (tempfile::TempDir, PathBuf) {
     let tmp = tempfile::tempdir().expect("tempdir");
     let db = tmp.path().join("data/db/lilith.sqlite");
     std::fs::create_dir_all(db.parent().expect("dir")).expect("mkdir");
     Connection::open(&db)
         .expect("open")
-        .execute_batch(DUMP)
-        .expect("beta dump loads");
+        .execute_batch(dump)
+        .expect("dump loads");
     let store = Store::open(&db).expect("store");
     for i in 0..3 {
         let actor = format!("nocturne-admin-{i}");

@@ -33,6 +33,8 @@ mod e2e;
 mod gate;
 #[path = "member_confirm.rs"]
 mod member_confirm;
+#[path = "overlap.rs"]
+mod overlap;
 #[path = "price.rs"]
 mod price;
 #[path = "report.rs"]

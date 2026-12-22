@@ -63,24 +63,24 @@ impl Intake {
             if lines.is_empty() {
                 return Ok(Err(IntakeError::Invalid("nothing changed".into())));
             }
-            let day = match (c.override_ok, r.check(now, s2, e2)) {
-                (_, Ok(d)) => d,
-                (true, Err(_)) => match r.day_of(s2) {
-                    Ok(d) => d.to_string(),
-                    Err(e) => return Ok(Err(e)),
-                },
-                (false, Err(e)) => return Ok(Err(e)),
+            let day = match r.check_dates(now, s2, e2) {
+                Err(_) if c.override_ok => r.day_of(s2).map(|d| d.to_string()),
+                d => d,
+            };
+            let Ok(day) = day else {
+                return Ok(day);
             };
             let from = ReqStatus::parse(&st).unwrap_or(ReqStatus::New);
-            // Every check before the first write: an early return must leave no trace.
-            if from != ReqStatus::New && !c.override_ok {
-                if tx::on_day(t, now, &day, id)? >= r.per_day {
-                    let max = u32::try_from(r.per_day).unwrap_or(1);
-                    return Ok(Err(IntakeError::DayFull { date: day, max }));
-                }
-                if tx::clash(t, now, (s2, e2), r.buffer_ms, id)? {
-                    return Ok(Err(IntakeError::Taken));
-                }
+            // Every check before the first write: an early return leaves no trace.
+            if from != ReqStatus::New
+                && !c.override_ok
+                && tx::on_day(t, now, &day, id)? >= r.per_day
+            {
+                let max = u32::try_from(r.per_day).unwrap_or(1);
+                return Ok(Err(IntakeError::DayFull { date: day, max }));
+            }
+            if let Some(e) = self.guard(t, &r, now, (s2, e2), id, c.allow(from))? {
+                return Ok(Err(e));
             }
             let k = kind(&lines);
             take(t, id, "cancelled", until, false, now)?;

@@ -3,7 +3,7 @@
 //! - `GET /admin/requests?status=` inbox (soonest first, spam only when asked)
 //! - `GET /admin/requests/{id}` the request and its log
 //! - `POST /admin/requests/{id}/{hold|accept|decline|cancel|note}`
-//!   `{note?, override?, hold_days?}` -> `{status}`
+//!   `{note?, override?, override_short?, hold_days?}` -> `{status}`
 //! - corrections (BK-12): [`web_change`]
 
 use axum::extract::{Path, Request, State};
@@ -72,6 +72,8 @@ struct Body {
     note: String,
     #[serde(default, rename = "override")]
     override_ok: bool,
+    #[serde(default)]
+    override_short: bool,
     hold_days: Option<i64>,
 }
 
@@ -91,13 +93,16 @@ async fn act(
         actor: &who.id,
         note: &b.note,
         override_ok: b.override_ok,
+        override_short: b.override_short,
         hold_days: b.hold_days,
         ..ReqMove::default()
     };
     let name = format!("intake.request.{}", action.as_str());
     // The audit row commits with the move or not at all.
     let audit = |c: &lilith_store::Conn<'_>, to: ReqStatus| {
-        let data = json!({ "to": to.as_str(), "override": b.override_ok }).to_string();
+        let data = json!({ "to": to.as_str(), "override": b.override_ok,
+            "override_short": b.override_short })
+        .to_string();
         (s.audit)(c, &who.id, &name, &id, &data)
     };
     match s.intake.act_request_with(&id, action, &m, &audit) {

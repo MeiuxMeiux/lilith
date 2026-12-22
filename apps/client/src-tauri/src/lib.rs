@@ -18,6 +18,10 @@ pub mod hermes;
 mod hermes_tests;
 mod redact;
 #[cfg(test)]
+mod release_keys;
+#[cfg(test)]
+mod release_keys_tests;
+#[cfg(test)]
 mod renderer_tests;
 #[cfg(test)]
 mod tests;

@@ -10,6 +10,7 @@ export const URLS = {
   setupFinish: '/admin/api/setup/finish',
   signInBegin: '/admin/api/auth/sign-in/begin',
   signInFinish: '/admin/api/auth/sign-in/finish',
+  appApprove: '/admin/api/auth/app/approve',
   recovery: '/admin/api/account/recovery',
   linkBegin: '/admin/api/auth/link/begin',
   linkFinish: '/admin/api/auth/link/finish',
@@ -17,8 +18,8 @@ export const URLS = {
   recoverFinish: '/admin/api/auth/recovery/finish',
 };
 
-const PUBLIC = { setup: 'setup', link: 'link', 'add-device': 'link', recover: 'recover', invite: 'invite', hearth: 'hearth' };
-/** Shell mode for a path: 'setup' | 'link' | 'recover' | 'invite' | 'hearth' (public pages) else 'app'. */
+const PUBLIC = { setup: 'setup', link: 'link', 'add-device': 'link', recover: 'recover', invite: 'invite', hearth: 'hearth', 'app-sign-in': 'handoff' };
+/** Shell mode for a path: 'setup' | 'link' | 'recover' | 'invite' | 'hearth' | 'handoff' (public pages) else 'app'. */
 export const modeFor = (path) => PUBLIC[/\/admin\/([a-z-]+)\/?$/.exec(String(path))?.[1]] ?? 'app';
 /** The admin home for a public page path (where the app lives after sign-in). */
 export const home = (path) => String(path).replace(/\/(setup|link|add-device|recover|invite|hearth)\/?$/, '/');
@@ -68,6 +69,7 @@ export const ERRORS = {
   setup_link_dead: 'This setup link has expired or was already used. Restart the server to print a new one.',
   owner_exists: 'An owner already exists. Sign in instead.',
   setup_refused: 'The name or passkey was refused. Check the name and try again.',
+  app_link_dead: 'This app sign-in has expired or was already used. Go back to the app and start again.',
   no_token: 'This page needs the setup link printed by the server at boot. Copy the whole link, including the part after #.',
   passkey_refused: 'That passkey was not recognised here. Try another passkey or device.',
   no_link: 'This page needs the whole add-device link, including the part after #. Make a new one on a signed-in device.',
@@ -85,11 +87,12 @@ export const ERRORS = {
 // Public add-a-passkey refusals by status (apps/lilithd account_recovery.rs, devices/http.rs).
 const BY_PHASE = {
   setup: { 410: 'setup_link_dead', 409: 'owner_exists', 400: 'setup_refused' },
+  app: { 410: 'app_link_dead', 401: 'passkey_refused', 400: 'passkey_refused', 429: 'too_many' },
   link: { 404: 'link_unknown', 410: 'link_dead', 409: 'link_busy', 400: 'passkey_refused', 403: 'passkey_refused', 429: 'too_many' },
   recover: { 401: 'bad_code', 409: 'code_busy', 400: 'passkey_refused', 429: 'too_many' },
 };
 
-/** Any ceremony failure -> one plain sentence. `phase`: setup, sign_in, link or recover. */
+/** Any ceremony failure -> one plain sentence. `phase`: setup, sign_in, app, link or recover. */
 export function plainError(e, phase = 'sign_in') {
   if (ERRORS[e?.name] && e.name !== 'ApiError') return ERRORS[e.name];
   if (e instanceof ApiError) {
@@ -121,13 +124,15 @@ export function runAdd(post, kind, body, label, creds = globalThis.navigator?.cr
   return ceremony(post, post(URLS.recoverBegin, body), URLS.recoverFinish, label, creds);
 }
 
-/** Sign in with a discoverable passkey (no username, empty allowCredentials). */
-export async function runSignIn(post, creds = globalThis.navigator?.credentials) {
+/** Sign in with a discoverable passkey (no username, empty allowCredentials). With `request`
+ *  (LILITH-R3-17) the same assertion approves that app's sign-in instead: {redirect}. */
+export async function runSignIn(post, creds = globalThis.navigator?.credentials, request = '') {
   const begin = await post(URLS.signInBegin, {});
   const publicKey = { ...decodeOptions(begin.options), allowCredentials: [] };
   const cred = await creds.get({ publicKey, mediation: 'optional' });
   if (!cred) throw Object.assign(new Error('cancelled'), { name: 'NotAllowedError' });
-  return post(URLS.signInFinish, { challenge: begin.challenge, credential: encodeAssertion(cred) });
+  const proof = { challenge: begin.challenge, credential: encodeAssertion(cred) };
+  return request ? post(URLS.appApprove, { request, ...proof }) : post(URLS.signInFinish, proof);
 }
 
 /** Recovery codes from the finish body, else freshly made. Throws on any failure or an

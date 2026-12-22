@@ -3,6 +3,9 @@
 
 use axum::http::HeaderMap;
 
+use crate::model::{Error, Result};
+use crate::Runs;
+
 /// Host services, read live per request.
 pub trait Host: Send + Sync {
     /// The signed-in member id.
@@ -33,6 +36,11 @@ pub trait Crew: Send + Sync {
     fn cap(&self, run: &str) -> Option<i64>;
 }
 
+/// Another booker of the same resource (charters on the one bus): is it taken in
+/// `[start, end)` ms? Asked inside the run's write transaction, so whoever writes second
+/// sees the first; doubt must answer yes.
+pub type Busy = std::sync::Arc<dyn Fn(i64, i64) -> bool + Send + Sync>;
+
 /// No crew plugin yet: no limit beyond the run's seats.
 #[derive(Debug, Default, Clone, Copy)]
 pub struct NoCrew;
@@ -40,5 +48,20 @@ pub struct NoCrew;
 impl Crew for NoCrew {
     fn cap(&self, _run: &str) -> Option<i64> {
         None
+    }
+}
+
+impl Runs {
+    /// Runs may not be generated, moved or opened over `busy` time.
+    pub fn with_busy(mut self, busy: Busy) -> Self {
+        self.busy = Some(busy);
+        self
+    }
+    /// The one overlap rule every run write asks.
+    pub(crate) fn clear(&self, day: &str, starts: i64, ends: i64) -> Result<()> {
+        match self.busy.as_ref().is_some_and(|b| b(starts, ends)) {
+            true => Err(Error::Overlap(day.into())),
+            false => Ok(()),
+        }
     }
 }

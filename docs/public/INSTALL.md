@@ -63,3 +63,15 @@ One instance is one `lilithd` process, one `lilith.toml` and one data directory.
 To run it as a service, `lilith deploy preflight|ship|back|prove --root <deploy root>`
 keeps every release in `releases/<id>/`, switches a `current` symlink atomically, and
 switches back by itself when the health check fails.
+
+## Installers: what was run
+
+The release files are unsigned: Windows SmartScreen and macOS Gatekeeper warn. Check each file against
+its `.sha256` first. Windows installs per user, without admin rights.
+
+| 0.2.1 file | Run on | Result |
+|---|---|---|
+| Windows setup.exe | Windows 11, 2026-12-22, by script (`just win-smoke`) | Installs, starts the server, restarts it after a crash, stops it when the app is closed, uninstalls. Two faults: it does not start by itself at sign-in, and if the app is killed (Task Manager) the server keeps running: end `lilithd.exe` too |
+| Linux deb | Ubuntu 24.04, 2026-12-22 | **Does not start:** the server needs glibc 2.43 or newer (check yours: `ldd --version`). On an older system build from source |
+| Linux AppImage | Ubuntu 24.04, 2026-12-22 (unpacked, server only) | Same fault as the deb |
+| macOS dmg | not run | |

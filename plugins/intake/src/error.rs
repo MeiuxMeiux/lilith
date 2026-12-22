@@ -23,6 +23,8 @@ pub enum IntakeError {
     OutsideHours,
     #[error("slot starts before the lead time (earliest {earliest_ms})")]
     TooSoon { earliest_ms: i64 },
+    #[error("shorter than the shortest booking ({min_ms} ms)")]
+    TooShort { min_ms: i64 },
     #[error("{date} already has {max} bookings")]
     DayFull { date: String, max: u32 },
     #[error("slot overlaps a booking")]

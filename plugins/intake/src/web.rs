@@ -51,6 +51,7 @@ pub(crate) fn failed(e: &IntakeError) -> Response {
         E::Blocked { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "intake.blocked"),
         E::OutsideHours => (StatusCode::UNPROCESSABLE_ENTITY, "intake.outside_hours"),
         E::TooSoon { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "intake.too_soon"),
+        E::TooShort { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "intake.too_short"),
         E::TooFar { .. } => (StatusCode::UNPROCESSABLE_ENTITY, "intake.too_far"),
         E::TooManyOpen { .. } => (StatusCode::CONFLICT, "intake.too_many_open"),
         E::EmailLimited => (StatusCode::TOO_MANY_REQUESTS, "intake.email_limited"),
@@ -75,9 +76,10 @@ impl IntakeWeb {
     }
 
     pub fn with_clock(store: Store, host: Arc<dyn Host>, audit: AuditFn, clock: Clock) -> Self {
-        let (h, b) = (host.clone(), host.clone());
+        let (h, b, sh) = (host.clone(), host.clone(), host.clone());
         let intake = Intake::with_clock(store, Arc::new(move || h.settings()), clock)
-            .with_busy(Arc::new(move |s, e| b.busy(s, e)));
+            .with_busy(Arc::new(move |s, e| b.busy(s, e)))
+            .with_shared(Arc::new(move |c, s, e| sh.shared(c, s, e)));
         Self {
             st: St {
                 intake,

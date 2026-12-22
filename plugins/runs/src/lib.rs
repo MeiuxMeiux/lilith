@@ -70,7 +70,7 @@ use lilith_sdk::{MigrationSrc, Plugin};
 use lilith_store::PluginStore;
 
 pub use model::{Clock, Error, Result, Seat};
-pub use ports::{Crew, Host, NoCrew, Requirement};
+pub use ports::{Busy, Crew, Host, NoCrew, Requirement};
 pub use run::Run;
 pub use web::{BOOK, MANAGE};
 
@@ -84,6 +84,7 @@ pub struct Runs {
     gates: Arc<Vec<Arc<dyn Requirement>>>,
     crew: Arc<dyn Crew>,
     clock: Clock,
+    busy: Option<Busy>,
 }
 
 impl Runs {
@@ -98,6 +99,7 @@ impl Runs {
             gates: Arc::new(gates),
             crew,
             clock,
+            busy: None,
         }
     }
     fn now(&self) -> i64 {

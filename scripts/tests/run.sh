@@ -49,6 +49,15 @@ d=$(tree at-cap); seq 150 | sed 's|^|// line |' > "$d/crates/demo/src/cap.rs"
 expect 0 at-cap "$d"
 d=$(tree no-cards); sed -i '/^### /d' "$d/docs/CARDS.md"
 expect 1 no-cards "$d"
+# G7: the release's linux runner is pinned to the glibc floor
+runner() { # runner <name> <os>: clean tree plus a release workflow
+  local d; d=$(tree "$1"); mkdir -p "$d/.github/workflows"
+  printf 'on:\n  workflow_dispatch:\njobs:\n          - { os: %s, target: linux }\n' "$2" > "$d/.github/workflows/release.yml"
+  echo "$d"
+}
+expect 0 runner-pinned "$(runner runner-pinned ubuntu-22.04)"
+expect 1 runner-latest "$(runner runner-latest ubuntu-latest)"
+expect 1 runner-above-floor "$(runner runner-above-floor ubuntu-24.04)"
 
 # font kit cap (FONT-CAP): a tiny valid kit passes, each break fails
 kit() { # kit <name>: clean tree plus a one-face kit (wOF2 magic, OFL licence, css url)

@@ -38,3 +38,11 @@ unit-smoke *unit:
 # HEARTH-11 the built packages boot to the wizard: unpack target/dist's .deb and .AppImage (no root, no install) and run unit-smoke against the packaged lilithd, ui/ and (deb) user unit; SKIP (3) without `just dist linux`
 pkg-smoke which="all":
     e2e/client/pkg-smoke.sh {{which}}
+
+# LILITH-R3-02 Windows installer smoke by WSL interop (no admin): .sha256, silent per-user install in a scratch folder, tray app + lilithd up, Run key, kill -> restart, quit, uninstall, nothing left; REFUSES (2) when a Lilith is already there; SKIP (3) off WSL
+win-smoke exe *args:
+    e2e/client/smoke-win.sh {{exe}} {{args}}
+
+# LILITH-R3-07 check a signed release folder with public keys only: manifest.json.sig by a key in apps/client/release-keys.pub (or the given file), every installer present with its size and sha256; exit 1 on anything else
+release-verify dir *keys:
+    scripts/release-verify.sh {{dir}} {{keys}}

@@ -26,14 +26,15 @@ pub(super) fn clean_label(label: &str) -> Result<&str> {
     Ok(l)
 }
 
-/// The owner of live passkey `id`.
+/// The owner of passkey `id` while it is live.
+pub(crate) fn live_owner(c: &Conn<'_>, id: Ulid) -> lilith_store::Result<Option<Ulid>> {
+    let q = "SELECT user_id FROM passkeys WHERE id = ?1 AND revoked_at IS NULL";
+    Ok(c.opt::<(Ulid,)>(q, [id])?.map(|r| r.0))
+}
+
+/// [`live_owner`], refusing an unknown or removed passkey.
 pub(super) fn owner_of(c: &Conn<'_>, id: Ulid) -> Result<Ulid> {
-    c.opt::<(Ulid,)>(
-        "SELECT user_id FROM passkeys WHERE id = ?1 AND revoked_at IS NULL",
-        [id],
-    )?
-    .map(|r| r.0)
-    .ok_or(Error::UnknownDevice(id))
+    live_owner(c, id)?.ok_or(Error::UnknownDevice(id))
 }
 
 impl Devices {

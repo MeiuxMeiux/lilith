@@ -65,6 +65,16 @@ describe('li-booking Change details', () => {
     expect(ids(el)).toContain('c1');
   });
 
+  it('Undo is refused in plain words when the old dates were booked meanwhile', async () => {
+    const { el } = await mount({ undoTaken: true });
+    await fix(el, 'r1');
+    await pickDate(el, '2031-01-10');
+    await act(el, 'save-fix');
+    await act(el, 'undo', '[data-undo]');
+    expect(text(el, '[data-undo]')).toMatch(/old dates are booked by someone else now, so nothing changed/);
+    expect(ids(el)).toContain('c1');
+  });
+
   it('Undo after 15 minutes says it closed; a server refusal says the same', async () => {
     const { el } = await mount();
     await fix(el, 'r1');

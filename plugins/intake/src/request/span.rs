@@ -39,8 +39,15 @@ impl ReqRules {
         Ok(z.timestamp().as_millisecond())
     }
 
-    /// Check a span at `now`: length, lead time, horizon, weekday, blackout -> its day.
+    /// Check a span at `now`: the dates, then the shortest booking -> its day.
     pub fn check(&self, now: i64, start_ms: i64, end_ms: i64) -> Result<String> {
+        let day = self.check_dates(now, start_ms, end_ms)?;
+        self.long_enough(start_ms, end_ms)?;
+        Ok(day)
+    }
+
+    /// Max length, lead time, horizon, weekday, blackout -> its day.
+    pub fn check_dates(&self, now: i64, start_ms: i64, end_ms: i64) -> Result<String> {
         if end_ms <= start_ms || end_ms - start_ms > self.max_ms {
             return Err(IntakeError::Invalid(
                 "span: end after start, max length".into(),

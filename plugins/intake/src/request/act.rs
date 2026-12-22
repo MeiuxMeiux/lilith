@@ -1,10 +1,12 @@
 //! The owner's moves on a request, each one `BEGIN IMMEDIATE`: due holds expire first
 //! (so a lapsed hold frees its date), then the legal move, then for hold and accept the
-//! day cap and the overlap check (buffer included) unless the owner overrides. The
+//! day cap and the overlap check (buffer included) unless the owner overrides; the shortest
+//! booking has an override of its own. The
 //! `intake_requests_no_overlap` trigger refuses a raw overlap again in the database.
 
 use lilith_store::Conn;
 
+use super::guard::Allow;
 use super::model::{req_next, ReqAction, ReqStatus};
 use super::tx;
 use crate::error::{IntakeError, Result};
@@ -19,10 +21,21 @@ pub struct ReqMove<'a> {
     pub note: &'a str,
     /// "Two gigs this day, I know": skip the day cap and the overlap guard.
     pub override_ok: bool,
+    /// "Shorter than my minimum, I know": skip `requests.min_hours` only.
+    pub override_short: bool,
     /// Hold length in days (`None` = the saved default).
     pub hold_days: Option<i64>,
     /// Hold length in minutes (BK-08, short holds such as 15 min); wins over days.
     pub hold_minutes: Option<i64>,
+}
+
+impl ReqMove<'_> {
+    fn allow(&self) -> Allow {
+        Allow {
+            overlap: self.override_ok,
+            short: self.override_short,
+        }
+    }
 }
 
 type Row = (String, i64, i64, String);
@@ -76,13 +89,13 @@ impl Intake {
                 Err(e) => return Ok(Err(e)),
             };
             let takes = matches!(to, ReqStatus::Held | ReqStatus::Accepted);
-            if takes && !m.override_ok {
-                if tx::on_day(t, now, &day, id)? >= r.per_day {
+            if takes && action != ReqAction::Note {
+                if !m.override_ok && tx::on_day(t, now, &day, id)? >= r.per_day {
                     let max = u32::try_from(r.per_day).unwrap_or(1);
                     return Ok(Err(IntakeError::DayFull { date: day, max }));
                 }
-                if tx::clash(t, now, (start, end), r.buffer_ms, id)? {
-                    return Ok(Err(IntakeError::Taken));
+                if let Some(e) = self.guard(t, &r, now, (start, end), id, m.allow())? {
+                    return Ok(Err(e));
                 }
             }
             if action != ReqAction::Note {

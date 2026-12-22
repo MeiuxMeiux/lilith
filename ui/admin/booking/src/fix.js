@@ -19,7 +19,7 @@ export function form(r) {
 }
 
 /** The correct body; an end at or before the start is the next day. Throws plain words. */
-export function body(r, f, override = false) {
+export function body(r, f, { taken = false, short = false } = {}) {
   const start_ms = epoch(f.date, f.start, r.tz);
   if (start_ms === null) throw new Error('Pick a date and a start time.');
   let end_ms = r.end_ms ? start_ms : 0;
@@ -32,7 +32,8 @@ export function body(r, f, override = false) {
   for (const k of ['venue', 'city']) if (!details[k]) delete details[k];
   const b = { start_ms, details, note: String(f.note ?? '').slice(0, 4000) };
   if (end_ms) b.end_ms = end_ms;
-  if (override) b.override = true;
+  if (taken) b.override = true;
+  if (short) b.override_short = true;
   return b;
 }
 

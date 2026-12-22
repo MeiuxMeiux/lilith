@@ -60,6 +60,7 @@ pub(crate) fn fail(e: Error) -> (StatusCode, &'static str) {
         Error::NotGuardian | Error::Closed => StatusCode::FORBIDDEN,
         Error::Unknown => StatusCode::NOT_FOUND,
         Error::Full
+        | Error::Overlap(_)
         | Error::Duplicate
         | Error::Gate(_)
         | Error::Expired

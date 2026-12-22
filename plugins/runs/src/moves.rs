@@ -112,6 +112,9 @@ impl Runs {
                 )?,
             };
             let (rows, rep) = plan(t, &runs, m)?;
+            for (_, day, s, e) in &rows {
+                self.clear(day, *s, *e)?;
+            }
             if !apply {
                 return Ok(rep);
             }

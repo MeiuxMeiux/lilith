@@ -2306,7 +2306,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-desktop"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
@@ -2326,7 +2326,7 @@ dependencies = [
 
 [[package]]
 name = "lilith-update"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",

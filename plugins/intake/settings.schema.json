@@ -197,6 +197,13 @@
           "maximum": 720,
           "default": 0
         },
+        "min_hours": {
+          "type": "integer",
+          "title": "Shortest booking (hours, 0 = no minimum)",
+          "minimum": 0,
+          "maximum": 24,
+          "default": 0
+        },
         "max_hours": {
           "type": "integer",
           "title": "Longest booking (hours)",

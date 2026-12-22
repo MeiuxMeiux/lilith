@@ -1,8 +1,7 @@
 //! The admin UI: the built shell (`ui/admin/shell/dist`) served under content-hashed
 //! names at /admin/assets/, and one HTML page (no inline script or style) that loads it.
-//! Files are read and hashed once at boot; nothing is fetched from any other origin.
-//! Lazy panel chunks (`dist/chunks/*.js`, H-01) keep Vite's own hashed names (the entry and
-//! each other import them by name), are served at /admin/assets/chunks/, never linked.
+//! Files are read and hashed once at boot; nothing comes from another origin. Lazy panel chunks
+//! (`dist/chunks/*.js`, H-01) keep Vite's hashed names, at /admin/assets/chunks/, never linked.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -119,7 +118,7 @@ pub(crate) fn doc(product: &str, head: &str, body: &str) -> String {
 }
 
 /// Shell page paths (mode from the path); public ones carry their token in the fragment or a form.
-pub const PAGES: [&str; 8] = [
+pub const PAGES: [&str; 9] = [
     "/admin",
     "/admin/",
     "/admin/hearth",
@@ -128,6 +127,7 @@ pub const PAGES: [&str; 8] = [
     "/admin/add-device",
     "/admin/recover",
     "/admin/invite",
+    "/admin/app-sign-in",
 ];
 
 /// Every page in [`PAGES`] and /admin/assets/{file}; every session gets the shell.

@@ -73,7 +73,7 @@ export function dates(t) {
   return out;
 }
 
-export const why = (e) => ({ 401: 'Sign in again.', 403: 'You do not have permission for runs.', 404: 'Runs are not installed or this item is gone.', 409: 'That clashes with current bookings. Preview first.', 422: 'Something is missing or out of range.', 501: 'The server cannot do this yet.' })[e?.status] || str(e?.body?.error) || 'Could not reach the server. Try again.';
+export const why = (e) => (e?.body?.error === 'overlap' ? 'Another booking is held or accepted at that time. Pick another time, or skip that day.' : null) || ({ 401: 'Sign in again.', 403: 'You do not have permission for runs.', 404: 'Runs are not installed or this item is gone.', 409: 'That clashes with current bookings. Preview first.', 422: 'Something is missing or out of range.', 501: 'The server cannot do this yet.' })[e?.status] || str(e?.body?.error) || 'Could not reach the server. Try again.';
 
 /** The `data` of a { ok, data } answer. */
 export const data = (v) => v?.data;

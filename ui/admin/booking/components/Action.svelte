@@ -2,12 +2,13 @@
   // One action on one request, in a li-modal: the mail it will send (subject and text,
   // editable, "Send this mail" on by default; it starts from the saved Mail words), hold
   // days for Hold, the note for Add note. Accept on a booked day answers 409: the override
-  // switch ("Two bookings this day, I know") appears and the next confirm sends override.
+  // switch ("Two bookings this day, I know") appears and the next confirm sends override. Too
+  // short has a switch of its own, so one yes never hides the other question.
   // Reply only sends the mail.
   import { untrack } from 'svelte';
   import { act, clash } from '../src/api.js';
   import { send, template } from '../src/mail.js';
-  import { ACTION, CLASH, DONE, why } from '../src/words.js';
+  import { ACTION, asks, clashText, DONE, OVERRIDES, why } from '../src/words.js';
 
   let { api = null, r, action, hold = 5, words = {}, onclose, ondone, onstale } = $props();
   // One modal per (request, action): Requests keys it, so the opening values are the seed.
@@ -19,8 +20,9 @@
   let edited = $state(false);
   let mail = $state(true);
   let note = $state('');
-  let force = $state(false);
-  let clashed = $state(false);
+  const asked = $state({ taken: false, short: false });
+  const said = $state({ taken: false, short: false });
+  const open = $derived(OVERRIDES.some((o) => asked[o.kind] && !said[o.kind]));
   let busy = $state(false);
   let err = $state('');
 
@@ -36,12 +38,12 @@
     busy = true;
     try {
       let to = r.status;
-      if (action !== 'reply') to = (await act(api, r.id, action, { note, override: force, hold_days: days })) || r.status;
+      if (action !== 'reply') to = (await act(api, r.id, action, { note, override: said.taken, override_short: said.short, hold_days: days })) || r.status;
       const sent = mails && (mail || action === 'reply') ? ` ${await send(api, r, { subject, text })}` : '';
-      ondone?.({ ...r, status: to, override_ok: r.override_ok || force }, `${DONE[action]} ${r.name || r.email}.${sent}`);
+      ondone?.({ ...r, status: to, override_ok: r.override_ok || said.taken }, `${DONE[action]} ${r.name || r.email}.${sent}`);
     } catch (e) {
-      if (clash(e)) clashed = true;
-      err = clash(e) ? CLASH : why(e, true);
+      if (clash(e)) asked[asks(e)] = true;
+      err = clash(e) ? clashText(e) : why(e, true);
       if (e?.body?.error === 'intake.illegal') onstale?.();
     } finally {
       busy = false;
@@ -71,12 +73,12 @@
         </div>
       {/if}
     {/if}
-    {#if clashed}
-      <li-switch label="Two bookings this day, I know" data-field="override" checked={force} onchange={(e) => (force = e.detail.checked)}></li-switch>
-    {/if}
+    {#each OVERRIDES.filter((o) => asked[o.kind]) as o (o.kind)}
+      <li-switch label={o.label} data-field={o.field} checked={said[o.kind]} onchange={(e) => (said[o.kind] = e.detail.checked)}></li-switch>
+    {/each}
     <p class="err" role="alert" data-action-err>{err}</p>
     <div class="row">
-      <li-button data-act="confirm" disabled={busy || (clashed && !force)} onclick={go}>{action === 'reply' ? 'Send reply' : ACTION[action]}</li-button>
+      <li-button data-act="confirm" disabled={busy || open} onclick={go}>{action === 'reply' ? 'Send reply' : ACTION[action]}</li-button>
       <li-button variant="secondary" data-act="close" onclick={() => onclose?.()}>Back</li-button>
     </div>
   </div>

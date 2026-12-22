@@ -56,6 +56,12 @@ pub trait Host: Send + Sync {
         let _ = (start_ms, end_ms);
         false
     }
+    /// Is the same resource (the one bus) used in `[start, end)` ms by another plugin's
+    /// schedule? Read on the caller's write connection `c`. Default: nothing shares it.
+    fn shared(&self, c: &lilith_store::Conn<'_>, s: i64, e: i64) -> lilith_store::Result<bool> {
+        let _ = (c, s, e);
+        Ok(false)
+    }
     /// The live price book and discount policy (`None` = pricing not set up).
     fn prices(&self) -> Option<(PriceBook, Policy)>;
     /// Thread a checked contact submission into a mailbox (the named local part, else the

@@ -74,36 +74,45 @@ impl Runs {
             if f[4] != "1" {
                 return Ok(Err(Error::Invalid("template is off".into())));
             }
-            Ok(walk(t, id, &wd, start as u32, block, &f, now))
+            Ok(self.walk(t, id, &wd, start as u32, block, &f, now))
         })?
     }
-}
 
-fn walk(
-    t: &Conn<'_>,
-    id: &str,
-    wd: &str,
-    start: u32,
-    block: i64,
-    f: &[&str],
-    now: i64,
-) -> Result<Vec<String>> {
-    let (mut d, to) = (date(f[0])?, date(f[1])?);
-    let skip: Vec<&str> = f[2].split(',').filter(|s| !s.is_empty()).collect();
-    let block_ms = check_block(block as u32)?;
-    let mut out = Vec::new();
-    for _ in 0..MAX_DAYS {
-        if d > to {
-            break;
-        }
-        let w = d.weekday().to_sunday_zero_offset().to_string();
-        if wd.split(',').any(|x| x == w) && !skip.contains(&d.to_string().as_str()) {
-            let s = instant(d, start, f[3])?;
-            if let Some(r) = insert_run(t, Some(id), d, (s, s + block_ms), f[3], now)? {
-                out.push(r);
+    /// Every new date is checked before the first insert: one clash generates nothing.
+    #[allow(clippy::too_many_arguments)]
+    fn walk(
+        &self,
+        t: &Conn<'_>,
+        id: &str,
+        wd: &str,
+        start: u32,
+        block: i64,
+        f: &[&str],
+        now: i64,
+    ) -> Result<Vec<String>> {
+        let (mut d, to) = (date(f[0])?, date(f[1])?);
+        let skip: Vec<&str> = f[2].split(',').filter(|s| !s.is_empty()).collect();
+        let block_ms = check_block(block as u32)?;
+        let mut new = Vec::new();
+        for _ in 0..MAX_DAYS {
+            if d > to {
+                break;
             }
+            let w = d.weekday().to_sunday_zero_offset().to_string();
+            if wd.split(',').any(|x| x == w) && !skip.contains(&d.to_string().as_str()) {
+                let s = instant(d, start, f[3])?;
+                let q = "SELECT 1 FROM runs_items WHERE template_id = ?1 AND starts_ms = ?2";
+                if t.opt::<(i64,)>(q, (id, s))?.is_none() {
+                    self.clear(&d.to_string(), s, s + block_ms)?;
+                    new.push((d, s));
+                }
+            }
+            d = d.tomorrow().map_err(|e| Error::Invalid(e.to_string()))?;
         }
-        d = d.tomorrow().map_err(|e| Error::Invalid(e.to_string()))?;
+        let mut out = Vec::new();
+        for (d, s) in new {
+            out.extend(insert_run(t, Some(id), d, (s, s + block_ms), f[3], now)?);
+        }
+        Ok(out)
     }
-    Ok(out)
 }

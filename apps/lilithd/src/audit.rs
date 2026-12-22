@@ -2,7 +2,7 @@
 //! connection inside its transaction, so this appends there (same row shape and hash
 //! as `lilith_kernel::audit::append`, which opens its own write).
 
-use lilith_auth::{devices, rbac, setup};
+use lilith_auth::{app_handoff, devices, rbac, setup};
 use lilith_kernel::audit::{row_hash, Row, GENESIS};
 use lilith_store::Conn;
 
@@ -87,5 +87,13 @@ impl devices::AuditHook for ChainHook {
             "devices",
             &data,
         )
+    }
+}
+
+impl app_handoff::AuditHook for ChainHook {
+    fn record(&self, c: &Conn<'_>, e: &app_handoff::Event) -> lilith_store::Result<()> {
+        let data = serde_json::json!({ "event": format!("{e:?}") }).to_string();
+        let action = format!("app_handoff.{}", kind(e));
+        append_on(c, "app_handoff", &action, "app_handoffs", &data)
     }
 }
